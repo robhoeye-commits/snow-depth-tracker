@@ -21,7 +21,6 @@ OUTPUT_CSV = "nohrsc_snow_table.csv"
 
 import os
 import ssl
-import urllib.request
 
 
 def load_bytes(source):
