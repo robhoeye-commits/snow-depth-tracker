@@ -8,7 +8,7 @@ import csv, io, math, os, ssl, struct, urllib.request, zipfile, zlib
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
-LOCATIONS_FILE = "my_locations.kml"
+LOCATIONS_FILE = "My_Places.kml"
 NOHRSC_SOURCE = "nohrsc_nsm_2026122105.kmz"
 TARGET_FOLDER_KEYWORD = "Snow Depth"
 
@@ -19,8 +19,8 @@ def get_base_name(source):
 OUTPUT_CSV = f"{get_base_name(NOHRSC_SOURCE)}_snow_depth_at_{get_base_name(LOCATIONS_FILE)}.csv"
 
 NOHRSC_DEPTH_SCALE = [
-    ((255, 255, 255), "0.0 in (No Snow)", 0.0), ((235, 245, 255), "Trace - 2 in", 1.0),
-    ((210, 235, 255), "Trace - 2 in", 1.0),    ((180, 215, 255), "2 - 4 in", 3.0),
+    ((255, 255, 255), "0.00 in", 0.0), ((235, 245, 255), "0.02 - 2 in", 1.0),
+    ((210, 235, 255), "0.02 - 2 in", 1.0),    ((180, 215, 255), "2 - 4 in", 3.0),
     ((140, 190, 255), "4 - 8 in", 6.0),        ((100, 160, 255), "8 - 12 in", 10.0),
     ((50, 120, 240),  "12 - 20 in", 16.0),     ((0, 75, 210),    "20 - 30 in", 25.0),
     ((0, 35, 165),    "30 - 40 in", 35.0),     ((85, 0, 175),    "40 - 60 in", 50.0),
@@ -70,7 +70,7 @@ def extract_enabled_locations(filepath):
 
 def rgb_to_snow_depth(rgb, pal_idx=None):
     if pal_idx == 0 or rgb in ((255, 255, 255), (0, 0, 0)):
-        return "0.0 in (No Snow)", 0.0
+        return "0.0 in", 0.0
     r, g, b = rgb
     best = min(NOHRSC_DEPTH_SCALE, key=lambda item: math.hypot(r - item[0][0], g - item[0][1], b - item[0][2]))
     return best[1], best[2]
@@ -162,7 +162,7 @@ def main():
             x = min(max(int(((lon - hit["west"]) / (hit["east"] - hit["west"])) * wid), 0), wid - 1)
             y = min(max(int(((hit["north"] - lat) / (hit["north"] - hit["south"])) * hgt), 0), hgt - 1)
             pi, rgb, alpha = get_px(x, y)
-            drange, dmid = ("0.0 in (No Snow)", 0.0) if alpha == 0 else rgb_to_snow_depth(rgb, pi)
+            drange, dmid = ("0.0 in", 0.0) if alpha == 0 else rgb_to_snow_depth(rgb, pi)
             w.writerow([name, drange, dmid, round(lat, 6), round(lon, 6), pi, f"{rgb[0]},{rgb[1]},{rgb[2]}"])
     print(f"Saved {len(locations)} rows to {OUTPUT_CSV}.")
 
