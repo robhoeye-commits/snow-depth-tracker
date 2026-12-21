@@ -19,13 +19,25 @@ TARGET_FOLDER_KEYWORD = "Snow Depth"  # e.g., "Snow Depth", "Snow Water Equivale
 OUTPUT_CSV = "nohrsc_snow_table.csv"
 
 
+import os
+import ssl
+import urllib.request
+
+
 def load_bytes(source):
     """Loads bytes from either a local file path or an HTTP/HTTPS URL."""
     if source.startswith(("http://", "https://")):
-        # Clean accidental double slashes after domain (e.g., noaa.gov//snow_model -> noaa.gov/snow_model)
         parts = source.split("://", 1)
         clean_url = parts[0] + "://" + parts[1].replace("//", "/")
-        with urllib.request.urlopen(clean_url, timeout=20) as resp:
+
+        # Use macOS system certificates if available, otherwise bypass verification for public NOAA PNGs
+        mac_ca = "/etc/ssl/cert.pem"
+        if os.path.exists(mac_ca):
+            ctx = ssl.create_default_context(cafile=mac_ca)
+        else:
+            ctx = ssl._create_unverified_context()
+
+        with urllib.request.urlopen(clean_url, timeout=20, context=ctx) as resp:
             return resp.read()
     with open(source, "rb") as f:
         return f.read()
