@@ -21,14 +21,6 @@ NOHRSC_SOURCE = "nohrsc_nsm_2026122105.kmz"  # Local KMZ file path OR full https
 TARGET_FOLDER_KEYWORD = "Snow Depth"
 OUTPUT_CSV = "nohrsc_snow_table.csv"
 
-# Optional Whitelist: Add location names (or partial names) to filter.
-# Leave empty [] to include ALL locations from LOCATIONS_FILE.
-LOCATION_WHITELIST = [
-    # "High Rock Lookout",
-    # "Sand Mountain",
-]
-EXACT_MATCH_ONLY = False  # Set True for exact name match; False allows partial match
-
 
 # Official NOAA NOHRSC Snow Depth RGB Color Scale -> (Range Label, Numeric Midpoint in Inches)
 NOHRSC_DEPTH_SCALE = [
@@ -56,29 +48,22 @@ def load_bytes(source):
         parts = source.split("://", 1)
         clean_url = parts[0] + "://" + parts[1].replace("//", "/")
         mac_ca = "/etc/ssl/cert.pem"
-        ctx = ssl.create_default_context(cafile=mac_ca) if os.path.exists(mac_ca) else ssl._create_unverified_context()
+        ctx = (
+            ssl.create_default_context(cafile=mac_ca)
+            if os.path.exists(mac_ca)
+            else ssl._create_unverified_context()
+        )
         with urllib.request.urlopen(clean_url, timeout=20, context=ctx) as resp:
             return resp.read()
     with open(source, "rb") as f:
         return f.read()
 
 
-def is_whitelisted(name, whitelist, exact=False):
-    """Checks if a location name passes the optional whitelist."""
-    if not whitelist:
-        return True
-    name_clean = name.strip().lower()
-    for entry in whitelist:
-        entry_clean = entry.strip().lower()
-        if exact and name_clean == entry_clean:
-            return True
-        if not exact and entry_clean in name_clean:
-            return True
-    return False
-
-
-def extract_locations(filepath, whitelist=None, exact=False):
-    """Parses Point pins (and Path/Polygon centroids) filtered by an optional whitelist."""
+def extract_enabled_locations(filepath):
+    """
+    Recursively extracts only enabled (checked) Placemarks from a Google Earth Pro
+    KML or KMZ file by respecting <visibility>0</visibility> on folders and placemarks.
+    """
     raw = load_bytes(filepath)
     if zipfile.is_zipfile(io.BytesIO(raw)):
         with zipfile.ZipFile(io.BytesIO(raw), "r") as z:
@@ -88,34 +73,51 @@ def extract_locations(filepath, whitelist=None, exact=False):
         root = ET.fromstring(raw)
 
     points = []
-    for pm in root.findall(".//{*}Placemark"):
-        name_el = pm.find("{*}name")
-        coords_el = pm.find(".//{*}coordinates")
-        if coords_el is not None and coords_el.text:
-            base_name = name_el.text.strip() if (name_el is not None and name_el.text) else "Unnamed"
-            if not is_whitelisted(base_name, whitelist, exact):
-                continue
 
-            tuples = coords_el.text.strip().split()
-            parsed = []
-            for t in tuples:
-                parts = t.split(",")
-                if len(parts) >= 2:
-                    parsed.append((float(parts[0]), float(parts[1])))
+    def is_visible(element):
+        vis_el = element.find("{*}visibility")
+        if vis_el is not None and vis_el.text is not None:
+            return vis_el.text.strip() != "0"
+        return True
 
-            if len(parsed) == 1:
-                lon, lat = parsed[0]
-                points.append((base_name, lat, lon))
-            elif len(parsed) > 1:
-                avg_lon = sum(p[0] for p in parsed) / len(parsed)
-                avg_lat = sum(p[1] for p in parsed) / len(parsed)
-                points.append((f"{base_name} (Center)", avg_lat, avg_lon))
+    def walk_tree(node, parent_visible=True):
+        if not parent_visible or not is_visible(node):
+            return
+
+        tag = node.tag.split("}")[-1]
+        if tag == "Placemark":
+            name_el = node.find("{*}name")
+            coords_el = node.find(".//{*}coordinates")
+            if coords_el is not None and coords_el.text:
+                base_name = (
+                    name_el.text.strip()
+                    if (name_el is not None and name_el.text)
+                    else "Unnamed"
+                )
+                tuples = coords_el.text.strip().split()
+                parsed = []
+                for t in tuples:
+                    parts = t.split(",")
+                    if len(parts) >= 2:
+                        parsed.append((float(parts[0]), float(parts[1])))
+
+                if len(parsed) == 1:
+                    lon, lat = parsed[0]
+                    points.append((base_name, lat, lon))
+                elif len(parsed) > 1:
+                    avg_lon = sum(p[0] for p in parsed) / len(parsed)
+                    avg_lat = sum(p[1] for p in parsed) / len(parsed)
+                    points.append((f"{base_name} (Center)", avg_lat, avg_lon))
+        else:
+            for child in node:
+                walk_tree(child, parent_visible=True)
+
+    walk_tree(root)
     return points
 
 
 def rgb_to_snow_depth(rgb, pal_idx=None):
-    """Maps an RGB pixel (or transparent/background index 0) to Snow Depth range & midpoint."""
-    # In NOHRSC indexed PNGs, index 0 is transparent/no-snow background
+    """Maps an RGB pixel to Snow Depth range & numeric midpoint."""
     if pal_idx == 0 or rgb == (255, 255, 255) or rgb == (0, 0, 0):
         return "0.0 in (No Snow)", 0.0
 
@@ -264,18 +266,20 @@ matching_tiles = [
     or TARGET_FOLDER_KEYWORD.lower() in t["href"].lower()
 ]
 
-locations = extract_locations(LOCATIONS_FILE, LOCATION_WHITELIST, EXACT_MATCH_ONLY)
-print(f"Loaded {len(locations)} location(s) (Whitelist active: {bool(LOCATION_WHITELIST)}).")
+# Extract enabled locations and sort North -> South (descending latitude)
+locations = extract_enabled_locations(LOCATIONS_FILE)
+locations.sort(key=lambda item: item[1], reverse=True)
+print(f"Loaded {len(locations)} enabled location(s) (sorted North -> South).")
 
 tile_cache = {}
 with open(OUTPUT_CSV, "w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow([
         "Location",
-        "Latitude",
-        "Longitude",
         "Snow_Depth_Range",
         "Snow_Depth_Est_In",
+        "Latitude",
+        "Longitude",
         "Palette_Index",
         "RGB",
     ])
@@ -303,7 +307,7 @@ with open(OUTPUT_CSV, "w", newline="") as f:
         else:
             depth_range, depth_mid = rgb_to_snow_depth(rgb, pal_idx)
 
-        writer.writerow([name,round(lat, 6),round(lon, 6),depth_range,depth_mid,pal_idx,f"{rgb[0]},{rgb[1]},{rgb[2]}",])
+        writer.writerow([name,depth_range,depth_mid,round(lat, 6),round(lon, 6),pal_idx,f"{rgb[0]},{rgb[1]},{rgb[2]}",])
 
 print(f"Saved {len(locations)} rows to {OUTPUT_CSV}.")
 
