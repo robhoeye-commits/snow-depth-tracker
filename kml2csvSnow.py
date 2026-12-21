@@ -14,7 +14,7 @@ import zlib
 
 # --- CONFIGURATION ---
 LOCATIONS_FILE = "my_locations.kml"  # Exported from Google Earth Pro (.kml or .kmz)
-NOHRSC_SOURCE = "nohrsc_nsm_20261221.kml"  # Local KMZ file path OR full https://... URL
+NOHRSC_SOURCE = "nohrsc_nsm_2026122105.kmz"  # Local KMZ file path OR full https://... URL
 TARGET_FOLDER_KEYWORD = "Snow Depth"  # e.g., "Snow Depth", "Snow Water Equivalent", "Snowfall"
 OUTPUT_CSV = "nohrsc_snow_table.csv"
 
