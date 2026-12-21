@@ -133,11 +133,12 @@ def rgb_to_snow_depth(rgb, pal_idx=None):
 
 
 def decode_png_pure_python(png_bytes):
-    """Pure-Python PNG decoder supporting Indexed (3), RGB (2), and RGBA (6)."""
+    """Pure-Python PNG decoder supporting Indexed (3) + tRNS transparency, RGB (2), and RGBA (6)."""
     assert png_bytes[:8] == b"\x89PNG\r\n\x1a\n", "Not a valid PNG file"
     pos = 8
     width = height = color_type = 0
     palette = []
+    trns = b""
     idat_chunks = []
 
     while pos < len(png_bytes):
@@ -152,6 +153,8 @@ def decode_png_pure_python(png_bytes):
                 (chunk_data[i], chunk_data[i + 1], chunk_data[i + 2])
                 for i in range(0, len(chunk_data), 3)
             ]
+        elif chunk_type == b"tRNS":
+            trns = chunk_data
         elif chunk_type == b"IDAT":
             idat_chunks.append(chunk_data)
         elif chunk_type == b"IEND":
@@ -200,14 +203,15 @@ def decode_png_pure_python(png_bytes):
         if color_type == 3:
             pal_idx = row[x]
             rgb = palette[pal_idx] if pal_idx < len(palette) else (0, 0, 0)
-            return pal_idx, rgb
+            alpha = trns[pal_idx] if pal_idx < len(trns) else 255
+            return pal_idx, rgb, alpha
         elif color_type == 2:
-            return None, (row[x * 3], row[x * 3 + 1], row[x * 3 + 2])
+            return None, (row[x * 3], row[x * 3 + 1], row[x * 3 + 2]), 255
         elif color_type == 6:
-            return None, (row[x * 4], row[x * 4 + 1], row[x * 4 + 2])
-        return None, (0, 0, 0)
+            return None, (row[x * 4], row[x * 4 + 1], row[x * 4 + 2]), row[x * 4 + 3]
+        return None, (0, 0, 0), 0
 
-    return width, height, get_pixel_info, palette
+    return width, height, get_pixel_info, palette, trns
 
 
 def collect_tiles_with_folders(node, folder_path="", results=None):
@@ -289,11 +293,16 @@ with open(OUTPUT_CSV, "w", newline="") as f:
         if href not in tile_cache:
             print(f"Fetching remote tile: {href} ...")
             tile_cache[href] = decode_png_pure_python(load_bytes(href))
-        width, height, get_pixel, _ = tile_cache[href]
+        width, height, get_pixel, _, _ = tile_cache[href]
         x = min(max(int(((lon - hit["west"]) / (hit["east"] - hit["west"])) * width), 0), width - 1)
         y = min(max(int(((hit["north"] - lat) / (hit["north"] - hit["south"])) * height), 0), height - 1)
-        pal_idx, rgb = get_pixel(x, y)
-        depth_range, depth_mid = rgb_to_snow_depth(rgb, pal_idx)
+        pal_idx, rgb, alpha = get_pixel(x, y)
+
+        if alpha == 0:
+            depth_range, depth_mid = "0.0 in (No Snow)", 0.0
+        else:
+            depth_range, depth_mid = rgb_to_snow_depth(rgb, pal_idx)
+
         writer.writerow([name,round(lat, 6),round(lon, 6),depth_range,depth_mid,pal_idx,f"{rgb[0]},{rgb[1]},{rgb[2]}",])
 
 print(f"Saved {len(locations)} rows to {OUTPUT_CSV}.")
