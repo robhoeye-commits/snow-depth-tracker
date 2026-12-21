@@ -32,7 +32,7 @@ def load_bytes(source):
 
 
 def extract_locations(filepath):
-    """Parses Placemark names and coordinates from a Google Earth Pro KML or KMZ."""
+    """Parses Point pins (and Path/Polygon centroids) from a Google Earth Pro KML or KMZ."""
     raw = load_bytes(filepath)
     if zipfile.is_zipfile(io.BytesIO(raw)):
         with zipfile.ZipFile(io.BytesIO(raw), "r") as z:
@@ -46,9 +46,23 @@ def extract_locations(filepath):
         name_el = pm.find("{*}name")
         coords_el = pm.find(".//{*}coordinates")
         if coords_el is not None and coords_el.text:
-            name = name_el.text.strip() if name_el is not None else "Unnamed"
-            lon, lat, *_ = map(float, coords_el.text.strip().split(","))
-            points.append((name, lat, lon))
+            base_name = name_el.text.strip() if (name_el is not None and name_el.text) else "Unnamed"
+            # Split on whitespace first to separate multiple coordinate tuples in paths/polygons
+            tuples = coords_el.text.strip().split()
+            parsed = []
+            for t in tuples:
+                parts = t.split(",")
+                if len(parts) >= 2:
+                    parsed.append((float(parts[0]), float(parts[1])))  # (lon, lat)
+
+            if len(parsed) == 1:
+                lon, lat = parsed[0]
+                points.append((base_name, lat, lon))
+            elif len(parsed) > 1:
+                # For paths/polygons, sample the midpoint/centroid (or use parsed[0] for start)
+                avg_lon = sum(p[0] for p in parsed) / len(parsed)
+                avg_lat = sum(p[1] for p in parsed) / len(parsed)
+                points.append((f"{base_name} (Center)", avg_lat, avg_lon))
     return points
 
 
