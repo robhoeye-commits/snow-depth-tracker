@@ -5,12 +5,18 @@ Created on Dec 21, 2026
 from Gemini query
 '''
 import csv, io, math, os, ssl, struct, urllib.request, zipfile, zlib
+from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
 LOCATIONS_FILE = "my_locations.kml"
 NOHRSC_SOURCE = "nohrsc_nsm_2026122105.kmz"
 TARGET_FOLDER_KEYWORD = "Snow Depth"
-OUTPUT_CSV = "nohrsc_snow_table.csv"
+
+def get_base_name(source):
+    path = urlparse(source).path if source.startswith(("http://", "https://")) else source
+    return os.path.splitext(os.path.basename(path))[0]
+
+OUTPUT_CSV = f"{get_base_name(NOHRSC_SOURCE)}_snow_depth_at_{get_base_name(LOCATIONS_FILE)}.csv"
 
 NOHRSC_DEPTH_SCALE = [
     ((255, 255, 255), "0.0 in (No Snow)", 0.0), ((235, 245, 255), "Trace - 2 in", 1.0),
