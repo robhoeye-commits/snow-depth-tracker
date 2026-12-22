@@ -268,22 +268,33 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
             server.send_message(msg)
             print(f"Sent threshold alert email to {recipient} ({len(alerts)} site(s)).")
 
+def make_sparkline(vals):
+    bars = "▁▂▃▄▅▆▇█"
+    if not vals:
+        return "N/A"
+    hi = max(max(vals), 2.0)
+    return "".join(bars[min(int((v / hi) * (len(bars) - 1)), len(bars) - 1)] for v in vals)
+
 def write_markdown(md_path, dates, sites, series):
+    is_github = os.getenv("GITHUB_ACTIONS") == "true"
+    run_source = "GitHub Actions" if is_github else "Local Standalone Run"
     curr_d, prev_d = dates[-1], (dates[-2] if len(dates) >= 2 else None)
     curr_data, prev_data = series.get(curr_d, {}), (series.get(prev_d, {}) if prev_d else {})
     lines = [
         f"# NOHRSC Snow Depth Report ({curr_d})",
-        f"*Updated automatically via GitHub Actions ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*",
+        f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*",
         "",
         "## 12-Week Snow Depth Trend",
         f"![12-Week Snow Depth Trend]({SVG_FILE})",
         "",
         "## Current Site Conditions (Sorted North -> South)",
-        "| Status | Location | Current Depth | Prev Week | Threshold | Details / Notes | Coordinates |",
-        "| :--- | :--- | :--- | :--- | :---: | :--- | :--- |",
+        "| Status | Location | Current Depth | Prev Week | 12-Wk Trend | Threshold | Details / Notes | Coordinates |",
+        "| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |",
     ]
     for s in sites:
         name, thresh = s["name"], s["threshold"]
+        site_vals = [series[d][name][1] for d in dates if name in series.get(d, {})]
+        spark = f"`{make_sparkline(site_vals)}`"
         if name not in curr_data:
             status, c_str, p_str = "⚪ N/A", "Out of Bounds", "N/A"
         else:
@@ -291,7 +302,9 @@ def write_markdown(md_path, dates, sites, series):
             status = "🟢 Accessible" if din < thresh else ("🟡 Caution" if din < 12.0 else "🔴 Snowbound")
             c_str = f'{drange} (~{din:.1f}")'
             p_str = f'~{prev_data[name][1]:.1f}"' if name in prev_data else "N/A"
-        lines.append(f'| {status} | **{name}** | {c_str} | {p_str} | < {thresh:.1f}" | {s["notes"]} | `{s["lat"]:.5f}, {s["lon"]:.5f}` |')
+        lines.append(
+            f'| {status} | **{name}** | {c_str} | {p_str} | {spark} | < {thresh:.1f}" | {s["notes"]} | `{s["lat"]:.5f}, {s["lon"]:.5f}` |'
+        )
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
