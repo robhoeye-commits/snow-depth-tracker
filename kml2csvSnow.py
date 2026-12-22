@@ -335,22 +335,24 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
 
 SESSION_URL = "https://share.google/aimode/YsrEoZsEtoT8B1mBj"
 
+
 def write_markdown(md_path, dates, sites, series):
     is_github = os.getenv("GITHUB_ACTIONS") == "true"
     run_source = "GitHub Actions" if is_github else "Local Standalone Run"
-    curr_d, prev_d = dates[-1], (dates[-2] if len(dates) >= 2 else None)
+    span_days = len(dates)
+    curr_d, prev_d = dates[-1], (dates[-2] if span_days >= 2 else None)
     curr_data, prev_data = series.get(curr_d, {}), (series.get(prev_d, {}) if prev_d else {})
     lines = [
         f"# NOHRSC Snow Depth Report ({curr_d})",
         f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*",
         "",
         "## Current Site Conditions (Sorted North -> South)",
-        "| Status | Location | Yesterday | Current Depth | Trend | 7-Day Trend |",
+        f"| Status | Location | Yesterday | Current Depth | Trend | {span_days}-Day Trend |",
         "| :--- | :--- | :--- | :--- | :---: | :---: |",
     ]
     for s in sites:
         name = s["name"]
-        site_vals = [series[d][name][1] for d in dates[-7:] if name in series.get(d, {})]
+        site_vals = [series[d][name][1] for d in dates if name in series.get(d, {})]
         spark = f"`{make_sparkline(site_vals)}`"
         if name not in curr_data:
             status, p_str, c_str, t_str = "⚪ N/A", "N/A", "Out of Bounds", "⚪ —"
@@ -379,7 +381,7 @@ def write_markdown(md_path, dates, sites, series):
         "",
         '**Status Scale:** 🟢 Accessible (0") | 🟡 Caution (<2") | 🟠 Extreme Caution (2–4") | 🔴 Snowbound (>4")',
         "",
-        '**7-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
+        f'**{span_days}-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
         "",
         "> **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~247 acres**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~149 acres / ~6.5 million sq ft**—just under one **PLSS quarter-section** [160 acres]). Values represent modeled area averages across that footprint and may differ from localized drifts, wind-scoured ridges, or plowed roads.",
         "",
@@ -388,17 +390,27 @@ def write_markdown(md_path, dates, sites, series):
     ])
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-
-
+        
+import argparse
 def main():
+    parser = argparse.ArgumentParser(description="Extract NOHRSC snow depths for enabled KML places.")
+    parser.add_argument(
+        "--days",
+        type=int,
+        default=DAYS_TO_FETCH,
+        help=f"Number of daily snapshots to fetch (default: {DAYS_TO_FETCH})",
+    )
+    args = parser.parse_args()
+    days_count = max(1, args.days)
+
     sites = extract_enabled_locations(LOCATIONS_FILE)
     print(f"Loaded {len(sites)} enabled site(s) from {LOCATIONS_FILE}.")
     today = dt.datetime.now(dt.timezone.utc).date()
-    target_dates = [today - dt.timedelta(days=d) for d in range(DAYS_TO_FETCH - 1, -1, -1)]
+    target_dates = [today - dt.timedelta(days=d) for d in range(days_count - 1, -1, -1)]
     dates, series = [], {}
     for d in target_dates:
-        d_label, res, kmz_url= fetch_snapshot_for_date(d, sites)
-        print(f"From {kmz_url} Fetched {d_label}: {len(res)}/{len(sites)} sites sampled.")
+        d_label, res, source = fetch_snapshot_for_date(d, sites)
+        print(f"Fetched {d_label} from {source}: {len(res)}/{len(sites)} sites sampled.")
         dates.append(d_label)
         series[d_label] = res
     write_markdown(README_FILE, dates, sites, series)

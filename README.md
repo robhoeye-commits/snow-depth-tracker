@@ -1,50 +1,50 @@
 # NOHRSC Snow Depth Report (2026-12-22)
-*Generated via Local Standalone Run (2026-12-22 19:29 UTC)*
+*Generated via Local Standalone Run (2026-12-22 19:47 UTC)*
 
 ## Current Site Conditions (Sorted North -> South)
-| Status | Location | Yesterday | Current Depth | Trend | 7-Day Trend |
+| Status | Location | Yesterday | Current Depth | Trend | 14-Day Trend |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| 🟡 Caution | **Jon's Home, Two Harbors MN** | ~1.0" | Trace - 2 in (~1.0") | 🟨 ▶ 0.0" | `▃▁▁▁▁▁▁` |
-| 🔴 Snowbound | **High Rock LO** | ~50.0" | 40 - 60 in (~50.0") | 🟨 ▶ 0.0" | `▄▅▅▅▅██` |
-| 🔴 Snowbound | **HRLO Parking** | ~50.0" | 40 - 60 in (~50.0") | 🟨 ▶ 0.0" | `▄▅▅▅▅██` |
-| 🔴 Snowbound | **Packwood Schoolhouse** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `▁▁▁▁▁▃▃` |
-| 🔴 Snowbound | **Randle Workcenter Barn** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `····▁▃▃` |
-| 🔴 Snowbound | **Rick's Home, Trout Lake WA** | ~10.0" | 8 - 12 in (~10.0") | 🟨 ▶ 0.0" | `·▁▁··▄▄` |
-| 🟡 Caution | **Don's Home, NE Portland OR** | ~0.0" | Trace - 2 in (~1.0") | 🟥 ▲ +1.0" | `······▁` |
-| 🟡 Caution | **Ellen's Home, Lake Oswego OR** | ~0.0" | Trace - 2 in (~1.0") | 🟥 ▲ +1.0" | `······▁` |
-| 🔴 Snowbound | **Blue Box Pass** | ~16.0" | 12 - 20 in (~16.0") | 🟨 ▶ 0.0" | `▄▄▄▄▅▅▅` |
-| 🔴 Snowbound | **GBLO Lower Gate** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `▄▄▄▃▄▄▅` |
-| 🔴 Snowbound | **GBLO Parking** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `▃▃▃▃▄▄▅` |
-| 🔴 Snowbound | **Gold Butte LO** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `▃▃▃▃▄▄▅` |
-| 🔴 Snowbound | **Britenbush Summer Home 27** | ~6.0" | 8 - 12 in (~10.0") | 🟥 ▲ +4.0" | `▃▃▃▁▁▃▄` |
-| 🟢 Accessible | **Vintage Windows, Albany OR** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `·······` |
-| 🔴 Snowbound | **Rob's Home, Forest Park, Culver OR** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `····▁▃▃` |
-| 🔴 Snowbound | **Carrol's Home, CRR, Terribone OR** | ~1.0" | 4 - 8 in (~6.0") | 🟥 ▲ +5.0" | `▁···▁▁▃` |
-| 🔴 Snowbound | **Ted's home, Danville VT** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·▃▃▃▃▃▃` |
-| 🔴 Snowbound | **Santiam Pass** | ~16.0" | 40 - 60 in (~50.0") | 🟥 ▲ +34.0" | `▄▄▄▄▅▅█` |
-| 🔴 Snowbound | **Fish Lake Compound** | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `▃▃▃▃▃▃▅` |
-| 🔴 Snowbound | **SMLO Gate** | ~16.0" | 40 - 60 in (~50.0") | 🟥 ▲ +34.0" | `▄▄▄▄▄▅█` |
-| 🔴 Snowbound | **SMLO Parking** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `▄▄▄▄▄▄▅` |
-| 🔴 Snowbound | **Sand Mtn LO** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `▄▄▄▄▄▄▅` |
-| 🔴 Snowbound | **Carpenter Mtn LO** | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `▃▃▃▃▃▃▅` |
-| 🔴 Snowbound | **CMLO Parking** | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `▃▃▃▃▃▃▅` |
-| 🔴 Snowbound | **Foley Seed Farm Building** | ~1.0" | 8 - 12 in (~10.0") | 🟥 ▲ +9.0" | `▁····▁▄` |
-| 🔴 Snowbound | **Huckleberry LO** | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `▄▃▃▃▃▃▅` |
-| 🟢 Accessible | **West Fir Storage Building** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `·······` |
-| 🟢 Accessible | **Oakridge musium building** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `·······` |
-| 🟡 Caution | **Fox Butte LO** | ~1.0" | Trace - 2 in (~1.0") | 🟨 ▶ 0.0" | `·····▁▁` |
-| 🟡 Caution | **FBLO Parking** | ~1.0" | Trace - 2 in (~1.0") | 🟨 ▶ 0.0" | `·····▁▁` |
-| 🔴 Snowbound | **Union Creek Warehouse** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `▁▁▁▁·▃▃` |
-| 🔴 Snowbound | **Wildhorse LO** | ~1.0" | 4 - 8 in (~6.0") | 🟥 ▲ +5.0" | `·····▁▃` |
-| 🔴 Snowbound | **Pearsol Peak LO** | ~6.0" | 8 - 12 in (~10.0") | 🟥 ▲ +4.0" | `·····▃▄` |
-| 🔴 Snowbound | **PPLO Parking** | ~6.0" | 8 - 12 in (~10.0") | 🟥 ▲ +4.0" | `·····▃▄` |
-| 🟢 Accessible | **Star RD historic buildings** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `·······` |
-| 🔴 Snowbound | **Acorn Woman (squaw) Mth LO** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·····▃▃` |
-| 🔴 Snowbound | **AWLO Gate** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·····▃▃` |
+| 🟡 Caution | **Jon's Home, Two Harbors MN** | ~1.0" | Trace - 2 in (~1.0") | 🟨 ▶ 0.0" | `····▁▁▁▃▁▁▁▁▁▁` |
+| 🔴 Snowbound | **High Rock LO** | ~50.0" | 40 - 60 in (~50.0") | 🟨 ▶ 0.0" | `▁▁▃▃▃▄▄▄▅▅▅▅██` |
+| 🔴 Snowbound | **HRLO Parking** | ~50.0" | 40 - 60 in (~50.0") | 🟨 ▶ 0.0" | `▁·▃▃▃▄▄▄▅▅▅▅██` |
+| 🔴 Snowbound | **Packwood Schoolhouse** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·····▁▃▁▁▁▁▁▃▃` |
+| 🔴 Snowbound | **Randle Workcenter Barn** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `···········▁▃▃` |
+| 🔴 Snowbound | **Rick's Home, Trout Lake WA** | ~10.0" | 8 - 12 in (~10.0") | 🟨 ▶ 0.0" | `···▃▃▃··▁▁··▄▄` |
+| 🟡 Caution | **Don's Home, NE Portland OR** | ~0.0" | Trace - 2 in (~1.0") | 🟥 ▲ +1.0" | `·············▁` |
+| 🟡 Caution | **Ellen's Home, Lake Oswego OR** | ~0.0" | Trace - 2 in (~1.0") | 🟥 ▲ +1.0" | `·············▁` |
+| 🔴 Snowbound | **Blue Box Pass** | ~16.0" | 12 - 20 in (~16.0") | 🟨 ▶ 0.0" | `··▃▄▃▃▃▄▄▄▄▅▅▅` |
+| 🔴 Snowbound | **GBLO Lower Gate** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `··▃▄▄▃▃▄▄▄▃▄▄▅` |
+| 🔴 Snowbound | **GBLO Parking** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `··▃▄▄▃▃▃▃▃▃▄▄▅` |
+| 🔴 Snowbound | **Gold Butte LO** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `··▃▄▄▃▃▃▃▃▃▄▄▅` |
+| 🔴 Snowbound | **Britenbush Summer Home 27** | ~6.0" | 8 - 12 in (~10.0") | 🟥 ▲ +4.0" | `··▁▃▃▃▃▃▃▃▁▁▃▄` |
+| 🟢 Accessible | **Vintage Windows, Albany OR** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `··············` |
+| 🔴 Snowbound | **Rob's Home, Forest Park, Culver OR** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `··▁▁▁▁·····▁▃▃` |
+| 🔴 Snowbound | **Carrol's Home, CRR, Terribone OR** | ~1.0" | 4 - 8 in (~6.0") | 🟥 ▲ +5.0" | `··▁▁▁▁·▁···▁▁▃` |
+| 🔴 Snowbound | **Ted's home, Danville VT** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·▁▁▁····▃▃▃▃▃▃` |
+| 🔴 Snowbound | **Santiam Pass** | ~16.0" | 40 - 60 in (~50.0") | 🟥 ▲ +34.0" | `▁·▃▄▄▄▄▄▄▄▄▅▅█` |
+| 🔴 Snowbound | **Fish Lake Compound** | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `··▁▄▃▃▃▃▃▃▃▃▃▅` |
+| 🔴 Snowbound | **SMLO Gate** | ~16.0" | 40 - 60 in (~50.0") | 🟥 ▲ +34.0" | `▁·▃▄▄▄▄▄▄▄▄▄▅█` |
+| 🔴 Snowbound | **SMLO Parking** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `▁·▃▄▄▄▄▄▄▄▄▄▄▅` |
+| 🔴 Snowbound | **Sand Mtn LO** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `▁·▃▄▄▄▄▄▄▄▄▄▄▅` |
+| 🔴 Snowbound | **Carpenter Mtn LO** | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `▁·▃▃▃▃▃▃▃▃▃▃▃▅` |
+| 🔴 Snowbound | **CMLO Parking** | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `▁·▃▃▃▃▃▃▃▃▃▃▃▅` |
+| 🔴 Snowbound | **Foley Seed Farm Building** | ~1.0" | 8 - 12 in (~10.0") | 🟥 ▲ +9.0" | `··▁▃▃▁▁▁····▁▄` |
+| 🔴 Snowbound | **Huckleberry LO** | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `▁·▃▃▃▃▃▄▃▃▃▃▃▅` |
+| 🟢 Accessible | **West Fir Storage Building** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `··············` |
+| 🟢 Accessible | **Oakridge musium building** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `··············` |
+| 🟡 Caution | **Fox Butte LO** | ~1.0" | Trace - 2 in (~1.0") | 🟨 ▶ 0.0" | `··▁··▁······▁▁` |
+| 🟡 Caution | **FBLO Parking** | ~1.0" | Trace - 2 in (~1.0") | 🟨 ▶ 0.0" | `··▁··▁······▁▁` |
+| 🔴 Snowbound | **Union Creek Warehouse** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `▃▁▁▁▁▁▁▁▁▁▁·▃▃` |
+| 🔴 Snowbound | **Wildhorse LO** | ~1.0" | 4 - 8 in (~6.0") | 🟥 ▲ +5.0" | `···▁▁·······▁▃` |
+| 🔴 Snowbound | **Pearsol Peak LO** | ~6.0" | 8 - 12 in (~10.0") | 🟥 ▲ +4.0" | `▃▃▁▁▁·······▃▄` |
+| 🔴 Snowbound | **PPLO Parking** | ~6.0" | 8 - 12 in (~10.0") | 🟥 ▲ +4.0" | `▃▃▁▁▁·······▃▄` |
+| 🟢 Accessible | **Star RD historic buildings** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `··············` |
+| 🔴 Snowbound | **Acorn Woman (squaw) Mth LO** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `▁·▁▁▁▁······▃▃` |
+| 🔴 Snowbound | **AWLO Gate** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `··▁▁▁▁······▃▃` |
 
 **Status Scale:** 🟢 Accessible (0") | 🟡 Caution (<2") | 🟠 Extreme Caution (2–4") | 🔴 Snowbound (>4")
 
-**7-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"
+**14-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"
 
 > **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~247 acres**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~149 acres / ~6.5 million sq ft**—just under one **PLSS quarter-section** [160 acres]). Values represent modeled area averages across that footprint and may differ from localized drifts, wind-scoured ridges, or plowed roads.
 
