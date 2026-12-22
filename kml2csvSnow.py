@@ -185,14 +185,14 @@ def prune_kmz_cache(keep=14):
             os.remove(old_path)
         except OSError:
             pass
+import hashlib
 
 def fetch_snapshot_for_date(target_date, sites):
     os.makedirs(CACHE_DIR, exist_ok=True)
-    base = "https://www.nohrsc.noaa.gov/snow_model/GE"
+    base = "https://noaa.gov"
 
     for offset in (0, 1):
         d_str = (target_date - dt.timedelta(days=offset)).strftime("%Y%m%d")
-        # 1. Check local stash first for any cached hour matching this date
         cached = sorted([f for f in os.listdir(CACHE_DIR) if f.startswith(f"nohrsc_nsm_{d_str}") and f.endswith(".kmz")])
         candidates = [(os.path.join(CACHE_DIR, cached[0]), True)] if cached else [
             (f"{base}/{d_str}/nohrsc_nsm_{d_str}{hr}.kmz", False) for hr in ("05", "06", "12")
@@ -221,12 +221,18 @@ def fetch_snapshot_for_date(target_date, sites):
                     x = min(max(int(((s["lon"] - hit["west"]) / (hit["east"] - hit["west"])) * wid), 0), wid - 1)
                     y = min(max(int(((hit["north"] - s["lat"]) / (hit["north"] - hit["south"])) * hgt), 0), hgt - 1)
                     pi, rgb, alpha = get_px(x, y)
-                    results[s["name"]] = rgb_to_depth(rgb, pi, alpha)
+                    drange, din, status = rgb_to_depth(rgb, pi, alpha)
+
+                    # Extract tile ID (e.g., R005C004) + pixel (x, y) -> 4-char hex cell hash
+                    m_tile = re.search(r"(R\d+C\d+)", hit["href"])
+                    tile_id = m_tile.group(1) if m_tile else f"{hit['north']}:{hit['west']}"
+                    cell_hash = hashlib.sha1(f"{tile_id}:{x}:{y}".encode()).hexdigest()[:4].upper()
+
+                    results[s["name"]] = (drange, din, status, cell_hash)
                 return target_date.strftime("%Y-%m-%d"), results, source
             except Exception:
                 continue
     return target_date.strftime("%Y-%m-%d"), {}, ""
-
 
 def make_sparkline(vals):
     if not vals:
@@ -335,7 +341,6 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
 
 SESSION_URL = "https://share.google/aimode/YsrEoZsEtoT8B1mBj"
 
-
 def write_markdown(md_path, dates, sites, series):
     is_github = os.getenv("GITHUB_ACTIONS") == "true"
     run_source = "GitHub Actions" if is_github else "Local Standalone Run"
@@ -347,18 +352,19 @@ def write_markdown(md_path, dates, sites, series):
         f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*",
         "",
         "## Current Site Conditions (Sorted North -> South)",
-        f"| Status | Location | Yesterday | Current Depth | Trend | {span_days}-Day Trend |",
-        "| :--- | :--- | :--- | :--- | :---: | :---: |",
+        f"| Status | Location | Yesterday | Current Depth | Trend | {span_days}-Day Trend | Cell |",
+        "| :--- | :--- | :--- | :--- | :---: | :---: | :---: |",
     ]
     for s in sites:
         name = s["name"]
         site_vals = [series[d][name][1] for d in dates if name in series.get(d, {})]
         spark = f"`{make_sparkline(site_vals)}`"
         if name not in curr_data:
-            status, p_str, c_str, t_str = "⚪ N/A", "N/A", "Out of Bounds", "⚪ —"
+            status, p_str, c_str, t_str, cell_str = "⚪ N/A", "N/A", "Out of Bounds", "⚪ —", "—"
         else:
-            drange, din, status = curr_data[name]
+            drange, din, status, cell_hash = curr_data[name]
             c_str = f'{drange} (~{din:.1f}")'
+            cell_str = f"`{cell_hash}`"
             if name in prev_data:
                 pin = prev_data[name][1]
                 p_str = f'~{pin:.1f}"'
@@ -375,22 +381,22 @@ def write_markdown(md_path, dates, sites, series):
                 p_str = "N/A"
                 t_str = "⚪ —"
         lines.append(
-            f"| {status} | **{name}** | {p_str} | {c_str} | {t_str} | {spark} |"
+            f"| {status} | **{name}** | {p_str} | {c_str} | {t_str} | {spark} | {cell_str} |"
         )
     lines.extend([
         "",
-       '**Status Scale:** 🟢 Accessible (0") | 🔵 Advisory Caution (<2") | 🟡 Caution (2–4") | 🟠 Extreme Caution (4–8") | 🔴 Snowbound (>8")',
+        '**Status Scale:** 🟢 Accessible (0") | 🔵 Advisory Caution (<2") | 🟡 Caution (2–4") | 🟠 Extreme Caution (4–8") | 🔴 Snowbound (>8")',
         "",
         f'**{span_days}-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
         "",
-        "> **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~247 acres**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~149 acres / ~6.5 million sq ft**—just under one **PLSS quarter-section** [160 acres]). Values represent modeled area averages across that footprint and may differ from localized drifts, wind-scoured ridges, or plowed roads.",
+        "> **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~247 acres**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~149 acres / ~6.5 million sq ft**—just under one **PLSS quarter-section** [160 acres]). Values represent modeled area averages across that footprint and may differ from localized drifts, wind-scoured ridges, or plowed roads. Matching **Cell** hashes indicate two sites share the same raster pixel.",
         "",
         "---",
         f"*Built with assistance from [this AI design session]({SESSION_URL}).*",
     ])
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-        
+
 import argparse
 def main():
     parser = argparse.ArgumentParser(description="Extract NOHRSC snow depths for enabled KML places.")
