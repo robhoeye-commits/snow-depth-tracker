@@ -279,6 +279,48 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
     if not by_recipient:
         print("No threshold crossings detected.")
         return
+    footer = (
+        "\n---\n"
+        "Note: Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second grid cells "
+        "(~0.23 sq mi / ~6.5 million sq ft at 45.5° N) and represent modeled grid averages."
+    )
+    with smtplib.SMTP(smtp_host, smtp_port, timeout=20) as server:
+        server.starttls()
+        server.login(smtp_user, smtp_pass)
+        for recipient, alerts in by_recipient.items():
+            msg = email.message.EmailMessage()
+            msg["Subject"] = f"Snow Depth Threshold Alert ({curr_date})"
+            msg["From"] = os.getenv("SMTP_FROM", smtp_user)
+            msg["To"] = recipient
+            msg.set_content("The following monitored sites crossed their snow depth threshold:\n\n" + "\n".join(alerts) + footer)
+            server.send_message(msg)
+            print(f"Sent threshold alert email to {recipient} ({len(alerts)} site(s)).")
+
+    smtp_host, smtp_user, smtp_pass = os.getenv("SMTP_HOST"), os.getenv("SMTP_USER"), os.getenv("SMTP_PASS")
+    smtp_port = int(os.getenv("SMTP_PORT", "587"))
+    if not (smtp_host and smtp_user and smtp_pass):
+        print("SMTP secrets not configured; skipping email notifications.")
+        return
+    by_recipient = {}
+    for s in sites:
+        name, thresh = s["name"], s["threshold"]
+        if not s["notify"] or name not in prev_data or name not in curr_data:
+            continue
+        prev_range, prev_in, _ = prev_data[name]
+        curr_range, curr_in, curr_status = curr_data[name]
+        if (prev_in > thresh and curr_in <= thresh) or (prev_in <= thresh and curr_in > thresh):
+            direction = f"CROSSED BELOW THRESHOLD ({curr_status})" if curr_in <= thresh else f"EXCEEDED THRESHOLD ({curr_status})"
+            line = (
+                f"- {name}: {direction}\n"
+                f"  Previous ({prev_date}): {prev_range} (~{prev_in:.1f}\") -> Current ({curr_date}): {curr_range} (~{curr_in:.1f}\")\n"
+                f"  Site Threshold: {thresh:.1f}\" | Coordinates: {s['lat']:.5f}, {s['lon']:.5f}\n"
+                f"  Details: {s['notes'] or 'None'}\n"
+            )
+            for addr in s["notify"]:
+                by_recipient.setdefault(addr, []).append(line)
+    if not by_recipient:
+        print("No threshold crossings detected.")
+        return
     with smtplib.SMTP(smtp_host, smtp_port, timeout=20) as server:
         server.starttls()
         server.login(smtp_user, smtp_pass)
@@ -303,8 +345,8 @@ def write_markdown(md_path, dates, sites, series):
         f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*",
         "",
         "## Current Site Conditions (Sorted North -> South)",
-        "| Status | Location | Yesterday | Current Depth | Trend | 7-Day Trend | Details / Notes | Coordinates |",
-        "| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |",
+        "| Status | Location | Yesterday | Current Depth | Trend | 7-Day Trend |",
+        "| :--- | :--- | :--- | :--- | :---: | :---: |",
     ]
     for s in sites:
         name = s["name"]
@@ -331,19 +373,22 @@ def write_markdown(md_path, dates, sites, series):
                 p_str = "N/A"
                 t_str = "⚪ —"
         lines.append(
-            f'| {status} | **{name}** | {p_str} | {c_str} | {t_str} | {spark} | {s["notes"]} | `{s["lat"]:.5f}, {s["lon"]:.5f}` |'
+            f"| {status} | **{name}** | {p_str} | {c_str} | {t_str} | {spark} |"
         )
     lines.extend([
         "",
-        '**Status Scale:** 🟢 Accessible (0") | 🟡 Caution (<2") | 🟠 Extreme Caution (2–4") | 🔴 Snowbound (>4") &nbsp;•&nbsp; **7-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
+        '**Status Scale:** 🟢 Accessible (0") | 🟡 Caution (<2") | 🟠 Extreme Caution (2–4") | 🔴 Snowbound (>4")',
         "",
-        "> **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~10.76 million sq ft**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~6.5 million sq ft**). Values represent modeled grid-cell averages and may differ from localized drifts, wind-scoured ridges, or plowed roads.",
+        '**7-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
+        "",
+        "> **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~247 acres**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~149 acres / ~6.5 million sq ft**—just under one **PLSS quarter-section** [160 acres]). Values represent modeled area averages across that footprint and may differ from localized drifts, wind-scoured ridges, or plowed roads.",
         "",
         "---",
         f"*Built with assistance from [this AI design session]({SESSION_URL}).*",
     ])
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+
 
 def main():
     sites = extract_enabled_locations(LOCATIONS_FILE)
