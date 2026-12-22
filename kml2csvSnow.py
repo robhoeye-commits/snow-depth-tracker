@@ -173,6 +173,31 @@ def collect_depth_tiles(node, path="", out=None):
 
 CACHE_DIR = "cache_kmz"
 
+
+def to_maidenhead(lat, lon, precision=8):
+    """Converts (lat, lon) to a Maidenhead grid locator (default 8 chars, e.g., CN85pj42)."""
+    lon_adj = lon + 180.0
+    lat_adj = lat + 90.0
+    chars = []
+    # Pair 1: Field (18x18, A-R)
+    chars.append(chr(ord("A") + int(lon_adj // 20)))
+    chars.append(chr(ord("A") + int(lat_adj // 10)))
+    lon_rem, lat_rem = lon_adj % 20, lat_adj % 10
+    # Pair 2: Square (10x10, 0-9)
+    chars.append(str(int(lon_rem // 2)))
+    chars.append(str(int(lat_rem // 1)))
+    lon_rem, lat_rem = (lon_rem % 2) * 60, (lat_rem % 1) * 60  # convert to arcminutes
+    if precision >= 6:
+        # Pair 3: Subsquare (24x24, a-x: 5' lon x 2.5' lat)
+        chars.append(chr(ord("a") + int(lon_rem // 5)))
+        chars.append(chr(ord("a") + int(lat_rem // 2.5)))
+        lon_rem, lat_rem = (lon_rem % 5) / 5.0, (lat_rem % 2.5) / 2.5
+    if precision >= 8:
+        # Pair 4: Extended square (10x10, 0-9: 30" lon x 15" lat)
+        chars.append(str(int(lon_rem * 10)))
+        chars.append(str(int(lat_rem * 10)))
+    return "".join(chars)
+
 def prune_kmz_cache(keep=14):
     if not os.path.isdir(CACHE_DIR):
         return
@@ -185,11 +210,11 @@ def prune_kmz_cache(keep=14):
             os.remove(old_path)
         except OSError:
             pass
-import hashlib
 
 def fetch_snapshot_for_date(target_date, sites):
     os.makedirs(CACHE_DIR, exist_ok=True)
-    base = "https://noaa.gov"
+    host = "www.nohrsc.noaa.gov"
+    base = f"https://{host}/snow_model/GE"
 
     for offset in (0, 1):
         d_str = (target_date - dt.timedelta(days=offset)).strftime("%Y%m%d")
@@ -223,16 +248,15 @@ def fetch_snapshot_for_date(target_date, sites):
                     pi, rgb, alpha = get_px(x, y)
                     drange, din, status = rgb_to_depth(rgb, pi, alpha)
 
-                    # Extract tile ID (e.g., R005C004) + pixel (x, y) -> 4-char hex cell hash
-                    m_tile = re.search(r"(R\d+C\d+)", hit["href"])
-                    tile_id = m_tile.group(1) if m_tile else f"{hit['north']}:{hit['west']}"
-                    cell_hash = hashlib.sha1(f"{tile_id}:{x}:{y}".encode()).hexdigest()[:4].upper()
+                    cell_lon = hit["west"] + ((x + 0.5) / wid) * (hit["east"] - hit["west"])
+                    cell_lat = hit["north"] - ((y + 0.5) / hgt) * (hit["north"] - hit["south"])
+                    cell_grid = to_maidenhead(cell_lat, cell_lon, precision=8)
 
-                    results[s["name"]] = (drange, din, status, cell_hash)
+                    results[s["name"]] = (drange, din, status, cell_grid)
                 return target_date.strftime("%Y-%m-%d"), results, source
             except Exception:
                 continue
-    return target_date.strftime("%Y-%m-%d"), {}, ""
+    return target_date.strftime("%Y-%m-%d"), {}, "gak"
 
 def make_sparkline(vals):
     if not vals:
@@ -340,7 +364,6 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
             print(f"Sent threshold alert email to {recipient} ({len(alerts)} site(s)).")
 
 SESSION_URL = "https://share.google/aimode/YsrEoZsEtoT8B1mBj"
-
 def write_markdown(md_path, dates, sites, series):
     is_github = os.getenv("GITHUB_ACTIONS") == "true"
     run_source = "GitHub Actions" if is_github else "Local Standalone Run"
@@ -352,7 +375,7 @@ def write_markdown(md_path, dates, sites, series):
         f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*",
         "",
         "## Current Site Conditions (Sorted North -> South)",
-        f"| Status | Location | Yesterday | Current Depth | Trend | {span_days}-Day Trend | Cell |",
+        f"| Status | Location | Yesterday | Current Depth | Trend | {span_days}-Day Trend | Grid |",
         "| :--- | :--- | :--- | :--- | :---: | :---: | :---: |",
     ]
     for s in sites:
@@ -360,11 +383,11 @@ def write_markdown(md_path, dates, sites, series):
         site_vals = [series[d][name][1] for d in dates if name in series.get(d, {})]
         spark = f"`{make_sparkline(site_vals)}`"
         if name not in curr_data:
-            status, p_str, c_str, t_str, cell_str = "⚪ N/A", "N/A", "Out of Bounds", "⚪ —", "—"
+            status, p_str, c_str, t_str, grid_str = "⚪ N/A", "N/A", "Out of Bounds", "⚪ —", "—"
         else:
-            drange, din, status, cell_hash = curr_data[name]
+            drange, din, status, cell_grid = curr_data[name]
             c_str = f'{drange} (~{din:.1f}")'
-            cell_str = f"`{cell_hash}`"
+            grid_str = f"`{cell_grid}`"
             if name in prev_data:
                 pin = prev_data[name][1]
                 p_str = f'~{pin:.1f}"'
@@ -381,7 +404,7 @@ def write_markdown(md_path, dates, sites, series):
                 p_str = "N/A"
                 t_str = "⚪ —"
         lines.append(
-            f"| {status} | **{name}** | {p_str} | {c_str} | {t_str} | {spark} | {cell_str} |"
+            f"| {status} | **{name}** | {p_str} | {c_str} | {t_str} | {spark} | {grid_str} |"
         )
     lines.extend([
         "",
@@ -389,7 +412,7 @@ def write_markdown(md_path, dates, sites, series):
         "",
         f'**{span_days}-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
         "",
-        "> **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~247 acres**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~149 acres / ~6.5 million sq ft**—just under one **PLSS quarter-section** [160 acres]). Values represent modeled area averages across that footprint and may differ from localized drifts, wind-scoured ridges, or plowed roads. Matching **Cell** hashes indicate two sites share the same raster pixel.",
+        "> **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~247 acres**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~149 acres / ~6.5 million sq ft**—just under one **PLSS quarter-section** [160 acres]). Values represent modeled area averages across that footprint and may differ from localized drifts, wind-scoured ridges, or plowed roads. Matching **Grid** (8-character Maidenhead) codes indicate two sites share the same raster pixel.",
         "",
         "---",
         f"*Built with assistance from [this AI design session]({SESSION_URL}).*",
