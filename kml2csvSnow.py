@@ -296,26 +296,39 @@ def write_markdown(md_path, dates, sites, series):
             status, p_str, c_str, t_str = "⚪ N/A", "N/A", "Out of Bounds", "⚪ —"
         else:
             drange, din = curr_data[name]
-            status = "🟢 Accessible" if din < thresh else ("🟡 Caution" if din < 12.0 else "🔴 Snowbound")
+            if din <= 0.0:
+                status = "🟢 Accessible"
+            elif din <= 1.0:
+                status = "🟡 Caution"
+            else:
+                status = "🔴 Snowbound"
             c_str = f'{drange} (~{din:.1f}")'
             if name in prev_data:
                 pin = prev_data[name][1]
                 p_str = f'~{pin:.1f}"'
                 diff = din - pin
                 if din == 0.0 and pin == 0.0:
-                    t_str = "⬜ — 0.0\""
+                    t_str = '⬜ — 0.0"'
                 elif diff > 0:
                     t_str = f'🟥 ▲ +{diff:.1f}"'
                 elif diff < 0:
                     t_str = f'🟩 ▼ {diff:.1f}"'
                 else:
-                    t_str = "🟨 ▶ 0.0\""
+                    t_str = '🟨 ▶ 0.0"'
             else:
                 p_str = "N/A"
                 t_str = "⚪ —"
         lines.append(
             f'| {status} | **{name}** | {p_str} | {c_str} | {t_str} | {spark} | {s["notes"]} | `{s["lat"]:.5f}, {s["lon"]:.5f}` |'
         )
+
+    lines.extend([
+        "",
+        '**7-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
+        "",
+        "> **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~10.76 million sq ft**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~6.5 million sq ft**). Values represent modeled grid-cell averages and may differ from localized drifts, wind-scoured ridges, or plowed roads.",
+    ])
+
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
