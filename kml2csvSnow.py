@@ -90,13 +90,20 @@ def extract_enabled_locations(filepath):
             name_el, coords_el, desc_el = node.find("{*}name"), node.find(".//{*}coordinates"), node.find("{*}description")
             if coords_el is not None and coords_el.text:
                 name = name_el.text.strip() if (name_el is not None and name_el.text) else "Unnamed"
-                pts = [(float(c.split(",")[0]), float(c.split(",")[1])) for c in coords_el.text.strip().split() if len(c.split(",")) >= 2]
+                pts = []
+                for c in coords_el.text.strip().split():
+                    parts = c.split(",")
+                    if len(parts) >= 2:
+                        alt = float(parts[2]) if len(parts) >= 3 else 0.0
+                        pts.append((float(parts[0]), float(parts[1]), alt))
                 if pts:
                     lat = pts[0][1] if len(pts) == 1 else sum(p[1] for p in pts) / len(pts)
                     lon = pts[0][0] if len(pts) == 1 else sum(p[0] for p in pts) / len(pts)
+                    alt_m = pts[0][2] if len(pts) == 1 else sum(p[2] for p in pts) / len(pts)
                     label = name if len(pts) == 1 else f"{name} (Center)"
                     meta = parse_description_meta(desc_el.text if desc_el is not None else "")
-                    sites.append({"name": label, "lat": lat, "lon": lon, **meta})
+                    elev_ft = fetch_elevation_ft(lat, lon, alt_m)
+                    sites.append({"name": label, "lat": lat, "lon": lon, "elev_ft": elev_ft, **meta})
         else:
             for ch in node: walk(ch)
     walk(root)
@@ -172,6 +179,41 @@ def collect_depth_tiles(node, path="", out=None):
     return out
 
 CACHE_DIR = "cache_kmz"
+import json
+
+ELEV_CACHE_FILE = os.path.join(CACHE_DIR, "elevations.json")
+
+def fetch_elevation_ft(lat, lon, kml_alt_m=0.0):
+    """Returns site elevation in feet from KML altitude (if > 0) or USGS 3DEP EPQS API."""
+    if kml_alt_m and kml_alt_m > 0.0:
+        return int(round(kml_alt_m * 3.28084))
+
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    cache = {}
+    if os.path.exists(ELEV_CACHE_FILE):
+        try:
+            with open(ELEV_CACHE_FILE, "r", encoding="utf-8") as f:
+                cache = json.load(f)
+        except Exception:
+            cache = {}
+
+    key = f"{lat:.5f},{lon:.5f}"
+    if key in cache:
+        return cache[key]
+
+    url = f"https://nationalmap.gov{lon}&y={lat}&wkid=4326&units=Feet&includeDate=false"
+    try:
+        data = json.loads(load_bytes(url).decode("utf-8"))
+        val = float(data["value"])
+        if val > -1000:
+            elev_ft = int(round(val))
+            cache[key] = elev_ft
+            with open(ELEV_CACHE_FILE, "w", encoding="utf-8") as f:
+                json.dump(cache, f, indent=2)
+            return elev_ft
+    except Exception:
+        pass
+    return None
 
 def to_maidenhead(lat, lon, precision=8):
     """Converts (lat, lon) to a Maidenhead grid locator (8 chars, e.g., CN85pj41)."""
@@ -385,8 +427,8 @@ def write_markdown(md_path, dates, sites, series):
         f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*",
         "",
         "## Current Site Conditions (Sorted North -> South)",
-        f"| Status | Location | Yesterday | Current Depth | Trend | {span_days}-Day Trend | Grid |",
-        "| :--- | :--- | :--- | :--- | :---: | :---: | :---: |",
+        f"| Status | Location | Elev | Yesterday | Current Depth | Trend | {span_days}-Day Trend | Grid |",
+        "| :--- | :--- | :---: | :--- | :--- | :---: | :---: | :---: |",
     ]
     for s in sites:
         name = s["name"]
@@ -413,9 +455,11 @@ def write_markdown(md_path, dates, sites, series):
             else:
                 p_str = "N/A"
                 t_str = "⚪ —"
+        elev_str = f"{s['elev_ft']:,} ft" if s.get("elev_ft") is not None else "—"
         lines.append(
-            f"| {status} | **{name}** | {p_str} | {c_str} | {t_str} | {spark} | {grid_str} |"
+            f"| {status} | **{name}** | {elev_str} | {p_str} | {c_str} | {t_str} | {spark} | {grid_str} |"
         )
+        
     lines.extend([
         "",
         '**Status Scale:** 🟢 Clear (Bare, 0") | 🔵 Passable (Trace, <2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Impassable (Deep, >8")',
