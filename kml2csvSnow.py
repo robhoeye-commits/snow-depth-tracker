@@ -173,29 +173,42 @@ def collect_depth_tiles(node, path="", out=None):
 
 CACHE_DIR = "cache_kmz"
 
-
 def to_maidenhead(lat, lon, precision=8):
-    """Converts (lat, lon) to a Maidenhead grid locator (default 8 chars, e.g., CN85pj42)."""
-    lon_adj = lon + 180.0
-    lat_adj = lat + 90.0
+    """Converts (lat, lon) to a Maidenhead grid locator (8 chars, e.g., CN85pj41)."""
+    lon_adj = round(lon + 180.0, 10)
+    lat_adj = round(lat + 90.0, 10)
     chars = []
-    # Pair 1: Field (18x18, A-R)
-    chars.append(chr(ord("A") + int(lon_adj // 20)))
-    chars.append(chr(ord("A") + int(lat_adj // 10)))
-    lon_rem, lat_rem = lon_adj % 20, lat_adj % 10
-    # Pair 2: Square (10x10, 0-9)
-    chars.append(str(int(lon_rem // 2)))
-    chars.append(str(int(lat_rem // 1)))
-    lon_rem, lat_rem = (lon_rem % 2) * 60, (lat_rem % 1) * 60  # convert to arcminutes
+
+    # Pair 1: Field (20 deg lon x 10 deg lat, A-R)
+    f_lon = int(lon_adj // 20)
+    f_lat = int(lat_adj // 10)
+    chars.append(chr(ord("A") + f_lon))
+    chars.append(chr(ord("A") + f_lat))
+
+    # Pair 2: Square (2 deg lon x 1 deg lat, 0-9)
+    rem_lon = round(lon_adj - f_lon * 20, 10)
+    rem_lat = round(lat_adj - f_lat * 10, 10)
+    s_lon = int(rem_lon // 2)
+    s_lat = int(rem_lat // 1)
+    chars.append(str(s_lon))
+    chars.append(str(s_lat))
+
     if precision >= 6:
-        # Pair 3: Subsquare (24x24, a-x: 5' lon x 2.5' lat)
-        chars.append(chr(ord("a") + int(lon_rem // 5)))
-        chars.append(chr(ord("a") + int(lat_rem // 2.5)))
-        lon_rem, lat_rem = (lon_rem % 5) / 5.0, (lat_rem % 2.5) / 2.5
+        # Pair 3: Subsquare (5' lon x 2.5' lat, a-x)
+        rem_lon = round((rem_lon - s_lon * 2) * 60, 10)
+        rem_lat = round((rem_lat - s_lat * 1) * 60, 10)
+        sub_lon = int(rem_lon // 5)
+        sub_lat = int(rem_lat // 2.5)
+        chars.append(chr(ord("a") + sub_lon))
+        chars.append(chr(ord("a") + sub_lat))
+
     if precision >= 8:
-        # Pair 4: Extended square (10x10, 0-9: 30" lon x 15" lat)
-        chars.append(str(int(lon_rem * 10)))
-        chars.append(str(int(lat_rem * 10)))
+        # Pair 4: Extended square (30" lon x 15" lat, 0-9)
+        ext_lon = round((rem_lon - sub_lon * 5) / 5.0, 10)
+        ext_lat = round((rem_lat - sub_lat * 2.5) / 2.5, 10)
+        chars.append(str(min(int(ext_lon * 10), 9)))
+        chars.append(str(min(int(ext_lat * 10), 9)))
+
     return "".join(chars)
 
 def prune_kmz_cache(keep=14):
@@ -247,10 +260,7 @@ def fetch_snapshot_for_date(target_date, sites):
                     y = min(max(int(((hit["north"] - s["lat"]) / (hit["north"] - hit["south"])) * hgt), 0), hgt - 1)
                     pi, rgb, alpha = get_px(x, y)
                     drange, din, status = rgb_to_depth(rgb, pi, alpha)
-
-                    cell_lon = hit["west"] + ((x + 0.5) / wid) * (hit["east"] - hit["west"])
-                    cell_lat = hit["north"] - ((y + 0.5) / hgt) * (hit["north"] - hit["south"])
-                    cell_grid = to_maidenhead(cell_lat, cell_lon, precision=8)
+                    cell_grid = to_maidenhead(s["lat"], s["lon"], precision=8)
 
                     results[s["name"]] = (drange, din, status, cell_grid)
                 return target_date.strftime("%Y-%m-%d"), results, source
@@ -412,7 +422,7 @@ def write_markdown(md_path, dates, sites, series):
         "",
         f'**{span_days}-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
         "",
-        "> **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~247 acres**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~149 acres / ~6.5 million sq ft**—just under one **PLSS quarter-section** [160 acres]). Values represent modeled area averages across that footprint and may differ from localized drifts, wind-scoured ridges, or plowed roads. Matching **Grid** (8-character Maidenhead) codes indicate two sites share the same raster pixel.",
+        "> **Data Resolution & Grid Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~247 acres**; at ~45.5° N latitude, each pixel spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~149 acres / ~6.5 million sq ft**—just under one **PLSS quarter-section** [160 acres]). Values represent modeled area averages and may differ from localized drifts, wind-scoured ridges, or plowed roads. **Grid** values use 8-character Maidenhead locators (**30\" lon × 15\" lat**, or ~2,135 ft × ~1,519 ft / ~74.5 acres at 45.5° N); because Maidenhead cells are half the height of a 30\" × 30\" NOHRSC pixel and aligned to degree boundaries rather than raster edges (up to a **~15\" / ~1,500 ft offset**), two adjacent Maidenhead cells (especially consecutive even/odd final digits) often fall within the same NOHRSC snow pixel.",
         "",
         "---",
         f"*Built with assistance from [this AI design session]({SESSION_URL}).*",

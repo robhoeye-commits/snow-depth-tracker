@@ -86,16 +86,6 @@
 			<fill>0</fill>
 		</PolyStyle>
 	</Style>
-	<StyleMap id="m_ylw-pushpin">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#s_ylw-pushpin0</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#s_ylw-pushpin_hl1</styleUrl>
-		</Pair>
-	</StyleMap>
 	<StyleMap id="m_ylw-pushpin0">
 		<Pair>
 			<key>normal</key>
@@ -104,6 +94,16 @@
 		<Pair>
 			<key>highlight</key>
 			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="m_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin0</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl1</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="m_ylw-pushpin00">
@@ -306,6 +306,26 @@
 			<styleUrl>#sh_picnic</styleUrl>
 		</Pair>
 	</StyleMap>
+	<StyleMap id="msn_ylw-pushpin1">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#sn_ylw-pushpin1</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#sh_ylw-pushpin1</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="msn_ylw-pushpin2">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#sn_ylw-pushpin2</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#sh_ylw-pushpin2</styleUrl>
+		</Pair>
+	</StyleMap>
 	<StyleMap id="msn_ylw-pushpin">
 		<Pair>
 			<key>normal</key>
@@ -314,16 +334,6 @@
 		<Pair>
 			<key>highlight</key>
 			<styleUrl>#sh_ylw-pushpin</styleUrl>
-		</Pair>
-	</StyleMap>
-	<StyleMap id="msn_ylw-pushpin1">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#sn_ylw-pushpin2</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#sh_ylw-pushpin2</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="msn_ylw-pushpin0">
@@ -346,14 +356,14 @@
 			<styleUrl>#sh_ylw-pushpin00</styleUrl>
 		</Pair>
 	</StyleMap>
-	<StyleMap id="msn_ylw-pushpin2">
+	<StyleMap id="msn_ylw-pushpin20">
 		<Pair>
 			<key>normal</key>
-			<styleUrl>#sn_ylw-pushpin1</styleUrl>
+			<styleUrl>#sn_ylw-pushpin10</styleUrl>
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#sh_ylw-pushpin1</styleUrl>
+			<styleUrl>#sh_ylw-pushpin10</styleUrl>
 		</Pair>
 	</StyleMap>
 	<Style id="s_ylw-pushpin">
@@ -676,6 +686,19 @@
 			<hotSpot x="0.5" y="0" xunits="fraction" yunits="fraction"/>
 		</IconStyle>
 	</Style>
+	<Style id="sh_ylw-pushpin1">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<BalloonStyle>
+		</BalloonStyle>
+		<ListStyle>
+		</ListStyle>
+	</Style>
 	<Style id="sh_ylw-pushpin0">
 		<IconStyle>
 			<scale>1.3</scale>
@@ -707,7 +730,7 @@
 			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
 		</IconStyle>
 	</Style>
-	<Style id="sh_ylw-pushpin1">
+	<Style id="sh_ylw-pushpin10">
 		<IconStyle>
 			<scale>1.3</scale>
 			<Icon>
@@ -991,6 +1014,19 @@
 			<hotSpot x="0.5" y="0" xunits="fraction" yunits="fraction"/>
 		</IconStyle>
 	</Style>
+	<Style id="sn_ylw-pushpin1">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<BalloonStyle>
+		</BalloonStyle>
+		<ListStyle>
+		</ListStyle>
+	</Style>
 	<Style id="sn_ylw-pushpin0">
 		<IconStyle>
 			<scale>1.1</scale>
@@ -1022,7 +1058,7 @@
 			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
 		</IconStyle>
 	</Style>
-	<Style id="sn_ylw-pushpin1">
+	<Style id="sn_ylw-pushpin10">
 		<IconStyle>
 			<scale>1.1</scale>
 			<Icon>
@@ -1176,7 +1212,7 @@
 					<roll>89.86488552715913</roll>
 					<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 				</Camera>
-				<styleUrl>#msn_ylw-pushpin1</styleUrl>
+				<styleUrl>#msn_ylw-pushpin2</styleUrl>
 				<Point>
 					<gx:drawOrder>1</gx:drawOrder>
 					<coordinates>-121.9678885029583,44.77481295591809,0</coordinates>
@@ -1369,6 +1405,7 @@
 		</Folder>
 		<Folder>
 			<name>SMS</name>
+			<open>1</open>
 			<Document>
 				<name>high rock lookout.kmz</name>
 				<visibility>0</visibility>
@@ -1467,7 +1504,6 @@
 			</Document>
 			<Folder>
 				<name>buildings</name>
-				<open>1</open>
 				<Placemark>
 					<name>Randle Workcenter Barn</name>
 					<Camera>
@@ -1639,7 +1675,6 @@
 			</Folder>
 			<Folder>
 				<name>Lookouts</name>
-				<open>1</open>
 				<Placemark>
 					<name>High Rock LO</name>
 					<LookAt>
@@ -1817,6 +1852,23 @@
 				<name>waypoints</name>
 				<open>1</open>
 				<Placemark>
+					<name>AWLO Gate</name>
+					<LookAt>
+						<longitude>-123.0182275019655</longitude>
+						<latitude>42.06878570680325</latitude>
+						<altitude>0</altitude>
+						<heading>-0.902473295212132</heading>
+						<tilt>0</tilt>
+						<range>352.9772963993831</range>
+						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+					</LookAt>
+					<styleUrl>#msn_ylw-pushpin20</styleUrl>
+					<Point>
+						<gx:drawOrder>1</gx:drawOrder>
+						<coordinates>-123.0184846200297,42.06915497937376,0</coordinates>
+					</Point>
+				</Placemark>
+				<Placemark>
 					<name>AWLO Parking</name>
 					<visibility>0</visibility>
 					<LookAt>
@@ -1828,27 +1880,10 @@
 						<range>200.9661710372727</range>
 						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 					</LookAt>
-					<styleUrl>#msn_ylw-pushpin2</styleUrl>
+					<styleUrl>#msn_ylw-pushpin20</styleUrl>
 					<Point>
 						<gx:drawOrder>1</gx:drawOrder>
 						<coordinates>-123.0114349915443,42.06967088281924,0</coordinates>
-					</Point>
-				</Placemark>
-				<Placemark>
-					<name>AWLO Gate</name>
-					<LookAt>
-						<longitude>-123.0182275019655</longitude>
-						<latitude>42.06878570680325</latitude>
-						<altitude>0</altitude>
-						<heading>-0.902473295212132</heading>
-						<tilt>0</tilt>
-						<range>352.9772963993831</range>
-						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
-					</LookAt>
-					<styleUrl>#msn_ylw-pushpin2</styleUrl>
-					<Point>
-						<gx:drawOrder>1</gx:drawOrder>
-						<coordinates>-123.0184846200297,42.06915497937376,0</coordinates>
 					</Point>
 				</Placemark>
 				<Placemark>
@@ -1866,6 +1901,41 @@
 					<Point>
 						<gx:drawOrder>1</gx:drawOrder>
 						<coordinates>-122.0868985669246,44.81861863196004,0</coordinates>
+					</Point>
+				</Placemark>
+				<Placemark>
+					<name>GBLO Upper Gate</name>
+					<visibility>0</visibility>
+					<LookAt>
+						<longitude>-122.0828722773555</longitude>
+						<latitude>44.81402798722426</latitude>
+						<altitude>0</altitude>
+						<heading>-12.95917102547263</heading>
+						<tilt>10.82843648778958</tilt>
+						<range>283.5058180574304</range>
+						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+					</LookAt>
+					<styleUrl>#msn_ylw-pushpin10</styleUrl>
+					<Point>
+						<gx:drawOrder>1</gx:drawOrder>
+						<coordinates>-122.0831246593042,44.81415127671831,0</coordinates>
+					</Point>
+				</Placemark>
+				<Placemark>
+					<name>GBLO Parking</name>
+					<LookAt>
+						<longitude>-122.0808454752228</longitude>
+						<latitude>44.80706542959733</latitude>
+						<altitude>0</altitude>
+						<heading>-0.6799584466667594</heading>
+						<tilt>30.0006987858768</tilt>
+						<range>155.2399317212748</range>
+						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+					</LookAt>
+					<styleUrl>#msn_ylw-pushpin10</styleUrl>
+					<Point>
+						<gx:drawOrder>1</gx:drawOrder>
+						<coordinates>-122.0809737865206,44.80724941987179,0</coordinates>
 					</Point>
 				</Placemark>
 				<Placemark>
@@ -1887,6 +1957,7 @@
 				</Placemark>
 				<Placemark>
 					<name>SMLO Parking</name>
+					<visibility>0</visibility>
 					<LookAt>
 						<longitude>-121.9275455795397</longitude>
 						<latitude>44.3862378950601</latitude>
@@ -1903,20 +1974,20 @@
 					</Point>
 				</Placemark>
 				<Placemark>
-					<name>GBLO Parking</name>
+					<name>PPLO Gate</name>
 					<LookAt>
-						<longitude>-122.0808454752228</longitude>
-						<latitude>44.80706542959733</latitude>
+						<longitude>-123.8307435158223</longitude>
+						<latitude>42.28098428705506</latitude>
 						<altitude>0</altitude>
-						<heading>-0.6799584466667594</heading>
-						<tilt>30.0006987858768</tilt>
-						<range>155.2399317212748</range>
+						<heading>-8.780219834751584</heading>
+						<tilt>12.56844970194926</tilt>
+						<range>244.735083036037</range>
 						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 					</LookAt>
 					<styleUrl>#msn_ylw-pushpin10</styleUrl>
 					<Point>
 						<gx:drawOrder>1</gx:drawOrder>
-						<coordinates>-122.0809737865206,44.80724941987179,0</coordinates>
+						<coordinates>-123.8307882208473,42.28118834364684,0</coordinates>
 					</Point>
 				</Placemark>
 				<Placemark>
@@ -1954,26 +2025,7 @@
 					</Point>
 				</Placemark>
 				<Placemark>
-					<name>PPLO Gate</name>
-					<visibility>0</visibility>
-					<LookAt>
-						<longitude>-123.8307435158223</longitude>
-						<latitude>42.28098428705506</latitude>
-						<altitude>0</altitude>
-						<heading>-8.780219834751584</heading>
-						<tilt>12.56844970194926</tilt>
-						<range>244.735083036037</range>
-						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
-					</LookAt>
-					<styleUrl>#msn_ylw-pushpin10</styleUrl>
-					<Point>
-						<gx:drawOrder>1</gx:drawOrder>
-						<coordinates>-123.8307882208473,42.28118834364684,0</coordinates>
-					</Point>
-				</Placemark>
-				<Placemark>
 					<name>FBLO Gate</name>
-					<visibility>0</visibility>
 					<LookAt>
 						<longitude>-120.8504960941613</longitude>
 						<latitude>43.60814423708074</latitude>
@@ -1990,21 +2042,38 @@
 					</Point>
 				</Placemark>
 				<Placemark>
-					<name>GBLO Upper Gate</name>
+					<name>FBLO Parking</name>
 					<visibility>0</visibility>
 					<LookAt>
-						<longitude>-122.0828722773555</longitude>
-						<latitude>44.81402798722426</latitude>
+						<longitude>-120.8426046503958</longitude>
+						<latitude>43.61045480229778</latitude>
 						<altitude>0</altitude>
-						<heading>-12.95917102547263</heading>
-						<tilt>10.82843648778958</tilt>
-						<range>283.5058180574304</range>
+						<heading>-10.19416235245773</heading>
+						<tilt>0</tilt>
+						<range>164.3692718058848</range>
 						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 					</LookAt>
-					<styleUrl>#msn_ylw-pushpin10</styleUrl>
+					<styleUrl>#msn_ylw-pushpin2</styleUrl>
 					<Point>
 						<gx:drawOrder>1</gx:drawOrder>
-						<coordinates>-122.0831246593042,44.81415127671831,0</coordinates>
+						<coordinates>-120.8427707049513,43.61059075963018,0</coordinates>
+					</Point>
+				</Placemark>
+				<Placemark>
+					<name>WLO Gate</name>
+					<LookAt>
+						<longitude>-124.1605078316355</longitude>
+						<latitude>42.46712044257295</latitude>
+						<altitude>0</altitude>
+						<heading>3.784112028857752</heading>
+						<tilt>41.35086142124474</tilt>
+						<range>482.5856422793346</range>
+						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+					</LookAt>
+					<styleUrl>#msn_ylw-pushpin1</styleUrl>
+					<Point>
+						<gx:drawOrder>1</gx:drawOrder>
+						<coordinates>-124.1603897756367,42.4675845297246,0</coordinates>
 					</Point>
 				</Placemark>
 				<Placemark>
@@ -2026,20 +2095,20 @@
 					</Point>
 				</Placemark>
 				<Placemark>
-					<name>FBLO Parking</name>
+					<name>HLO Gate</name>
 					<LookAt>
-						<longitude>-120.8426046503958</longitude>
-						<latitude>43.61045480229778</latitude>
+						<longitude>-122.3223514664578</longitude>
+						<latitude>43.85102424057599</latitude>
 						<altitude>0</altitude>
-						<heading>-10.19416235245773</heading>
+						<heading>5.031342511528446</heading>
 						<tilt>0</tilt>
-						<range>164.3692718058848</range>
+						<range>169.1128096721433</range>
 						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 					</LookAt>
 					<styleUrl>#msn_ylw-pushpin1</styleUrl>
 					<Point>
 						<gx:drawOrder>1</gx:drawOrder>
-						<coordinates>-120.8427707049513,43.61059075963018,0</coordinates>
+						<coordinates>-122.3225193455924,43.85110051552901,0</coordinates>
 					</Point>
 				</Placemark>
 				<Placemark>
@@ -2071,7 +2140,7 @@
 						<range>871.1658386568275</range>
 						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 					</LookAt>
-					<styleUrl>#msn_ylw-pushpin1</styleUrl>
+					<styleUrl>#msn_ylw-pushpin2</styleUrl>
 					<Point>
 						<gx:drawOrder>1</gx:drawOrder>
 						<coordinates>-122.1363678002178,44.27686003416306,0</coordinates>
