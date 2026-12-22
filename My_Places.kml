@@ -1290,7 +1290,7 @@
 				</Point>
 			</Placemark>
 			<Placemark>
-				<name>Benett pass</name>
+				<name>Blue Box Pass</name>
 				<LookAt>
 					<longitude>-121.6773900417729</longitude>
 					<latitude>45.20477260606656</latitude>
@@ -1304,6 +1304,23 @@
 				<Point>
 					<gx:drawOrder>1</gx:drawOrder>
 					<coordinates>-121.6975345092493,45.20703812561713,0</coordinates>
+				</Point>
+			</Placemark>
+			<Placemark>
+				<name>Santiam Pass</name>
+				<LookAt>
+					<longitude>-121.8402398544324</longitude>
+					<latitude>44.42440910226529</latitude>
+					<altitude>0</altitude>
+					<heading>3.432731144942265</heading>
+					<tilt>8.214433107293685</tilt>
+					<range>2632.012921445955</range>
+					<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+				</LookAt>
+				<styleUrl>#m_ylw-pushpin0</styleUrl>
+				<Point>
+					<gx:drawOrder>1</gx:drawOrder>
+					<coordinates>-121.8497582564989,44.4237465357071,0</coordinates>
 				</Point>
 			</Placemark>
 		</Folder>
