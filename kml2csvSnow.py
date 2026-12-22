@@ -14,15 +14,29 @@ DAYS_TO_FETCH = 14
 DEFAULT_THRESHOLD_IN = 2.0
 
 NOHRSC_DEPTH_SCALE = [
-    ((255, 255, 255), "0.0 in", 0.0),       ((235, 245, 255), "Trace - 2 in", 1.0),
-    ((210, 235, 255), "Trace - 2 in", 1.0), ((180, 215, 255), "2 - 4 in", 3.0),
-    ((140, 190, 255), "4 - 8 in", 6.0),     ((100, 160, 255), "8 - 12 in", 10.0),
-    ((50, 120, 240),  "12 - 20 in", 16.0),  ((0, 75, 210),    "20 - 30 in", 25.0),
-    ((0, 35, 165),    "30 - 40 in", 35.0),  ((85, 0, 175),    "40 - 60 in", 50.0),
-    ((145, 0, 165),   "60 - 80 in", 70.0),  ((205, 0, 130),   "80 - 100 in", 90.0),
-    ((245, 55, 65),   "100 - 150 in", 125.0), ((255, 145, 0), "150 - 200 in", 175.0),
-    ((255, 225, 100), "> 200 in", 200.0),
+    ((255, 255, 255), "0.0 in",       0.0,   "🟢 Accessible"),
+    ((235, 245, 255), "Trace - 2 in", 1.0,   "🟡 Caution"),
+    ((210, 235, 255), "Trace - 2 in", 1.0,   "🟡 Caution"),
+    ((180, 215, 255), "2 - 4 in",     3.0,   "🟠 Extreme Caution"),
+    ((140, 190, 255), "4 - 8 in",     6.0,   "🔴 Snowbound"),
+    ((100, 160, 255), "8 - 12 in",    10.0,  "🔴 Snowbound"),
+    ((50, 120, 240),  "12 - 20 in",   16.0,  "🔴 Snowbound"),
+    ((0, 75, 210),    "20 - 30 in",   25.0,  "🔴 Snowbound"),
+    ((0, 35, 165),    "30 - 40 in",   35.0,  "🔴 Snowbound"),
+    ((85, 0, 175),    "40 - 60 in",   50.0,  "🔴 Snowbound"),
+    ((145, 0, 165),   "60 - 80 in",   70.0,  "🔴 Snowbound"),
+    ((205, 0, 130),   "80 - 100 in",  90.0,  "🔴 Snowbound"),
+    ((245, 55, 65),   "100 - 150 in", 125.0, "🔴 Snowbound"),
+    ((255, 145, 0),   "150 - 200 in", 175.0, "🔴 Snowbound"),
+    ((255, 225, 100), "> 200 in",     200.0, "🔴 Snowbound"),
 ]
+
+def rgb_to_depth(rgb, pal_idx, alpha):
+    if alpha == 0 or pal_idx == 0 or rgb in ((255, 255, 255), (0, 0, 0)):
+        return "0.0 in", 0.0, "🟢 Accessible"
+    r, g, b = rgb
+    best = min(NOHRSC_DEPTH_SCALE, key=lambda item: math.hypot(r - item[0][0], g - item[0][1], b - item[0][2]))
+    return best[1], best[2], best[3]
 
 def load_bytes(source):
     if source.startswith(("http://", "https://")):
@@ -88,7 +102,7 @@ def extract_enabled_locations(filepath):
     walk(root)
     return sorted(sites, key=lambda s: s["lat"], reverse=True)
 
-def rgb_to_depth(rgb, pal_idx, alpha):
+def rgb_to_depthx(rgb, pal_idx, alpha):
     if alpha == 0 or pal_idx == 0 or rgb in ((255, 255, 255), (0, 0, 0)):
         return "0.0 in", 0.0
     r, g, b = rgb
@@ -248,18 +262,20 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
     by_recipient = {}
     for s in sites:
         name, thresh = s["name"], s["threshold"]
-        if not s["notify"] or name not in prev_data or name not in curr_data: continue
-        prev_range, prev_in = prev_data[name]
-        curr_range, curr_in = curr_data[name]
-        if (prev_in >= thresh and curr_in < thresh) or (prev_in < thresh and curr_in >= thresh):
-            direction = "NOW ACCESSIBLE (dropped below threshold)" if curr_in < thresh else "NOW SNOWBOUND (rose above threshold)"
+        if not s["notify"] or name not in prev_data or name not in curr_data:
+            continue
+        prev_range, prev_in, _ = prev_data[name]
+        curr_range, curr_in, curr_status = curr_data[name]
+        if (prev_in > thresh and curr_in <= thresh) or (prev_in <= thresh and curr_in > thresh):
+            direction = f"CROSSED BELOW THRESHOLD ({curr_status})" if curr_in <= thresh else f"EXCEEDED THRESHOLD ({curr_status})"
             line = (
                 f"- {name}: {direction}\n"
                 f"  Previous ({prev_date}): {prev_range} (~{prev_in:.1f}\") -> Current ({curr_date}): {curr_range} (~{curr_in:.1f}\")\n"
                 f"  Site Threshold: {thresh:.1f}\" | Coordinates: {s['lat']:.5f}, {s['lon']:.5f}\n"
                 f"  Details: {s['notes'] or 'None'}\n"
             )
-            for addr in s["notify"]: by_recipient.setdefault(addr, []).append(line)
+            for addr in s["notify"]:
+                by_recipient.setdefault(addr, []).append(line)
     if not by_recipient:
         print("No threshold crossings detected.")
         return
@@ -275,6 +291,8 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
             server.send_message(msg)
             print(f"Sent threshold alert email to {recipient} ({len(alerts)} site(s)).")
 
+SESSION_URL = "https://share.google/aimode/YsrEoZsEtoT8B1mBj"
+
 def write_markdown(md_path, dates, sites, series):
     is_github = os.getenv("GITHUB_ACTIONS") == "true"
     run_source = "GitHub Actions" if is_github else "Local Standalone Run"
@@ -289,19 +307,13 @@ def write_markdown(md_path, dates, sites, series):
         "| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |",
     ]
     for s in sites:
-        name, thresh = s["name"], s["threshold"]
+        name = s["name"]
         site_vals = [series[d][name][1] for d in dates[-7:] if name in series.get(d, {})]
         spark = f"`{make_sparkline(site_vals)}`"
         if name not in curr_data:
             status, p_str, c_str, t_str = "⚪ N/A", "N/A", "Out of Bounds", "⚪ —"
         else:
-            drange, din = curr_data[name]
-            if din <= 0.0:
-                status = "🟢 Accessible"
-            elif din <= 1.0:
-                status = "🟡 Caution"
-            else:
-                status = "🔴 Snowbound"
+            drange, din, status = curr_data[name]
             c_str = f'{drange} (~{din:.1f}")'
             if name in prev_data:
                 pin = prev_data[name][1]
@@ -321,14 +333,15 @@ def write_markdown(md_path, dates, sites, series):
         lines.append(
             f'| {status} | **{name}** | {p_str} | {c_str} | {t_str} | {spark} | {s["notes"]} | `{s["lat"]:.5f}, {s["lon"]:.5f}` |'
         )
-
     lines.extend([
         "",
-        '**7-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
+        '**Status Scale:** 🟢 Accessible (0") | 🟡 Caution (<2") | 🟠 Extreme Caution (2–4") | 🔴 Snowbound (>4") &nbsp;•&nbsp; **7-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
         "",
         "> **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~10.76 million sq ft**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~6.5 million sq ft**). Values represent modeled grid-cell averages and may differ from localized drifts, wind-scoured ridges, or plowed roads.",
+        "",
+        "---",
+        f"*Built with assistance from [this AI design session]({SESSION_URL}).*",
     ])
-
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 

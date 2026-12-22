@@ -1,5 +1,5 @@
 # NOHRSC Snow Depth Report (2026-12-22)
-*Generated via Local Standalone Run (2026-12-22 18:36 UTC)*
+*Generated via Local Standalone Run (2026-12-22 18:49 UTC)*
 
 ## Current Site Conditions (Sorted North -> South)
 | Status | Location | Yesterday | Current Depth | Trend | 7-Day Trend | Details / Notes | Coordinates |
@@ -48,6 +48,9 @@
 | 🔴 Snowbound | **AWLO Parking** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·····▃▃` |  | `42.06967, -123.01143` |
 | 🔴 Snowbound | **AWLO Gate** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·····▃▃` |  | `42.06915, -123.01848` |
 
-**7-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"
+**Status Scale:** 🟢 Accessible (0") | 🟡 Caution (<2") | 🟠 Extreme Caution (2–4") | 🔴 Snowbound (>4") &nbsp;•&nbsp; **7-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"
 
 > **Data Resolution Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~10.76 million sq ft**; at ~45.5° N latitude, each grid cell spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~6.5 million sq ft**). Values represent modeled grid-cell averages and may differ from localized drifts, wind-scoured ridges, or plowed roads.
+
+---
+*Built with assistance from [this AI design session](https://share.google/aimode/YsrEoZsEtoT8B1mBj).*
