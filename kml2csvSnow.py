@@ -285,7 +285,7 @@ def write_markdown(md_path, dates, sites, series):
         f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*",
         "",
         "## Current Site Conditions (Sorted North -> South)",
-        "| Status | Location | Current Depth | Yesterday | 14-Day Trend | Details / Notes | Coordinates |",
+        "| Status | Location | Yesterday | Current Depth | 14-Day Trend | Details / Notes | Coordinates |",
         "| :--- | :--- | :--- | :--- | :---: | :--- | :--- |",
     ]
     for s in sites:
@@ -293,13 +293,21 @@ def write_markdown(md_path, dates, sites, series):
         site_vals = [series[d][name][1] for d in dates if name in series.get(d, {})]
         spark = f"`{make_sparkline(site_vals)}`"
         if name not in curr_data:
-            status, c_str, p_str = "⚪ N/A", "Out of Bounds", "N/A"
+            status, p_str, c_str = "⚪ N/A", "N/A", "Out of Bounds"
         else:
             drange, din = curr_data[name]
             status = "🟢 Accessible" if din < thresh else ("🟡 Caution" if din < 12.0 else "🔴 Snowbound")
-            c_str = f'{drange} (~{din:.1f}")'
-            p_str = f'~{prev_data[name][1]:.1f}"' if name in prev_data else "N/A"
-        lines.append(f'| {status} | **{name}** | {c_str} | {p_str} | {spark} | {s["notes"]} | `{s["lat"]:.5f}, {s["lon"]:.5f}` |')
+            if name in prev_data:
+                pin = prev_data[name][1]
+                badge = "🟥" if din > pin else ("🟩" if din < pin else "🟨")
+                p_str = f'{badge} ~{pin:.1f}"'
+                c_str = f'{badge} {drange} (~{din:.1f}")'
+            else:
+                p_str = "N/A"
+                c_str = f'{drange} (~{din:.1f}")'
+        lines.append(
+            f'| {status} | **{name}** | {p_str} | {c_str} | {spark} | {s["notes"]} | `{s["lat"]:.5f}, {s["lon"]:.5f}` |'
+        )
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
