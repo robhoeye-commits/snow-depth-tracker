@@ -14,26 +14,26 @@ DAYS_TO_FETCH = 14
 DEFAULT_THRESHOLD_IN = 2.0
 
 NOHRSC_DEPTH_SCALE = [
-    ((255, 255, 255), "0.0 in",       0.0,   "🟢 Accessible"),
-    ((235, 245, 255), "Trace - 2 in", 1.0,   "🔵 Advisory Caution"),
-    ((210, 235, 255), "Trace - 2 in", 1.0,   "🔵 Advisory Caution"),
-    ((180, 215, 255), "2 - 4 in",     3.0,   "🟡 Caution"),
-    ((140, 190, 255), "4 - 8 in",     6.0,   "🟠 Extreme Caution"),
-    ((100, 160, 255), "8 - 12 in",    10.0,  "🔴 Snowbound"),
-    ((50, 120, 240),  "12 - 20 in",   16.0,  "🔴 Snowbound"),
-    ((0, 75, 210),    "20 - 30 in",   25.0,  "🔴 Snowbound"),
-    ((0, 35, 165),    "30 - 40 in",   35.0,  "🔴 Snowbound"),
-    ((85, 0, 175),    "40 - 60 in",   50.0,  "🔴 Snowbound"),
-    ((145, 0, 165),   "60 - 80 in",   70.0,  "🔴 Snowbound"),
-    ((205, 0, 130),   "80 - 100 in",  90.0,  "🔴 Snowbound"),
-    ((245, 55, 65),   "100 - 150 in", 125.0, "🔴 Snowbound"),
-    ((255, 145, 0),   "150 - 200 in", 175.0, "🔴 Snowbound"),
-    ((255, 225, 100), "> 200 in",     200.0, "🔴 Snowbound"),
+    ((255, 255, 255), "0.0 in",       0.0,   "🟢 Clear (Bare)"),
+    ((235, 245, 255), "Trace - 2 in", 1.0,   "🔵 Passable (Trace)"),
+    ((210, 235, 255), "Trace - 2 in", 1.0,   "🔵 Passable (Trace)"),
+    ((180, 215, 255), "2 - 4 in",     3.0,   "🟡 Caution (Shallow)"),
+    ((140, 190, 255), "4 - 8 in",     6.0,   "🟠 High Clearance (Moderate)"),
+    ((100, 160, 255), "8 - 12 in",    10.0,  "🔴 Impassable (Deep)"),
+    ((50, 120, 240),  "12 - 20 in",   16.0,  "🔴 Impassable (Deep)"),
+    ((0, 75, 210),    "20 - 30 in",   25.0,  "🔴 Impassable (Deep)"),
+    ((0, 35, 165),    "30 - 40 in",   35.0,  "🔴 Impassable (Deep)"),
+    ((85, 0, 175),    "40 - 60 in",   50.0,  "🔴 Impassable (Deep)"),
+    ((145, 0, 165),   "60 - 80 in",   70.0,  "🔴 Impassable (Deep)"),
+    ((205, 0, 130),   "80 - 100 in",  90.0,  "🔴 Impassable (Deep)"),
+    ((245, 55, 65),   "100 - 150 in", 125.0, "🔴 Impassable (Deep)"),
+    ((255, 145, 0),   "150 - 200 in", 175.0, "🔴 Impassable (Deep)"),
+    ((255, 225, 100), "> 200 in",     200.0, "🔴 Impassable (Deep)"),
 ]
 
 def rgb_to_depth(rgb, pal_idx, alpha):
     if alpha == 0 or pal_idx == 0 or rgb in ((255, 255, 255), (0, 0, 0)):
-        return "0.0 in", 0.0, "🟢 Accessible"
+        return "0.0 in", 0.0, "🟢 Clear (Bare)"
     r, g, b = rgb
     best = min(NOHRSC_DEPTH_SCALE, key=lambda item: math.hypot(r - item[0][0], g - item[0][1], b - item[0][2]))
     return best[1], best[2], best[3]
@@ -418,7 +418,7 @@ def write_markdown(md_path, dates, sites, series):
         )
     lines.extend([
         "",
-        '**Status Scale:** 🟢 Accessible (0") | 🔵 Advisory Caution (<2") | 🟡 Caution (2–4") | 🟠 Extreme Caution (4–8") | 🔴 Snowbound (>8")',
+        '**Status Scale:** 🟢 Clear (Bare, 0") | 🔵 Passable (Trace, <2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Impassable (Deep, >8")',
         "",
         f'**{span_days}-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
         "",
