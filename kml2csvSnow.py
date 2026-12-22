@@ -18,7 +18,7 @@ NOHRSC_DEPTH_SCALE = [
     ((235, 245, 255), "Trace - 2 in", 1.0,   "🟡 Caution"),
     ((210, 235, 255), "Trace - 2 in", 1.0,   "🟡 Caution"),
     ((180, 215, 255), "2 - 4 in",     3.0,   "🟠 Extreme Caution"),
-    ((140, 190, 255), "4 - 8 in",     6.0,   "🔴 Snowbound"),
+    ((140, 190, 255), "4 - 8 in",     6.0,   "🟠 Extreme Caution"),
     ((100, 160, 255), "8 - 12 in",    10.0,  "🔴 Snowbound"),
     ((50, 120, 240),  "12 - 20 in",   16.0,  "🔴 Snowbound"),
     ((0, 75, 210),    "20 - 30 in",   25.0,  "🔴 Snowbound"),
@@ -379,7 +379,7 @@ def write_markdown(md_path, dates, sites, series):
         )
     lines.extend([
         "",
-        '**Status Scale:** 🟢 Accessible (0") | 🟡 Caution (<2") | 🟠 Extreme Caution (2–4") | 🔴 Snowbound (>4")',
+        '**Status Scale:** 🟢 Accessible (0") | 🟡 Caution (<2") | 🟠 Extreme Caution (2–4") & (4-8") | 🔴 Snowbound (>8")',
         "",
         f'**{span_days}-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
         "",

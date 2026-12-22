@@ -1,5 +1,5 @@
 # NOHRSC Snow Depth Report (2026-12-22)
-*Generated via Local Standalone Run (2026-12-22 19:47 UTC)*
+*Generated via Local Standalone Run (2026-12-22 19:57 UTC)*
 
 ## Current Site Conditions (Sorted North -> South)
 | Status | Location | Yesterday | Current Depth | Trend | 14-Day Trend |
@@ -7,8 +7,8 @@
 | 🟡 Caution | **Jon's Home, Two Harbors MN** | ~1.0" | Trace - 2 in (~1.0") | 🟨 ▶ 0.0" | `····▁▁▁▃▁▁▁▁▁▁` |
 | 🔴 Snowbound | **High Rock LO** | ~50.0" | 40 - 60 in (~50.0") | 🟨 ▶ 0.0" | `▁▁▃▃▃▄▄▄▅▅▅▅██` |
 | 🔴 Snowbound | **HRLO Parking** | ~50.0" | 40 - 60 in (~50.0") | 🟨 ▶ 0.0" | `▁·▃▃▃▄▄▄▅▅▅▅██` |
-| 🔴 Snowbound | **Packwood Schoolhouse** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·····▁▃▁▁▁▁▁▃▃` |
-| 🔴 Snowbound | **Randle Workcenter Barn** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `···········▁▃▃` |
+| 🟠 Extreme Caution | **Packwood Schoolhouse** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·····▁▃▁▁▁▁▁▃▃` |
+| 🟠 Extreme Caution | **Randle Workcenter Barn** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `···········▁▃▃` |
 | 🔴 Snowbound | **Rick's Home, Trout Lake WA** | ~10.0" | 8 - 12 in (~10.0") | 🟨 ▶ 0.0" | `···▃▃▃··▁▁··▄▄` |
 | 🟡 Caution | **Don's Home, NE Portland OR** | ~0.0" | Trace - 2 in (~1.0") | 🟥 ▲ +1.0" | `·············▁` |
 | 🟡 Caution | **Ellen's Home, Lake Oswego OR** | ~0.0" | Trace - 2 in (~1.0") | 🟥 ▲ +1.0" | `·············▁` |
@@ -18,9 +18,9 @@
 | 🔴 Snowbound | **Gold Butte LO** | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `··▃▄▄▃▃▃▃▃▃▄▄▅` |
 | 🔴 Snowbound | **Britenbush Summer Home 27** | ~6.0" | 8 - 12 in (~10.0") | 🟥 ▲ +4.0" | `··▁▃▃▃▃▃▃▃▁▁▃▄` |
 | 🟢 Accessible | **Vintage Windows, Albany OR** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `··············` |
-| 🔴 Snowbound | **Rob's Home, Forest Park, Culver OR** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `··▁▁▁▁·····▁▃▃` |
-| 🔴 Snowbound | **Carrol's Home, CRR, Terribone OR** | ~1.0" | 4 - 8 in (~6.0") | 🟥 ▲ +5.0" | `··▁▁▁▁·▁···▁▁▃` |
-| 🔴 Snowbound | **Ted's home, Danville VT** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·▁▁▁····▃▃▃▃▃▃` |
+| 🟠 Extreme Caution | **Rob's Home, Forest Park, Culver OR** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `··▁▁▁▁·····▁▃▃` |
+| 🟠 Extreme Caution | **Carrol's Home, CRR, Terribone OR** | ~1.0" | 4 - 8 in (~6.0") | 🟥 ▲ +5.0" | `··▁▁▁▁·▁···▁▁▃` |
+| 🟠 Extreme Caution | **Ted's home, Danville VT** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·▁▁▁····▃▃▃▃▃▃` |
 | 🔴 Snowbound | **Santiam Pass** | ~16.0" | 40 - 60 in (~50.0") | 🟥 ▲ +34.0" | `▁·▃▄▄▄▄▄▄▄▄▅▅█` |
 | 🔴 Snowbound | **Fish Lake Compound** | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `··▁▄▃▃▃▃▃▃▃▃▃▅` |
 | 🔴 Snowbound | **SMLO Gate** | ~16.0" | 40 - 60 in (~50.0") | 🟥 ▲ +34.0" | `▁·▃▄▄▄▄▄▄▄▄▄▅█` |
@@ -34,15 +34,15 @@
 | 🟢 Accessible | **Oakridge musium building** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `··············` |
 | 🟡 Caution | **Fox Butte LO** | ~1.0" | Trace - 2 in (~1.0") | 🟨 ▶ 0.0" | `··▁··▁······▁▁` |
 | 🟡 Caution | **FBLO Parking** | ~1.0" | Trace - 2 in (~1.0") | 🟨 ▶ 0.0" | `··▁··▁······▁▁` |
-| 🔴 Snowbound | **Union Creek Warehouse** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `▃▁▁▁▁▁▁▁▁▁▁·▃▃` |
-| 🔴 Snowbound | **Wildhorse LO** | ~1.0" | 4 - 8 in (~6.0") | 🟥 ▲ +5.0" | `···▁▁·······▁▃` |
+| 🟠 Extreme Caution | **Union Creek Warehouse** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `▃▁▁▁▁▁▁▁▁▁▁·▃▃` |
+| 🟠 Extreme Caution | **Wildhorse LO** | ~1.0" | 4 - 8 in (~6.0") | 🟥 ▲ +5.0" | `···▁▁·······▁▃` |
 | 🔴 Snowbound | **Pearsol Peak LO** | ~6.0" | 8 - 12 in (~10.0") | 🟥 ▲ +4.0" | `▃▃▁▁▁·······▃▄` |
 | 🔴 Snowbound | **PPLO Parking** | ~6.0" | 8 - 12 in (~10.0") | 🟥 ▲ +4.0" | `▃▃▁▁▁·······▃▄` |
 | 🟢 Accessible | **Star RD historic buildings** | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `··············` |
-| 🔴 Snowbound | **Acorn Woman (squaw) Mth LO** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `▁·▁▁▁▁······▃▃` |
-| 🔴 Snowbound | **AWLO Gate** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `··▁▁▁▁······▃▃` |
+| 🟠 Extreme Caution | **Acorn Woman (squaw) Mth LO** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `▁·▁▁▁▁······▃▃` |
+| 🟠 Extreme Caution | **AWLO Gate** | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `··▁▁▁▁······▃▃` |
 
-**Status Scale:** 🟢 Accessible (0") | 🟡 Caution (<2") | 🟠 Extreme Caution (2–4") | 🔴 Snowbound (>4")
+**Status Scale:** 🟢 Accessible (0") | 🟡 Caution (<2") | 🟠 Extreme Caution (2–4") & (4-8") | 🔴 Snowbound (>8")
 
 **14-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"
 
