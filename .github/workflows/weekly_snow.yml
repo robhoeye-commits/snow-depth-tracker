@@ -1,0 +1,38 @@
+name: Weekly 12-Week NOHRSC Snow Report
+
+on:
+  schedule:
+    # Runs every Monday at 14:17 UTC (6:17 AM PST / 7:17 AM PDT)
+    - cron: '17 14 * * 1'
+  workflow_dispatch: # Enables manual "Run workflow" button in GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  snow-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run snow depth extraction, chart, and alerts
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: python kml2csvSnow.py
+
+      - name: Commit updated README and 12-week SVG chart
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add README.md charts/snow_trend_12w.svg
+          git diff --staged --quiet || git commit -m "Update 12-week snow depth report ($(date -u +%Y-%m-%d))"
+          git push
