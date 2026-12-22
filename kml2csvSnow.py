@@ -180,10 +180,10 @@ def fetch_snapshot_for_date(target_date, sites):
                     y = min(max(int(((hit["north"] - s["lat"]) / (hit["north"] - hit["south"])) * hgt), 0), hgt - 1)
                     pi, rgb, alpha = get_px(x, y)
                     results[s["name"]] = rgb_to_depth(rgb, pi, alpha)
-                return target_date.strftime("%Y-%m-%d"), results
+                return target_date.strftime("%Y-%m-%d"), results, kmz_url
             except Exception:
                 continue
-    return target_date.strftime("%Y-%m-%d"), {}
+    return target_date.strftime("%Y-%m-%d"), {}, kmz_url
 
 
 
@@ -272,7 +272,7 @@ def make_sparkline(vals):
     bars = "▁▂▃▄▅▆▇█"
     if not vals:
         return "N/A"
-    hi = max(max(vals), 2.0)
+    hi = 15 #max(max(vals), 2.0)
     return "".join(bars[min(int((v / hi) * (len(bars) - 1)), len(bars) - 1)] for v in vals)
 
 def write_markdown(md_path, dates, sites, series):
@@ -288,7 +288,8 @@ def write_markdown(md_path, dates, sites, series):
         f"![12-Week Snow Depth Trend]({SVG_FILE})",
         "",
         "## Current Site Conditions (Sorted North -> South)",
-        "| Status | Location | Current Depth | Prev Week | 12-Wk Trend | Threshold | Details / Notes | Coordinates |",
+#        "| Status | Location | Current Depth | Prev Week | 12-Wk Trend | Threshold | Details / Notes | Coordinates |",
+        "| Status | Location | Current Depth | Prev Week | 14-day Trend | Threshold | Details / Notes | Coordinates |",
         "| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |",
     ]
     for s in sites:
@@ -313,10 +314,11 @@ def main():
     print(f"Loaded {len(sites)} enabled site(s) from {LOCATIONS_FILE}.")
     today = dt.datetime.now(dt.timezone.utc).date()
     target_dates = [today - dt.timedelta(weeks=w) for w in range(WEEKS_TO_FETCH - 1, -1, -1)]
+    target_dates = [today - dt.timedelta(days=w) for w in range(14 - 1, -1, -1)]
     dates, series = [], {}
     for d in target_dates:
-        d_label, res = fetch_snapshot_for_date(d, sites)
-        print(f"Fetched {d_label}: {len(res)}/{len(sites)} sites sampled.")
+        d_label, res, d_url = fetch_snapshot_for_date(d, sites)
+        print(f"{d_url} Fetched {d_label}: {len(res)}/{len(sites)} sites sampled.")
         dates.append(d_label)
         series[d_label] = res
     write_svg_chart(SVG_FILE, dates, sites, series)
