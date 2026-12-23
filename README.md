@@ -1,5 +1,5 @@
 # NOHRSC Snow Depth Report (2026-12-22)
-*Generated via GitHub Actions (2026-12-23 06:13 UTC)*
+*Generated via GitHub Actions (2026-12-23 06:37 UTC)*
 
 ## Current Site Conditions (Sorted North -> South)
 | Status | Location | Elev | Yesterday | Current Depth | Trend | 13-Day Trend | Grid |
@@ -30,6 +30,7 @@
 | 🔴 Impassable (Deep) | **Carpenter Mtn LO** | 5,207 ft | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `·▃▃▃▃▃▃▃▃▃▃▃▅` | `CN84wg27` |
 | 🔴 Impassable (Deep) | **CMLO Parking** | 4,514 ft | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `·▃▃▃▃▃▃▃▃▃▃▃▅` | `CN84wg36` |
 | 🔴 Impassable (Deep) | **Foley Seed Farm Building** | 2,690 ft | ~1.0" | 8 - 12 in (~10.0") | 🟥 ▲ +9.0" | `·▁▃▃▁▁▁····▁▄` | `CN84xd47` |
+| 🔴 Impassable (Deep) | **HLO Gate** | 5,098 ft | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `·▃▃▃▃▃▄▃▃▃▃▃▅` | `CN83uu14` |
 | 🔴 Impassable (Deep) | **Huckleberry LO** | 5,427 ft | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `·▃▃▃▃▃▄▃▃▃▃▃▅` | `CN83uu13` |
 | 🔴 Impassable (Deep) | **HLO 5523** | 5,413 ft | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `·▃▃▃▃▃▄▃▃▃▃▃▅` | `CN83uu13` |
 | 🟢 Clear (Bare) | **West Fir Storage Building** | 1,020 ft | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `·············` | `CN83rs63` |
