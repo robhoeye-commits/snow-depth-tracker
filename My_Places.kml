@@ -86,16 +86,6 @@
 			<fill>0</fill>
 		</PolyStyle>
 	</Style>
-	<StyleMap id="m_ylw-pushpin0">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#s_ylw-pushpin</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
-		</Pair>
-	</StyleMap>
 	<StyleMap id="m_ylw-pushpin">
 		<Pair>
 			<key>normal</key>
@@ -104,6 +94,16 @@
 		<Pair>
 			<key>highlight</key>
 			<styleUrl>#s_ylw-pushpin_hl1</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="m_ylw-pushpin0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="m_ylw-pushpin00">
@@ -176,24 +176,24 @@
 			<styleUrl>#sh_G</styleUrl>
 		</Pair>
 	</StyleMap>
-	<StyleMap id="msn_H">
+	<StyleMap id="msn_H0">
 		<Pair>
 			<key>normal</key>
 			<styleUrl>#sn_H</styleUrl>
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#sh_H0</styleUrl>
+			<styleUrl>#sh_H</styleUrl>
 		</Pair>
 	</StyleMap>
-	<StyleMap id="msn_H0">
+	<StyleMap id="msn_H">
 		<Pair>
 			<key>normal</key>
 			<styleUrl>#sn_H0</styleUrl>
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#sh_H</styleUrl>
+			<styleUrl>#sh_H0</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="msn_M">
@@ -306,14 +306,34 @@
 			<styleUrl>#sh_picnic</styleUrl>
 		</Pair>
 	</StyleMap>
-	<StyleMap id="msn_ylw-pushpin1">
+	<StyleMap id="msn_ylw-pushpin">
 		<Pair>
 			<key>normal</key>
 			<styleUrl>#sn_ylw-pushpin1</styleUrl>
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#sh_ylw-pushpin1</styleUrl>
+			<styleUrl>#sh_ylw-pushpin</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="msn_ylw-pushpin1">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#sn_ylw-pushpin3</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#sh_ylw-pushpin2</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="msn_ylw-pushpin3">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#sn_ylw-pushpin0</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#sh_ylw-pushpin0</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="msn_ylw-pushpin2">
@@ -323,17 +343,7 @@
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#sh_ylw-pushpin2</styleUrl>
-		</Pair>
-	</StyleMap>
-	<StyleMap id="msn_ylw-pushpin">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#sn_ylw-pushpin0</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#sh_ylw-pushpin</styleUrl>
+			<styleUrl>#sh_ylw-pushpin20</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="msn_ylw-pushpin0">
@@ -343,7 +353,7 @@
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#sh_ylw-pushpin0</styleUrl>
+			<styleUrl>#sh_ylw-pushpin1</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="msn_ylw-pushpin10">
@@ -514,6 +524,8 @@
 			</Icon>
 			<hotSpot x="32" y="1" xunits="pixels" yunits="pixels"/>
 		</IconStyle>
+		<BalloonStyle>
+		</BalloonStyle>
 		<ListStyle>
 			<ItemIcon>
 				<href>http://maps.google.com/mapfiles/kml/paddle/H-lv.png</href>
@@ -686,7 +698,7 @@
 			<hotSpot x="0.5" y="0" xunits="fraction" yunits="fraction"/>
 		</IconStyle>
 	</Style>
-	<Style id="sh_ylw-pushpin1">
+	<Style id="sh_ylw-pushpin2">
 		<IconStyle>
 			<scale>1.3</scale>
 			<Icon>
@@ -699,7 +711,20 @@
 		<ListStyle>
 		</ListStyle>
 	</Style>
-	<Style id="sh_ylw-pushpin0">
+	<Style id="sh_ylw-pushpin">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<BalloonStyle>
+		</BalloonStyle>
+		<ListStyle>
+		</ListStyle>
+	</Style>
+	<Style id="sh_ylw-pushpin1">
 		<IconStyle>
 			<scale>1.3</scale>
 			<Icon>
@@ -708,7 +733,7 @@
 			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
 		</IconStyle>
 	</Style>
-	<Style id="sh_ylw-pushpin">
+	<Style id="sh_ylw-pushpin0">
 		<IconStyle>
 			<scale>1.3</scale>
 			<Icon>
@@ -739,7 +764,7 @@
 			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
 		</IconStyle>
 	</Style>
-	<Style id="sh_ylw-pushpin2">
+	<Style id="sh_ylw-pushpin20">
 		<IconStyle>
 			<scale>1.3</scale>
 			<Icon>
@@ -842,6 +867,8 @@
 			</Icon>
 			<hotSpot x="32" y="1" xunits="pixels" yunits="pixels"/>
 		</IconStyle>
+		<BalloonStyle>
+		</BalloonStyle>
 		<ListStyle>
 			<ItemIcon>
 				<href>http://maps.google.com/mapfiles/kml/paddle/H-lv.png</href>
@@ -1013,6 +1040,19 @@
 			</Icon>
 			<hotSpot x="0.5" y="0" xunits="fraction" yunits="fraction"/>
 		</IconStyle>
+	</Style>
+	<Style id="sn_ylw-pushpin3">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<BalloonStyle>
+		</BalloonStyle>
+		<ListStyle>
+		</ListStyle>
 	</Style>
 	<Style id="sn_ylw-pushpin1">
 		<IconStyle>
@@ -1504,6 +1544,7 @@
 			</Document>
 			<Folder>
 				<name>buildings</name>
+				<open>1</open>
 				<Placemark>
 					<name>Randle Workcenter Barn</name>
 					<Camera>
@@ -1675,22 +1716,22 @@
 			</Folder>
 			<Folder>
 				<name>Lookouts</name>
+				<open>1</open>
 				<Placemark>
 					<name>High Rock LO</name>
 					<LookAt>
-						<longitude>-121.9014500245877</longitude>
-						<latitude>46.68427595613736</latitude>
+						<longitude>-121.9014086775904</longitude>
+						<latitude>46.68441224942327</latitude>
 						<altitude>0</altitude>
-						<heading>152.6767286514371</heading>
-						<tilt>0</tilt>
-						<range>98.43299311693501</range>
+						<heading>-1.35018052897315</heading>
+						<tilt>7.00511793234296</tilt>
+						<range>65.87591768685195</range>
 						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 					</LookAt>
 					<styleUrl>#msn_H0</styleUrl>
 					<Point>
-						<altitudeMode>relativeToGround</altitudeMode>
 						<gx:drawOrder>1</gx:drawOrder>
-						<coordinates>-121.9014143998185,46.6844216609362,2.042557728141455</coordinates>
+						<coordinates>-121.9014058740261,46.68444033312431,0</coordinates>
 					</Point>
 				</Placemark>
 				<Placemark>
@@ -1706,6 +1747,7 @@
 					</LookAt>
 					<styleUrl>#msn_G</styleUrl>
 					<Point>
+						<altitudeMode>relativeToGround</altitudeMode>
 						<gx:drawOrder>1</gx:drawOrder>
 						<coordinates>-122.0835379830423,44.80496591069954,0</coordinates>
 					</Point>
@@ -1813,24 +1855,6 @@
 					</Point>
 				</Placemark>
 				<Placemark>
-					<name>Pearsol Peak LO camp site</name>
-					<visibility>0</visibility>
-					<Camera>
-						<longitude>-123.836995619069</longitude>
-						<latitude>42.29292567321662</latitude>
-						<altitude>88.3915058833615</altitude>
-						<heading>76.99475788812919</heading>
-						<tilt>0.05814385713142471</tilt>
-						<roll>89.41191387016417</roll>
-						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
-					</Camera>
-					<styleUrl>#msn_picnic</styleUrl>
-					<Point>
-						<gx:drawOrder>1</gx:drawOrder>
-						<coordinates>-123.8372457225253,42.29299887405313,0</coordinates>
-					</Point>
-				</Placemark>
-				<Placemark>
 					<name>Acorn Woman (squaw) Mth LO</name>
 					<LookAt>
 						<longitude>-123.0114809994269</longitude>
@@ -1845,6 +1869,93 @@
 					<Point>
 						<gx:drawOrder>1</gx:drawOrder>
 						<coordinates>-123.011651136473,42.06972267482522,0</coordinates>
+					</Point>
+				</Placemark>
+				<Placemark>
+					<name>GBLO 4418</name>
+					<LookAt>
+						<longitude>-122.0828236011745</longitude>
+						<latitude>44.80633288454949</latitude>
+						<altitude>0</altitude>
+						<heading>-113.0837437424215</heading>
+						<tilt>76.6206102707938</tilt>
+						<range>18.84225400576668</range>
+						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+					</LookAt>
+					<styleUrl>#msn_ylw-pushpin3</styleUrl>
+					<Point>
+						<altitudeMode>relativeToGround</altitudeMode>
+						<gx:drawOrder>1</gx:drawOrder>
+						<coordinates>-122.0829031519196,44.80636345534614,0</coordinates>
+					</Point>
+				</Placemark>
+				<Placemark>
+					<name>CMLO 5126</name>
+					<LookAt>
+						<longitude>-122.1446343931075</longitude>
+						<latitude>44.28151513067977</latitude>
+						<altitude>0</altitude>
+						<heading>-23.12225883572648</heading>
+						<tilt>37.19732451075497</tilt>
+						<range>178.1431473439601</range>
+						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+					</LookAt>
+					<styleUrl>#msn_ylw-pushpin3</styleUrl>
+					<Point>
+						<gx:drawOrder>1</gx:drawOrder>
+						<coordinates>-122.1445329344923,44.28173346572945,0</coordinates>
+					</Point>
+				</Placemark>
+				<Placemark>
+					<name>PPLO 5092</name>
+					<LookAt>
+						<longitude>-123.8461047905656</longitude>
+						<latitude>42.2987352064447</latitude>
+						<altitude>0</altitude>
+						<heading>-34.46492653231368</heading>
+						<tilt>32.06109618976028</tilt>
+						<range>78.61753186509377</range>
+						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+					</LookAt>
+					<styleUrl>#msn_ylw-pushpin3</styleUrl>
+					<Point>
+						<altitudeMode>relativeToGround</altitudeMode>
+						<gx:drawOrder>1</gx:drawOrder>
+						<coordinates>-123.8461047905656,42.2987352064447,0</coordinates>
+					</Point>
+				</Placemark>
+				<Placemark>
+					<name>AWLO 4968</name>
+					<LookAt>
+						<longitude>-123.011827059219</longitude>
+						<latitude>42.06968468013358</latitude>
+						<altitude>0</altitude>
+						<heading>12.7529520123861</heading>
+						<tilt>11.95269177077308</tilt>
+						<range>82.14306406032958</range>
+						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+					</LookAt>
+					<styleUrl>#msn_ylw-pushpin3</styleUrl>
+					<Point>
+						<gx:drawOrder>1</gx:drawOrder>
+						<coordinates>-123.0118541398522,42.06968024885285,0</coordinates>
+					</Point>
+				</Placemark>
+				<Placemark>
+					<name>HLO 5523</name>
+					<Camera>
+						<longitude>-122.3182764395709</longitude>
+						<latitude>43.84660871382226</latitude>
+						<altitude>217.0040920909639</altitude>
+						<heading>-117.7065717705638</heading>
+						<tilt>0.3172041857367539</tilt>
+						<roll>12.08570902272879</roll>
+						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+					</Camera>
+					<styleUrl>#msn_ylw-pushpin3</styleUrl>
+					<Point>
+						<gx:drawOrder>1</gx:drawOrder>
+						<coordinates>-122.3183782694146,43.84660346099682,0</coordinates>
 					</Point>
 				</Placemark>
 			</Folder>
@@ -2008,6 +2119,23 @@
 					</Point>
 				</Placemark>
 				<Placemark>
+					<name>Pearsol Peak LO camp site</name>
+					<Camera>
+						<longitude>-123.836995619069</longitude>
+						<latitude>42.29292567321662</latitude>
+						<altitude>88.3915058833615</altitude>
+						<heading>76.99475788812919</heading>
+						<tilt>0.05814385713142471</tilt>
+						<roll>89.41191387016417</roll>
+						<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+					</Camera>
+					<styleUrl>#msn_picnic</styleUrl>
+					<Point>
+						<gx:drawOrder>1</gx:drawOrder>
+						<coordinates>-123.8372457225253,42.29299887405313,0</coordinates>
+					</Point>
+				</Placemark>
+				<Placemark>
 					<name>HRLO Parking</name>
 					<LookAt>
 						<longitude>-121.8911760975529</longitude>
@@ -2061,6 +2189,7 @@
 				</Placemark>
 				<Placemark>
 					<name>WLO Gate</name>
+					<visibility>0</visibility>
 					<LookAt>
 						<longitude>-124.1605078316355</longitude>
 						<latitude>42.46712044257295</latitude>
@@ -2096,6 +2225,7 @@
 				</Placemark>
 				<Placemark>
 					<name>HLO Gate</name>
+					<visibility>0</visibility>
 					<LookAt>
 						<longitude>-122.3223514664578</longitude>
 						<latitude>43.85102424057599</latitude>

@@ -102,12 +102,16 @@ def extract_enabled_locations(filepath):
                     alt_m = pts[0][2] if len(pts) == 1 else sum(p[2] for p in pts) / len(pts)
                     label = name if len(pts) == 1 else f"{name} (Center)"
                     meta = parse_description_meta(desc_el.text if desc_el is not None else "")
-                    elev_ft = fetch_elevation_ft(lat, lon, alt_m)
-                    sites.append({"name": label, "lat": lat, "lon": lon, "elev_ft": elev_ft, **meta})
+ #                   elev_ft = fetch_elevation_ft(lat, lon)
+                    sites.append({"name": label, "lat": lat, "lon": lon, **meta})
         else:
             for ch in node: walk(ch)
     walk(root)
-    return sorted(sites, key=lambda s: s["lat"], reverse=True)
+
+    sites.sort(key=lambda s: s["lat"], reverse=True)
+    fetch_elevations_batch(sites)
+    return sites
+
 
 def rgb_to_depthx(rgb, pal_idx, alpha):
     if alpha == 0 or pal_idx == 0 or rgb in ((255, 255, 255), (0, 0, 0)):
@@ -183,11 +187,8 @@ import json
 
 ELEV_CACHE_FILE = os.path.join(CACHE_DIR, "elevations.json")
 
-def fetch_elevation_ft(lat, lon, kml_alt_m=0.0):
-    """Returns site elevation in feet from KML altitude (if > 0) or USGS 3DEP EPQS API."""
-    if kml_alt_m and kml_alt_m > 0.0:
-        return int(round(kml_alt_m * 3.28084))
-
+def fetch_elevations_batch(sites):
+    """Populates bare-earth MSL elevation (ft) for all sites in a single fast batch API call."""
     os.makedirs(CACHE_DIR, exist_ok=True)
     cache = {}
     if os.path.exists(ELEV_CACHE_FILE):
@@ -197,23 +198,35 @@ def fetch_elevation_ft(lat, lon, kml_alt_m=0.0):
         except Exception:
             cache = {}
 
-    key = f"{lat:.5f},{lon:.5f}"
-    if key in cache:
-        return cache[key]
+    missing = []
+    for s in sites:
+        key = f"{s['lat']:.5f},{s['lon']:.5f}"
+        if key in cache:
+            s["elev_ft"] = cache[key]
+        else:
+            s["elev_ft"] = None
+            missing.append((s, key))
 
-    url = f"https://nationalmap.gov{lon}&y={lat}&wkid=4326&units=Feet&includeDate=false"
+    if not missing:
+        return
+
+    lats = ",".join(f"{s['lat']:.5f}" for s, _ in missing)
+    lons = ",".join(f"{s['lon']:.5f}" for s, _ in missing)
+    sub, dom, tld = "api", "open-meteo", "com"
+    url = f"https://{sub}.{dom}.{tld}/v1/elevation?latitude={lats}&longitude={lons}"
+
     try:
         data = json.loads(load_bytes(url).decode("utf-8"))
-        val = float(data["value"])
-        if val > -1000:
-            elev_ft = int(round(val))
-            cache[key] = elev_ft
-            with open(ELEV_CACHE_FILE, "w", encoding="utf-8") as f:
-                json.dump(cache, f, indent=2)
-            return elev_ft
-    except Exception:
-        pass
-    return None
+        elevs_m = data.get("elevation", [])
+        for (s, key), meters in zip(missing, elevs_m):
+            if meters is not None:
+                elev_ft = int(round(float(meters) * 3.28084))
+                s["elev_ft"] = elev_ft
+                cache[key] = elev_ft
+        with open(ELEV_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(cache, f, indent=2)
+    except Exception as e:
+        print(f"Elevation lookup skipped ({e}); continuing without elevations.")
 
 def to_maidenhead(lat, lon, precision=8):
     """Converts (lat, lon) to a Maidenhead grid locator (8 chars, e.g., CN85pj41)."""
@@ -305,7 +318,9 @@ def fetch_snapshot_for_date(target_date, sites):
                     cell_grid = to_maidenhead(s["lat"], s["lon"], precision=8)
 
                     results[s["name"]] = (drange, din, status, cell_grid)
-                return target_date.strftime("%Y-%m-%d"), results, source
+#                return target_date.strftime("%Y-%m-%d"), results, source#
+                actual_dt = target_date - dt.timedelta(days=offset)
+                return actual_dt.strftime("%Y-%m-%d"), results, source
             except Exception:
                 continue
     return target_date.strftime("%Y-%m-%d"), {}, "gak"
@@ -493,6 +508,8 @@ def main():
     dates, series = [], {}
     for d in target_dates:
         d_label, res, source = fetch_snapshot_for_date(d, sites)
+        if not res or d_label in series:
+            continue
         print(f"Fetched {d_label} from {source}: {len(res)}/{len(sites)} sites sampled.")
         dates.append(d_label)
         series[d_label] = res
