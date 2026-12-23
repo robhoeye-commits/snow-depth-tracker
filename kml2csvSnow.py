@@ -387,10 +387,10 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
         "Note: Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second grid cells "
         "(~0.23 sq mi / ~6.5 million sq ft at 45.5° N) and represent modeled grid averages."
     )
-    print(f"smtp_host='{smtp_host}', smtp_port='{smtp_port}'")
+    print(f"host='{smtp_host}', port='{smtp_port}'")
     with smtplib.SMTP(smtp_host, smtp_port, timeout=20) as server:
         server.starttls()
-        print(f"smtp_user='{smtp_user}', smtp_pass='{smtp_pass}'")
+        print(f"user='{smtp_user}', pass='{smtp_pass}'")
         server.login(smtp_user, smtp_pass)
         for recipient, alerts in by_recipient.items():
             msg = email.message.EmailMessage()
