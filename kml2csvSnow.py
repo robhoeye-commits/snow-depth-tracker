@@ -354,53 +354,82 @@ def make_sparkline(vals):
                 break
         out.append(char)
     return "".join(out)
-    
+
+DEFAULT_REPO_URL = "https://github.com"
+
 def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
-    smtp_user, smtp_pass =os.getenv("SMTP_USER"), os.getenv("SMTP_PASS")
     smtp_host = re.sub(r"^https?://", "", (os.getenv("SMTP_HOST") or "").strip()).split(":")[0]
+    smtp_user = (os.getenv("SMTP_USER") or "").strip()
+    smtp_pass = (os.getenv("SMTP_PASS") or "").replace(" ", "").strip()
     smtp_port = int(os.getenv("SMTP_PORT") or "587")
+
     if not (smtp_host and smtp_user and smtp_pass):
-        print("SMTP secrets not configured; skipping email notifications.")
+        missing = [k for k, v in [("SMTP_HOST", smtp_host), ("SMTP_USER", smtp_user), ("SMTP_PASS", smtp_pass)] if not v]
+        print(f"[Email] Skipped: missing SMTP secret(s): {', '.join(missing)}")
         return
+
+    gh_server = os.getenv("GITHUB_SERVER_URL", "https://github.com")
+    gh_repo = os.getenv("GITHUB_REPOSITORY")
+    report_url = f"{gh_server}/{gh_repo}#readme" if gh_repo else f"{DEFAULT_REPO_URL}#readme"
+
+    print(f"[Email] Checking threshold crossings ({prev_date} -> {curr_date})...")
     by_recipient = {}
-    for s in sites:
+    notified_sites = [s for s in sites if s.get("notify")]
+
+    for s in notified_sites:
         name, thresh = s["name"], s["threshold"]
-        if not s["notify"] or name not in prev_data or name not in curr_data:
+        if name not in prev_data or name not in curr_data:
             continue
         prev_range, prev_in, _, _ = prev_data[name]
-        curr_range, curr_in, curr_status, _ = curr_data[name]
-        if (prev_in > thresh and curr_in <= thresh) or (prev_in <= thresh and curr_in > thresh):
-            direction = f"CROSSED BELOW THRESHOLD ({curr_status})" if curr_in <= thresh else f"EXCEEDED THRESHOLD ({curr_status})"
+        curr_range, curr_in, curr_status, curr_grid = curr_data[name]
+        crossed_open = prev_in > thresh and curr_in <= thresh
+        crossed_closed = prev_in <= thresh and curr_in > thresh
+        if crossed_open or crossed_closed:
+            direction = f"CROSSED BELOW THRESHOLD ({curr_status})" if crossed_open else f"EXCEEDED THRESHOLD ({curr_status})"
             line = (
                 f"- {name}: {direction}\n"
                 f"  Previous ({prev_date}): {prev_range} (~{prev_in:.1f}\") -> Current ({curr_date}): {curr_range} (~{curr_in:.1f}\")\n"
-                f"  Site Threshold: {thresh:.1f}\" | Coordinates: {s['lat']:.5f}, {s['lon']:.5f}\n"
+                f"  Site Threshold: {thresh:.1f}\" | Grid: {curr_grid}\n"
                 f"  Details: {s['notes'] or 'None'}\n"
             )
             for addr in s["notify"]:
                 by_recipient.setdefault(addr, []).append(line)
-    if not by_recipient:
-        print("No threshold crossings detected.")
-        return
-    footer = (
-        "\n---\n"
-        "Note: Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second grid cells "
-        "(~0.23 sq mi / ~6.5 million sq ft at 45.5° N) and represent modeled grid averages."
-    )
-    print(f"host='{smtp_host}', port='{smtp_port}'")
-    with smtplib.SMTP(smtp_host, smtp_port, timeout=20) as server:
-        server.starttls()
-        print(f"user='{smtp_user}', pass='{smtp_pass}'")
-        server.login(smtp_user, smtp_pass)
-        for recipient, alerts in by_recipient.items():
-            msg = email.message.EmailMessage()
-            msg["Subject"] = f"Snow Depth Threshold Alert ({curr_date})"
-            msg["From"] = os.getenv("SMTP_FROM", smtp_user)
-            msg["To"] = recipient
-            msg.set_content("The following monitored sites crossed their snow depth threshold:\n\n" + "\n".join(alerts) + footer)
-            server.send_message(msg)
-            print(f"Sent threshold alert email to {recipient} ({len(alerts)} site(s)).")
 
+    if not by_recipient:
+        print("[Email] No threshold crossings detected; no emails sent.")
+        return
+
+    footer = (
+        f"\nFull Snow Depth Report: {report_url}\n"
+        "---\n"
+        "Note: Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second grid cells "
+        "(~0.23 sq mi / ~149 acres, just under one PLSS quarter-section at 45.5° N) and represent modeled area averages."
+    )
+
+    try:
+        print(f"[Email] Connecting to {smtp_host}:{smtp_port} as {smtp_user}...")
+        if smtp_port == 465:
+            server_cm = smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=20, context=ssl.create_default_context())
+        else:
+            server_cm = smtplib.SMTP(smtp_host, smtp_port, timeout=20)
+
+        with server_cm as server:
+            server.ehlo()
+            if smtp_port != 465:
+                server.starttls()
+                server.ehlo()
+            server.login(smtp_user, smtp_pass)
+            for recipient, alerts in by_recipient.items():
+                msg = email.message.EmailMessage()
+                msg["Subject"] = f"Snow Depth Threshold Alert ({curr_date})"
+                msg["From"] = os.getenv("SMTP_FROM") or smtp_user
+                msg["To"] = recipient
+                msg.set_content("The following monitored sites crossed their snow depth threshold:\n\n" + "\n".join(alerts) + footer)
+                server.send_message(msg)
+                print(f"[Email] SUCCESS: Sent alert to {recipient} covering {len(alerts)} site(s).")
+    except Exception as e:
+        print(f"[Email] ERROR: Failed to send email via {smtp_host}:{smtp_port} -> {type(e).__name__}: {e}")
+        raise
 
 SESSION_URL = "https://share.google/aimode/YsrEoZsEtoT8B1mBj"
 def write_markdown(md_path, dates, sites, series):
