@@ -86,16 +86,6 @@
 			<fill>0</fill>
 		</PolyStyle>
 	</Style>
-	<StyleMap id="m_ylw-pushpin">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#s_ylw-pushpin0</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#s_ylw-pushpin_hl1</styleUrl>
-		</Pair>
-	</StyleMap>
 	<StyleMap id="m_ylw-pushpin0">
 		<Pair>
 			<key>normal</key>
@@ -104,6 +94,16 @@
 		<Pair>
 			<key>highlight</key>
 			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="m_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin0</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl1</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="m_ylw-pushpin00">
@@ -176,16 +176,6 @@
 			<styleUrl>#sh_G</styleUrl>
 		</Pair>
 	</StyleMap>
-	<StyleMap id="msn_H0">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#sn_H</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#sh_H</styleUrl>
-		</Pair>
-	</StyleMap>
 	<StyleMap id="msn_H">
 		<Pair>
 			<key>normal</key>
@@ -194,6 +184,16 @@
 		<Pair>
 			<key>highlight</key>
 			<styleUrl>#sh_H0</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="msn_H0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#sn_H</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#sh_H</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="msn_M">
@@ -236,16 +236,6 @@
 			<styleUrl>#sh_R</styleUrl>
 		</Pair>
 	</StyleMap>
-	<StyleMap id="msn_S">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#sn_S0</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#sh_S0</styleUrl>
-		</Pair>
-	</StyleMap>
 	<StyleMap id="msn_S0">
 		<Pair>
 			<key>normal</key>
@@ -254,6 +244,16 @@
 		<Pair>
 			<key>highlight</key>
 			<styleUrl>#sh_S</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="msn_S">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#sn_S0</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#sh_S0</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="msn_U">
@@ -306,14 +306,14 @@
 			<styleUrl>#sh_picnic</styleUrl>
 		</Pair>
 	</StyleMap>
-	<StyleMap id="msn_ylw-pushpin">
+	<StyleMap id="msn_ylw-pushpin2">
 		<Pair>
 			<key>normal</key>
-			<styleUrl>#sn_ylw-pushpin1</styleUrl>
+			<styleUrl>#sn_ylw-pushpin2</styleUrl>
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#sh_ylw-pushpin</styleUrl>
+			<styleUrl>#sh_ylw-pushpin20</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="msn_ylw-pushpin1">
@@ -326,6 +326,16 @@
 			<styleUrl>#sh_ylw-pushpin2</styleUrl>
 		</Pair>
 	</StyleMap>
+	<StyleMap id="msn_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#sn_ylw-pushpin1</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#sh_ylw-pushpin</styleUrl>
+		</Pair>
+	</StyleMap>
 	<StyleMap id="msn_ylw-pushpin3">
 		<Pair>
 			<key>normal</key>
@@ -334,16 +344,6 @@
 		<Pair>
 			<key>highlight</key>
 			<styleUrl>#sh_ylw-pushpin0</styleUrl>
-		</Pair>
-	</StyleMap>
-	<StyleMap id="msn_ylw-pushpin2">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#sn_ylw-pushpin2</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#sh_ylw-pushpin20</styleUrl>
 		</Pair>
 	</StyleMap>
 	<StyleMap id="msn_ylw-pushpin0">
@@ -611,6 +611,8 @@
 			</Icon>
 			<hotSpot x="32" y="1" xunits="pixels" yunits="pixels"/>
 		</IconStyle>
+		<BalloonStyle>
+		</BalloonStyle>
 		<ListStyle>
 			<ItemIcon>
 				<href>http://maps.google.com/mapfiles/kml/paddle/S-lv.png</href>
@@ -724,15 +726,6 @@
 		<ListStyle>
 		</ListStyle>
 	</Style>
-	<Style id="sh_ylw-pushpin1">
-		<IconStyle>
-			<scale>1.3</scale>
-			<Icon>
-				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
-			</Icon>
-			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
-		</IconStyle>
-	</Style>
 	<Style id="sh_ylw-pushpin0">
 		<IconStyle>
 			<scale>1.3</scale>
@@ -745,6 +738,15 @@
 		</BalloonStyle>
 		<ListStyle>
 		</ListStyle>
+	</Style>
+	<Style id="sh_ylw-pushpin1">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
 	</Style>
 	<Style id="sh_ylw-pushpin00">
 		<IconStyle>
@@ -954,6 +956,8 @@
 			</Icon>
 			<hotSpot x="32" y="1" xunits="pixels" yunits="pixels"/>
 		</IconStyle>
+		<BalloonStyle>
+		</BalloonStyle>
 		<ListStyle>
 			<ItemIcon>
 				<href>http://maps.google.com/mapfiles/kml/paddle/S-lv.png</href>
@@ -1754,6 +1758,8 @@
 				</Placemark>
 				<Placemark>
 					<name>Sand Mtn LO</name>
+					<description>notify: rob.hoeye@gmail.com
+threshold: 1.0</description>
 					<Camera>
 						<longitude>-121.9277596275737</longitude>
 						<latitude>44.38490069078895</latitude>
@@ -2225,7 +2231,6 @@
 				</Placemark>
 				<Placemark>
 					<name>HLO Gate</name>
-					<visibility>0</visibility>
 					<LookAt>
 						<longitude>-122.3223514664578</longitude>
 						<latitude>43.85102424057599</latitude>
