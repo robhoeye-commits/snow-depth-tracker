@@ -444,6 +444,17 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
         raise
 
 SESSION_URL = "https://share.google/aimode/YsrEoZsEtoT8B1mBj"
+def format_notes_html(raw_notes):
+    """Converts Markdown [Label](URL) and bare https://... links into HTML <a> tags."""
+    if not raw_notes:
+        return ""
+    text = html.escape(raw_notes.replace("\\|", "|"))
+    # Convert [Label](URL) -> <a href="URL">Label</a>
+    text = re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)', r'<a href="\2">\1</a>', text)
+    # Convert remaining bare URLs -> <a href="URL">Link</a>
+    text = re.sub(r'(?<!href=")(https?://[^\s<]+)', r'<a href="\1">Link</a>', text)
+    return text
+
 def write_markdown(md_path, dates, sites, series, kmz_url=""):
     is_github = os.getenv("GITHUB_ACTIONS") == "true"
     run_source = "GitHub Actions" if is_github else "Local Standalone Run"
@@ -452,26 +463,44 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
     curr_data, prev_data = series.get(curr_d, {}), (series.get(prev_d, {}) if prev_d else {})
     kmz_link = f" | [NOAA NOHRSC KMZ ({curr_d})]({kmz_url})" if kmz_url else ""
     kml_link = f" | [Places KML ({LOCATIONS_FILE})]({LOCATIONS_FILE})"
+
     lines = [
         f"# NOHRSC Snow Depth Report ({curr_d})",
         f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*{kmz_link}{kml_link}",
         "",
         "## Current Site Conditions (Sorted North -> South)",
-       f"| Status | Location | Elev | Yesterday | Current Depth | Trend | {span_days}-Day Trend | Grid | Notes |",
-        "| :--- | :--- | :---: | :--- | :--- | :---: | :---: | :---: | :--- |",
+        "<table>",
+        "  <thead>",
+        "    <tr>",
+        "      <th align=\"left\"><sub>Status</sub></th>",
+        "      <th align=\"left\"><sub>Location</sub></th>",
+        "      <th align=\"right\"><sub>Elev</sub></th>",
+        "      <th align=\"left\"><sub>Yesterday</sub></th>",
+        "      <th align=\"left\"><sub>Current Depth</sub></th>",
+        "      <th align=\"center\"><sub>Trend</sub></th>",
+        f"      <th align=\"center\"><sub>{span_days}-Day Trend</sub></th>",
+        "      <th align=\"center\"><sub>Grid</sub></th>",
+        "      <th align=\"left\"><sub>Notes</sub></th>",
+        "    </tr>",
+        "  </thead>",
+        "  <tbody>",
     ]
+
     for s in sites:
-        name = s["name"]
-        site_vals = [series[d][name][1] for d in dates if name in series.get(d, {})]
-        spark = f"`{make_sparkline(site_vals)}`"
-        if name not in curr_data:
+        name = html.escape(s["name"])
+        raw_name = s["name"]
+        site_vals = [series[d][raw_name][1] for d in dates if raw_name in series.get(d, {})]
+        spark = f"<code>{make_sparkline(site_vals)}</code>"
+        elev_str = f"{s['elev_ft']:,} ft" if s.get("elev_ft") is not None else "—"
+
+        if raw_name not in curr_data:
             status, p_str, c_str, t_str, grid_str = "⚪ N/A", "N/A", "Out of Bounds", "⚪ —", "—"
         else:
-            drange, din, status, cell_grid = curr_data[name]
-            c_str = f'{drange} (~{din:.1f}")'
-            grid_str = f"`{cell_grid}`"
-            if name in prev_data:
-                pin = prev_data[name][1]
+            drange, din, status, cell_grid = curr_data[raw_name]
+            c_str = f'{html.escape(drange)} (~{din:.1f}")'
+            grid_str = f"<code>{html.escape(cell_grid)}</code>"
+            if raw_name in prev_data:
+                pin = prev_data[raw_name][1]
                 p_str = f'~{pin:.1f}"'
                 diff = din - pin
                 if din == 0.0 and pin == 0.0:
@@ -485,16 +514,27 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
             else:
                 p_str = "N/A"
                 t_str = "⚪ —"
-        elev_str = f"{s['elev_ft']:,} ft" if s.get("elev_ft") is not None else "—"
-        raw_notes = s.get("notes", "")
-        notes_md = re.sub(r'(?<!\()(?<!\[)(https?://[^\s)]+)', r'[Link](\1)', raw_notes)
-        lines.append(
-            f"| {status} | **{name}** | {elev_str} | {p_str} | {c_str} | {t_str} | {spark} | {grid_str} | {notes_md} |"
-        )
-        
+
+        notes_html = format_notes_html(s.get("notes", ""))
+        lines.extend([
+            "    <tr>",
+            f"      <td nowrap><sub>{status}</sub></td>",
+            f"      <td nowrap><sub><b>{name}</b></sub></td>",
+            f"      <td align=\"right\" nowrap><sub>{elev_str}</sub></td>",
+            f"      <td nowrap><sub>{p_str}</sub></td>",
+            f"      <td nowrap><sub>{c_str}</sub></td>",
+            f"      <td align=\"center\" nowrap><sub>{t_str}</sub></td>",
+            f"      <td align=\"center\" nowrap>{spark}</td>",
+            f"      <td align=\"center\" nowrap><sub>{grid_str}</sub></td>",
+            f"      <td><sub>{notes_html}</sub></td>",
+            "    </tr>",
+        ])
+
     lines.extend([
+        "  </tbody>",
+        "</table>",
         "",
-        '**Status Scale:** 🟢 Clear (Bare, 0") | 🔵 Passable (Trace, <2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Impassable (Deep, >8")',
+        '**Status Scale:** 🟢 Clear (Bare, 0") | 🔵 Passable (Trace, <2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Snowbound (Deep, >8")',
         "",
         f'**{span_days}-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
         "",
@@ -503,6 +543,7 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
         "---",
         f"*Built with assistance from [this AI design session]({SESSION_URL}).*",
     ])
+
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
