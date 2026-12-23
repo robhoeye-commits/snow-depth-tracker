@@ -1,9 +1,13 @@
-name: Weekly 12-Week NOHRSC Snow Report
+name: Automated NOHRSC Snow Report
 
 on:
   schedule:
     # Runs every Monday at 14:17 UTC (6:17 AM PST / 7:17 AM PDT)
     - cron: '17 14 * * 1'
+  push:
+    paths:
+      - 'My_Places.kml'
+      - 'kml2csvSnow.py'
   workflow_dispatch: # Enables manual "Run workflow" button in GitHub
 
 permissions:
@@ -33,6 +37,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add README.md charts/snow_trend_12w.svg
-          git diff --staged --quiet || git commit -m "Update 12-week snow depth report ($(date -u +%Y-%m-%d))"
+          git add README.md
+          git diff --staged --quiet || git commit -m "Update snow depth report ($(date -u +%Y-%m-%d))"
           git push

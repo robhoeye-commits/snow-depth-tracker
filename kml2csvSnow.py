@@ -352,7 +352,7 @@ def make_sparkline(vals):
     
 def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
     smtp_host, smtp_user, smtp_pass = os.getenv("SMTP_HOST"), os.getenv("SMTP_USER"), os.getenv("SMTP_PASS")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
+    smtp_port = int(os.getenv("SMTP_PORT") or "587")
     if not (smtp_host and smtp_user and smtp_pass):
         print("SMTP secrets not configured; skipping email notifications.")
         return
