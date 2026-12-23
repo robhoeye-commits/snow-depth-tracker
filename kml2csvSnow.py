@@ -442,10 +442,11 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
     span_days = len(dates)
     curr_d, prev_d = dates[-1], (dates[-2] if span_days >= 2 else None)
     curr_data, prev_data = series.get(curr_d, {}), (series.get(prev_d, {}) if prev_d else {})
-    kmz_line = f" | [Download NOAA NOHRSC KMZ ({curr_d})]({kmz_url})" if kmz_url else ""
+    kmz_link = f" | [NOAA NOHRSC KMZ ({curr_d})]({kmz_url})" if kmz_url else ""
+    kml_link = f" | [Places KML ({LOCATIONS_FILE})]({LOCATIONS_FILE})"
     lines = [
         f"# NOHRSC Snow Depth Report ({curr_d})",
-        f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*{kmz_line}",
+        f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*{kmz_link}{kml_link}",
         "",
         "## Current Site Conditions (Sorted North -> South)",
         f"| Status | Location | Elev | Yesterday | Current Depth | Trend | {span_days}-Day Trend | Grid |",
