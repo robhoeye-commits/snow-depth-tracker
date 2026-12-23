@@ -509,6 +509,7 @@ def main():
     for d in target_dates:
         d_label, res, source = fetch_snapshot_for_date(d, sites)
         if not res or d_label in series:
+            print(f"no res  {d_label} from {source}, skipping")
             continue
         print(f"Fetched {d_label} from {source}: {len(res)}/{len(sites)} sites sampled.")
         dates.append(d_label)
