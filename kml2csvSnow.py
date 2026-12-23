@@ -59,7 +59,14 @@ def parse_description_meta(desc_text):
     meta = {"threshold": None, "notify": [], "notes": ""}
     if not desc_text:
         return meta
-    clean = html.unescape(re.sub(r"<[^>]+>", "\n", desc_text))
+    # Convert HTML <a href="URL">Label</a> to Markdown [Label](URL) before stripping tags
+    text = re.sub(
+        r'<a\s+[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',
+        r"[\2](\1)",
+        desc_text,
+        flags=re.I | re.S,
+    )
+    clean = html.unescape(re.sub(r"<[^>]+>", "\n", text))
     note_lines = []
     for line in clean.splitlines():
         line = line.strip()
@@ -78,7 +85,8 @@ def parse_description_meta(desc_text):
                 note_lines.append(v)
         else:
             note_lines.append(line)
-    meta["notes"] = " ".join(note_lines)
+    # Escape any pipe characters so notes never break the Markdown table layout
+    meta["notes"] = " ".join(note_lines).replace("|", "\\|")
     return meta
 
 def extract_enabled_locations(filepath):
@@ -449,8 +457,8 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
         f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*{kmz_link}{kml_link}",
         "",
         "## Current Site Conditions (Sorted North -> South)",
-        f"| Status | Location | Elev | Yesterday | Current Depth | Trend | {span_days}-Day Trend | Grid |",
-        "| :--- | :--- | :---: | :--- | :--- | :---: | :---: | :---: |",
+       f"| Status | Location | Elev | Yesterday | Current Depth | Trend | {span_days}-Day Trend | Grid | Notes |",
+        "| :--- | :--- | :---: | :--- | :--- | :---: | :---: | :---: | :--- |",
     ]
     for s in sites:
         name = s["name"]
@@ -478,8 +486,10 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
                 p_str = "N/A"
                 t_str = "⚪ —"
         elev_str = f"{s['elev_ft']:,} ft" if s.get("elev_ft") is not None else "—"
+        raw_notes = s.get("notes", "")
+        notes_md = re.sub(r'(?<!\()(?<!\[)(https?://[^\s)]+)', r'[Link](\1)', raw_notes)
         lines.append(
-            f"| {status} | **{name}** | {elev_str} | {p_str} | {c_str} | {t_str} | {spark} | {grid_str} |"
+            f"| {status} | **{name}** | {elev_str} | {p_str} | {c_str} | {t_str} | {spark} | {grid_str} | {notes_md} |"
         )
         
     lines.extend([
