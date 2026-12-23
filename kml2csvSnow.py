@@ -56,20 +56,22 @@ def parse_xml(raw):
     return ET.fromstring(raw)
 
 def parse_description_meta(desc_text):
-    meta = {"threshold": DEFAULT_THRESHOLD_IN, "notify": [], "notes": ""}
+    meta = {"threshold": None, "notify": [], "notes": ""}
     if not desc_text:
         return meta
     clean = html.unescape(re.sub(r"<[^>]+>", "\n", desc_text))
     note_lines = []
     for line in clean.splitlines():
         line = line.strip()
-        if not line: continue
+        if not line:
+            continue
         m = re.match(r"^(threshold|notify|emails|notes)\s*:\s*(.+)$", line, re.I)
         if m:
             k, v = m.group(1).lower(), m.group(2).strip()
             if k == "threshold":
                 num = re.search(r"[\d.]+", v)
-                if num: meta["threshold"] = float(num.group(0))
+                if num:
+                    meta["threshold"] = float(num.group(0))
             elif k in ("notify", "emails"):
                 meta["notify"] = [e.strip() for e in re.split(r"[,;\s]+", v) if "@" in e]
             elif k == "notes":
@@ -90,23 +92,26 @@ def extract_enabled_locations(filepath):
             name_el, coords_el, desc_el = node.find("{*}name"), node.find(".//{*}coordinates"), node.find("{*}description")
             if coords_el is not None and coords_el.text:
                 name = name_el.text.strip() if (name_el is not None and name_el.text) else "Unnamed"
-                pts = []
-                for c in coords_el.text.strip().split():
-                    parts = c.split(",")
-                    if len(parts) >= 2:
-                        alt = float(parts[2]) if len(parts) >= 3 else 0.0
-                        pts.append((float(parts[0]), float(parts[1]), alt))
+                pts = [(float(c.split(",")[0]), float(c.split(",")[1])) for c in coords_el.text.strip().split() if len(c.split(",")) >= 2]
                 if pts:
                     lat = pts[0][1] if len(pts) == 1 else sum(p[1] for p in pts) / len(pts)
                     lon = pts[0][0] if len(pts) == 1 else sum(p[0] for p in pts) / len(pts)
-                    alt_m = pts[0][2] if len(pts) == 1 else sum(p[2] for p in pts) / len(pts)
                     label = name if len(pts) == 1 else f"{name} (Center)"
                     meta = parse_description_meta(desc_el.text if desc_el is not None else "")
- #                   elev_ft = fetch_elevation_ft(lat, lon)
                     sites.append({"name": label, "lat": lat, "lon": lon, **meta})
         else:
-            for ch in node: walk(ch)
+            for ch in node:
+                walk(ch)
     walk(root)
+
+    # Inherit notify list and threshold from the first place that defines them
+    shared_notify = next((s["notify"] for s in sites if s["notify"]), [])
+    shared_thresh = next((s["threshold"] for s in sites if s["threshold"] is not None), DEFAULT_THRESHOLD_IN)
+    for s in sites:
+        if not s["notify"]:
+            s["notify"] = list(shared_notify)
+        if s["threshold"] is None:
+            s["threshold"] = shared_thresh
 
     sites.sort(key=lambda s: s["lat"], reverse=True)
     fetch_elevations_batch(sites)
