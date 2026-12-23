@@ -37,6 +37,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add README.md charts/snow_trend_12w.svg
-          git diff --staged --quiet || git commit -m "Update 12-week snow depth report ($(date -u +%Y-%m-%d))"
+          git add README.md
+          git diff --staged --quiet || git commit -m "Update snow depth report ($(date -u +%Y-%m-%d))"
           git push
