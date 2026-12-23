@@ -325,10 +325,12 @@ def fetch_snapshot_for_date(target_date, sites):
                     results[s["name"]] = (drange, din, status, cell_grid)
 #                return target_date.strftime("%Y-%m-%d"), results, source#
                 actual_dt = target_date - dt.timedelta(days=offset)
-                return actual_dt.strftime("%Y-%m-%d"), results, source
+                fname = os.path.basename(source)
+                kmz_url = f"{base}/{d_str}/{fname}"
+                return actual_dt.strftime("%Y-%m-%d"), results, kmz_url, source
             except Exception:
                 continue
-    return target_date.strftime("%Y-%m-%d"), {}, "gak"
+    return target_date.strftime("%Y-%m-%d"), {}, "", "gak"
 
 def make_sparkline(vals):
     if not vals:
@@ -370,7 +372,9 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
 
     gh_server = os.getenv("GITHUB_SERVER_URL", "https://github.com")
     gh_repo = os.getenv("GITHUB_REPOSITORY")
-    report_url = f"{gh_server}/{gh_repo}#readme" if gh_repo else f"{DEFAULT_REPO_URL}#readme"
+    branch = os.getenv("GITHUB_REF_NAME", "master")
+    report_url = f"{gh_server}/{gh_repo}/blob/{branch}/README.md#readme" if gh_repo else f"{DEFAULT_REPO_URL}/blob/master/README.md#readme"
+
 
     print(f"[Email] Checking threshold crossings ({prev_date} -> {curr_date})...")
     by_recipient = {}
@@ -432,15 +436,16 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
         raise
 
 SESSION_URL = "https://share.google/aimode/YsrEoZsEtoT8B1mBj"
-def write_markdown(md_path, dates, sites, series):
+def write_markdown(md_path, dates, sites, series, kmz_url=""):
     is_github = os.getenv("GITHUB_ACTIONS") == "true"
     run_source = "GitHub Actions" if is_github else "Local Standalone Run"
     span_days = len(dates)
     curr_d, prev_d = dates[-1], (dates[-2] if span_days >= 2 else None)
     curr_data, prev_data = series.get(curr_d, {}), (series.get(prev_d, {}) if prev_d else {})
+    kmz_line = f" | [Download NOAA NOHRSC KMZ ({curr_d})]({kmz_url})" if kmz_url else ""
     lines = [
         f"# NOHRSC Snow Depth Report ({curr_d})",
-        f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*",
+        f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*{kmz_line}",
         "",
         "## Current Site Conditions (Sorted North -> South)",
         f"| Status | Location | Elev | Yesterday | Current Depth | Trend | {span_days}-Day Trend | Grid |",
@@ -506,16 +511,16 @@ def main():
     print(f"Loaded {len(sites)} enabled site(s) from {LOCATIONS_FILE}.")
     today = dt.datetime.now(dt.timezone.utc).date()
     target_dates = [today - dt.timedelta(days=d) for d in range(days_count - 1, -1, -1)]
-    dates, series = [], {}
+    dates, series, latest_kmz_url = [], {}, ""
     for d in target_dates:
-        d_label, res, source = fetch_snapshot_for_date(d, sites)
+        d_label, res, kmz_url, source = fetch_snapshot_for_date(d, sites)
         if not res or d_label in series:
-            print(f"no res  {d_label} from {source}, skipping")
             continue
-        print(f"Fetched {d_label} from {source}: {len(res)}/{len(sites)} sites sampled.")
+        print(f"From {source} fetched {d_label}: {len(res)}/{len(sites)} sites sampled.")
         dates.append(d_label)
         series[d_label] = res
-    write_markdown(README_FILE, dates, sites, series)
+        latest_kmz_url = kmz_url
+    write_markdown(README_FILE, dates, sites, series, latest_kmz_url)
     if len(dates) >= 2:
         send_threshold_alerts(sites, dates[-2], dates[-1], series[dates[-2]], series[dates[-1]])
 
