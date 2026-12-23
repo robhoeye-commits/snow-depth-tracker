@@ -1,5 +1,5 @@
 # NOHRSC Snow Depth Report (2026-12-22)
-*Generated via Local Standalone Run (2026-12-23 06:49 UTC)*
+*Generated via GitHub Actions (2026-12-23 07:33 UTC)*
 
 ## Current Site Conditions (Sorted North -> South)
 | Status | Location | Elev | Yesterday | Current Depth | Trend | 13-Day Trend | Grid |
@@ -10,8 +10,8 @@
 | 🟠 High Clearance (Moderate) | **Packwood Schoolhouse** | 1,056 ft | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `····▁▃▁▁▁▁▁▃▃` | `CN96do95` |
 | 🟠 High Clearance (Moderate) | **Randle Workcenter Barn** | 899 ft | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `··········▁▃▃` | `CN96am78` |
 | 🔴 Impassable (Deep) | **Rick's Home, Trout Lake WA** | 1,955 ft | ~10.0" | 8 - 12 in (~10.0") | 🟨 ▶ 0.0" | `··▃▃▃··▁▁··▄▄` | `CN95fx59` |
-| 🔵 Passable (Trace) | **Don's Home, NE Portland OR** | 146 ft | ~0.0" | Trace - 2 in (~1.0") | 🟥 ▲ +1.0" | `············▁` | `CN85qm19` |
-| 🔵 Passable (Trace) | **Ellen's Home, Lake Oswego OR** | 302 ft | ~0.0" | Trace - 2 in (~1.0") | 🟥 ▲ +1.0" | `············▁` | `CN85pj87` |
+| 🔵 Passable (Trace) | **Don's Home, NE Portland OR** | 161 ft | ~0.0" | Trace - 2 in (~1.0") | 🟥 ▲ +1.0" | `············▁` | `CN85qm19` |
+| 🔵 Passable (Trace) | **Ellen's Home, Lake Oswego OR** | 289 ft | ~0.0" | Trace - 2 in (~1.0") | 🟥 ▲ +1.0" | `············▁` | `CN85pj87` |
 | 🔴 Impassable (Deep) | **Blue Box Pass** | 4,029 ft | ~16.0" | 12 - 20 in (~16.0") | 🟨 ▶ 0.0" | `·▃▄▃▃▃▄▄▄▄▅▅▅` | `CN95de69` |
 | 🔴 Impassable (Deep) | **GBLO Lower Gate** | 3,822 ft | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `·▃▄▄▃▃▄▄▄▃▄▄▅` | `CN84wt96` |
 | 🔴 Impassable (Deep) | **GBLO Parking** | 4,278 ft | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `·▃▄▄▃▃▃▃▃▃▄▄▅` | `CN84xt03` |
@@ -19,8 +19,8 @@
 | 🔴 Impassable (Deep) | **Gold Butte LO** | 4,551 ft | ~10.0" | 12 - 20 in (~16.0") | 🟥 ▲ +6.0" | `·▃▄▄▃▃▃▃▃▃▄▄▅` | `CN84wt93` |
 | 🔴 Impassable (Deep) | **Britenbush Summer Home 27** | 2,352 ft | ~6.0" | 8 - 12 in (~10.0") | 🟥 ▲ +4.0" | `·▁▃▃▃▃▃▃▃▁▁▃▄` | `CN94as35` |
 | 🟢 Clear (Bare) | **Vintage Windows, Albany OR** | 171 ft | ~0.0" | 0.0 in (~0.0") | ⬜ — 0.0" | `·············` | `CN84kp83` |
-| 🟠 High Clearance (Moderate) | **Rob's Home, Forest Park, Culver OR** | 2,629 ft | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·▁▁▁▁·····▁▃▃` | `CN94im17` |
-| 🟠 High Clearance (Moderate) | **Carrol's Home, CRR, Terribone OR** | 2,807 ft | ~1.0" | 4 - 8 in (~6.0") | 🟥 ▲ +5.0" | `·▁▁▁▁·▁···▁▁▃` | `CN94ik47` |
+| 🟠 High Clearance (Moderate) | **Rob's Home, Forest Park, Culver OR** | 2,628 ft | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `·▁▁▁▁·····▁▃▃` | `CN94im17` |
+| 🟠 High Clearance (Moderate) | **Carrol's Home, CRR, Terribone OR** | 2,808 ft | ~1.0" | 4 - 8 in (~6.0") | 🟥 ▲ +5.0" | `·▁▁▁▁·▁···▁▁▃` | `CN94ik47` |
 | 🟠 High Clearance (Moderate) | **Ted's home, Danville VT** | 991 ft | ~6.0" | 4 - 8 in (~6.0") | 🟨 ▶ 0.0" | `▁▁▁····▃▃▃▃▃▃` | `FN34wk93` |
 | 🔴 Impassable (Deep) | **Santiam Pass** | 4,800 ft | ~16.0" | 40 - 60 in (~50.0") | 🟥 ▲ +34.0" | `·▃▄▄▄▄▄▄▄▄▅▅█` | `CN94bk81` |
 | 🔴 Impassable (Deep) | **Fish Lake Compound** | 3,169 ft | ~6.0" | 12 - 20 in (~16.0") | 🟥 ▲ +10.0" | `·▁▄▃▃▃▃▃▃▃▃▃▅` | `CN84xj96` |
