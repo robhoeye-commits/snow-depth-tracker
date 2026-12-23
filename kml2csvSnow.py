@@ -361,8 +361,8 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
         name, thresh = s["name"], s["threshold"]
         if not s["notify"] or name not in prev_data or name not in curr_data:
             continue
-        prev_range, prev_in, _ = prev_data[name]
-        curr_range, curr_in, curr_status = curr_data[name]
+        prev_range, prev_in, _, _ = prev_data[name]
+        curr_range, curr_in, curr_status, _ = curr_data[name]
         if (prev_in > thresh and curr_in <= thresh) or (prev_in <= thresh and curr_in > thresh):
             direction = f"CROSSED BELOW THRESHOLD ({curr_status})" if curr_in <= thresh else f"EXCEEDED THRESHOLD ({curr_status})"
             line = (
