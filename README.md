@@ -1,5 +1,5 @@
 # NOHRSC Snow Depth Report (2026-12-23)
-*Generated via GitHub Actions (2026-12-23 18:12 UTC)*
+*Generated via GitHub Actions (2026-12-23 18:27 UTC)* | [Download NOAA NOHRSC KMZ (2026-12-23)](https://www.nohrsc.noaa.gov/snow_model/GE/20261223/nohrsc_nsm_2026122305.kmz)
 
 ## Current Site Conditions (Sorted North -> South)
 | Status | Location | Elev | Yesterday | Current Depth | Trend | 14-Day Trend | Grid |
