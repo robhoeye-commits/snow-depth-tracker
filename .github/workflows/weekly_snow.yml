@@ -3,7 +3,7 @@ name: Automated NOHRSC Snow Report
 on:
   schedule:
     # Runs every Monday at 14:17 UTC (6:17 AM PST / 7:17 AM PDT)
-    - cron: '17 14 * * 1'
+    - cron: '17 14 * * *'
   push:
     paths:
       - 'My_Places.kml'
