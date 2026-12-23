@@ -5,8 +5,9 @@ on:
     # Runs every Monday at 14:17 UTC (6:17 AM PST / 7:17 AM PDT)
     - cron: '17 14 * * 1'
   push:
-    - 'My_Places.kml'
-    - 'kml2csvSnow.py'
+    paths:
+      - 'My_Places.kml'
+      - 'kml2csvSnow.py'
   workflow_dispatch: # Enables manual "Run workflow" button in GitHub
 
 permissions:
