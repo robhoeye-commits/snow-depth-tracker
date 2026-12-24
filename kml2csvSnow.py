@@ -38,6 +38,15 @@ def rgb_to_depth(rgb, pal_idx, alpha):
     best = min(NOHRSC_DEPTH_SCALE, key=lambda item: math.hypot(r - item[0][0], g - item[0][1], b - item[0][2]))
     return best[1], best[2], best[3]
 
+DEFAULT_PAGES_URL = "https://github.io"
+
+def get_pages_url():
+    gh_repo = os.getenv("GITHUB_REPOSITORY")
+    if gh_repo and "/" in gh_repo:
+        owner, repo = gh_repo.split("/", 1)
+        return f"https://{owner}.github.io/{repo}/"
+    return DEFAULT_PAGES_URL
+
 def load_bytes(source):
     if source.startswith(("http://", "https://")):
         p = source.split("://", 1)
@@ -377,12 +386,7 @@ def send_threshold_alerts(sites, prev_date, curr_date, prev_data, curr_data):
         missing = [k for k, v in [("SMTP_HOST", smtp_host), ("SMTP_USER", smtp_user), ("SMTP_PASS", smtp_pass)] if not v]
         print(f"[Email] Skipped: missing SMTP secret(s): {', '.join(missing)}")
         return
-
-    gh_server = os.getenv("GITHUB_SERVER_URL", "https://github.com")
-    gh_repo = os.getenv("GITHUB_REPOSITORY")
-    branch = os.getenv("GITHUB_REF_NAME", "master")
-    report_url = f"{gh_server}/{gh_repo}/blob/{branch}/README.md#readme" if gh_repo else f"{DEFAULT_REPO_URL}/blob/master/README.md#readme"
-
+    report_url = get_pages_url()
 
     print(f"[Email] Checking threshold crossings ({prev_date} -> {curr_date})...")
     by_recipient = {}
@@ -461,12 +465,15 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
     span_days = len(dates)
     curr_d, prev_d = dates[-1], (dates[-2] if span_days >= 2 else None)
     curr_data, prev_data = series.get(curr_d, {}), (series.get(prev_d, {}) if prev_d else {})
+
+    pages_url = get_pages_url()
+    pages_link = f" | [Interactive Sortable Table]({pages_url})"
     kmz_link = f" | [NOAA NOHRSC KMZ ({curr_d})]({kmz_url})" if kmz_url else ""
     kml_link = f" | [Places KML ({LOCATIONS_FILE})]({LOCATIONS_FILE})"
 
     lines = [
         f"# NOHRSC Snow Depth Report ({curr_d})",
-        f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*{kmz_link}{kml_link}",
+        f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*{pages_link}{kmz_link}{kml_link}",
         "",
         "## Current Site Conditions (Sorted North -> South)",
         "<table>",
@@ -546,6 +553,92 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
 
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+        
+def write_sortable_html(html_path, dates, sites, series, kmz_url=""):
+    span_days = len(dates)
+    curr_d, prev_d = dates[-1], (dates[-2] if span_days >= 2 else None)
+    curr_data, prev_data = series.get(curr_d, {}), (series.get(prev_d, {}) if prev_d else {})
+    rows_html = []
+
+    for idx, s in enumerate(sites):
+        raw_name = s["name"]
+        name = html.escape(raw_name)
+        site_vals = [series[d][raw_name][1] for d in dates if raw_name in series.get(d, {})]
+        spark = make_sparkline(site_vals)
+        elev_ft = s.get("elev_ft")
+        elev_str = f"{elev_ft:,} ft" if elev_ft is not None else "—"
+        elev_sort = elev_ft if elev_ft is not None else -9999
+
+        if raw_name not in curr_data:
+            status, din, p_str, c_str, diff_sort, t_str, grid_str = "⚪ N/A", -1, "N/A", "Out of Bounds", -999, "⚪ —", "—"
+        else:
+            drange, din, status, cell_grid = curr_data[raw_name]
+            c_str = f'{html.escape(drange)} (~{din:.1f}")'
+            grid_str = html.escape(cell_grid)
+            if raw_name in prev_data:
+                pin = prev_data[raw_name][1]
+                p_str = f'~{pin:.1f}"'
+                diff_sort = round(din - pin, 2)
+                if din == 0.0 and pin == 0.0:
+                    t_str = '⬜ — 0.0"'
+                elif diff_sort > 0:
+                    t_str = f'🟥 ▲ +{diff_sort:.1f}"'
+                elif diff_sort < 0:
+                    t_str = f'🟩 ▼ {diff_sort:.1f}"'
+                else:
+                    t_str = '🟨 ▶ 0.0"'
+            else:
+                p_str, diff_sort, t_str = "N/A", 0, "⚪ —"
+
+        notes_html = format_notes_html(s.get("notes", ""))
+        rows_html.append(f"""<tr>
+  <td data-val="{din}">{status}</td>
+  <td data-val="{idx}"><b>{name}</b></td>
+  <td data-val="{elev_sort}" align="right">{elev_str}</td>
+  <td data-val="{prev_data[raw_name][1] if raw_name in prev_data else -1}">{p_str}</td>
+  <td data-val="{din}">{c_str}</td>
+  <td data-val="{diff_sort}" align="center">{t_str}</td>
+  <td align="center"><code>{spark}</code></td>
+  <td align="center"><code>{grid_str}</code></td>
+  <td>{notes_html}</td>
+</tr>""")
+
+    page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOHRSC Snow Depth Report ({curr_d})</title>
+<style>
+  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 16px; font-size: 13px; }}
+  table {{ border-collapse: collapse; width: 100%; }}
+  th, td {{ border: 1px solid #ddd; padding: 5px 8px; white-space: nowrap; }}
+  td:last-child {{ white-space: normal; }}
+  th {{ background: #f4f6f8; cursor: pointer; user-select: none; }}
+  th:hover {{ background: #e2e6ea; }}
+</style></head><body>
+<h2>NOHRSC Snow Depth Report ({curr_d})</h2>
+<p>Click any column header to sort. <a href="{kmz_url}">NOAA KMZ</a> | <a href="{LOCATIONS_FILE}">Places KML</a></p>
+<table id="snowTable"><thead><tr>
+  <th onclick="sortCol(0,1)">Status ⇅</th><th onclick="sortCol(1,1)">Location ⇅</th>
+  <th onclick="sortCol(2,1)">Elev ⇅</th><th onclick="sortCol(3,1)">Yesterday ⇅</th>
+  <th onclick="sortCol(4,1)">Current Depth ⇅</th><th onclick="sortCol(5,1)">Trend ⇅</th>
+  <th onclick="sortCol(6,0)">{span_days}-Day Trend ⇅</th><th onclick="sortCol(7,0)">Grid ⇅</th>
+  <th onclick="sortCol(8,0)">Notes ⇅</th>
+</tr></thead><tbody>{"".join(rows_html)}</tbody></table>
+<script>
+let asc = {{}};
+function sortCol(c, num) {{
+  const tb = document.querySelector("#snowTable tbody");
+  const rows = Array.from(tb.rows);
+  asc[c] = !asc[c];
+  rows.sort((a, b) => {{
+    const va = num ? parseFloat(a.cells[c].dataset.val) : a.cells[c].innerText.toLowerCase();
+    const vb = num ? parseFloat(b.cells[c].dataset.val) : b.cells[c].innerText.toLowerCase();
+    return (va < vb ? -1 : va > vb ? 1 : 0) * (asc[c] ? 1 : -1);
+  }});
+  rows.forEach(r => tb.appendChild(r));
+}}
+</script></body></html>"""
+    with open(html_path, "w", encoding="utf-8") as f:
+        f.write(page)
 
 import argparse
 def main():
@@ -573,6 +666,7 @@ def main():
         series[d_label] = res
         latest_kmz_url = kmz_url
     write_markdown(README_FILE, dates, sites, series, latest_kmz_url)
+    write_sortable_html("index.html", dates, sites, series, latest_kmz_url)
     if len(dates) >= 2:
         send_threshold_alerts(sites, dates[-2], dates[-1], series[dates[-2]], series[dates[-1]])
 
