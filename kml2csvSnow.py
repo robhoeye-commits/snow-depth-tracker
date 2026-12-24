@@ -553,8 +553,11 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
 
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-        
+
 def write_sortable_html(html_path, dates, sites, series, kmz_url=""):
+    is_github = os.getenv("GITHUB_ACTIONS") == "true"
+    run_source = "GitHub Actions" if is_github else "Local Standalone Run"
+    updated_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     span_days = len(dates)
     curr_d, prev_d = dates[-1], (dates[-2] if span_days >= 2 else None)
     curr_data, prev_data = series.get(curr_d, {}), (series.get(prev_d, {}) if prev_d else {})
@@ -604,25 +607,23 @@ def write_sortable_html(html_path, dates, sites, series, kmz_url=""):
 </tr>""")
 
     page = f"""<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>NOHRSC Snow Depth Report ({curr_d})</title>
-        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-        <meta http-equiv="Pragma" content="no-cache">
-        <meta http-equiv="Expires" content="0">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>NOHRSC Snow Depth Report ({curr_d})</title>
 <style>
-  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 16px; font-size: 13px; }}
-  table {{ border-collapse: collapse; width: 100%; }}
+  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 16px; font-size: 13px; color: #1f2328; }}
+  table {{ border-collapse: collapse; width: 100%; margin-bottom: 14px; }}
   th, td {{ border: 1px solid #ddd; padding: 5px 8px; white-space: nowrap; }}
   td:last-child {{ white-space: normal; }}
   th {{ background: #f4f6f8; cursor: pointer; user-select: none; }}
   th:hover {{ background: #e2e6ea; }}
-</style>
-    </head>
-<body>
+  .legend {{ margin: 6px 0; font-size: 12px; }}
+  blockquote {{ margin: 12px 0; padding: 8px 12px; border-left: 4px solid #d0d7de; color: #57606a; background: #f6f8fa; font-size: 12px; line-height: 1.5; }}
+</style></head><body>
 <h2>NOHRSC Snow Depth Report ({curr_d})</h2>
-<p>Click any column header to sort. <a href="{kmz_url}">NOAA KMZ</a> | <a href="{LOCATIONS_FILE}">Places KML</a></p>
+<p><em>Generated via {run_source} ({updated_utc})</em> | Click any column header to sort. | <a href="{kmz_url}">NOAA NOHRSC KMZ ({curr_d})</a> | <a href="{LOCATIONS_FILE}">Places KML ({LOCATIONS_FILE})</a></p>
 <table id="snowTable"><thead><tr>
   <th onclick="sortCol(0,1)">Status ⇅</th><th onclick="sortCol(1,1)">Location ⇅</th>
   <th onclick="sortCol(2,1)">Elev ⇅</th><th onclick="sortCol(3,1)">Yesterday ⇅</th>
@@ -630,6 +631,11 @@ def write_sortable_html(html_path, dates, sites, series, kmz_url=""):
   <th onclick="sortCol(6,0)">{span_days}-Day Trend ⇅</th><th onclick="sortCol(7,0)">Grid ⇅</th>
   <th onclick="sortCol(8,0)">Notes ⇅</th>
 </tr></thead><tbody>{"".join(rows_html)}</tbody></table>
+<p class="legend"><strong>Status Scale:</strong> 🟢 Clear (Bare, 0") | 🔵 Passable (Trace, &lt;2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Snowbound (Deep, &gt;8")</p>
+<p class="legend"><strong>{span_days}-Day Trend Scale:</strong> <code>·</code> 0" | <code>▁</code> &lt;2" | <code>▂</code> 2–4" | <code>▃</code> 4–8" | <code>▄</code> 8–12" | <code>▅</code> 12–20" | <code>▆</code> 20–30" | <code>▇</code> 30–40" | <code>█</code> ≥40"</p>
+<blockquote>
+  <strong>Data Resolution &amp; Grid Disclosure:</strong> Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or <strong>0.39 sq mi / ~247 acres</strong>; at ~45.5° N latitude, each pixel spans roughly <strong>2,135 ft × 3,038 ft</strong>, or <strong>0.23 sq mi / ~149 acres / ~6.5 million sq ft</strong>—just under one <strong>PLSS quarter-section</strong> [160 acres]). Values represent modeled area averages and may differ from localized drifts, wind-scoured ridges, or plowed roads. <strong>Grid</strong> values use 8-character Maidenhead locators (<strong>30" lon × 15" lat</strong>, or ~2,135 ft × ~1,519 ft / ~74.5 acres at 45.5° N); because Maidenhead cells are half the height of a 30" × 30" NOHRSC pixel and aligned to degree boundaries rather than raster edges (up to a <strong>~15" / ~1,500 ft offset</strong>), two adjacent Maidenhead cells (especially consecutive even/odd final digits) often fall within the same NOHRSC snow pixel.
+</blockquote>
 <script>
 let asc = {{}};
 function sortCol(c, num) {{
