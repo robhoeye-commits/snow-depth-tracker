@@ -604,8 +604,13 @@ def write_sortable_html(html_path, dates, sites, series, kmz_url=""):
 </tr>""")
 
     page = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOHRSC Snow Depth Report ({curr_d})</title>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>NOHRSC Snow Depth Report ({curr_d})</title>
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+        <meta http-equiv="Pragma" content="no-cache">
+        <meta http-equiv="Expires" content="0">
 <style>
   body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 16px; font-size: 13px; }}
   table {{ border-collapse: collapse; width: 100%; }}
@@ -613,7 +618,9 @@ def write_sortable_html(html_path, dates, sites, series, kmz_url=""):
   td:last-child {{ white-space: normal; }}
   th {{ background: #f4f6f8; cursor: pointer; user-select: none; }}
   th:hover {{ background: #e2e6ea; }}
-</style></head><body>
+</style>
+    </head>
+<body>
 <h2>NOHRSC Snow Depth Report ({curr_d})</h2>
 <p>Click any column header to sort. <a href="{kmz_url}">NOAA KMZ</a> | <a href="{LOCATIONS_FILE}">Places KML</a></p>
 <table id="snowTable"><thead><tr>
