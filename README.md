@@ -1,5 +1,5 @@
 # NOHRSC Snow Depth Report (2026-12-23)
-*Generated via GitHub Actions (2026-12-24 00:26 UTC)* | [Interactive Sortable Table](https://robhoeye-commits.github.io/snow-depth-tracker/) | [NOAA NOHRSC KMZ (2026-12-23)](https://www.nohrsc.noaa.gov/snow_model/GE/20261223/nohrsc_nsm_2026122305.kmz) | [Places KML (My_Places.kml)](My_Places.kml)
+*Generated via GitHub Actions (2026-12-24 00:34 UTC)* | [Interactive Sortable Table](https://robhoeye-commits.github.io/snow-depth-tracker/) | [NOAA NOHRSC KMZ (2026-12-23)](https://www.nohrsc.noaa.gov/snow_model/GE/20261223/nohrsc_nsm_2026122305.kmz) | [Places KML (My_Places.kml)](My_Places.kml)
 
 ## Current Site Conditions (Sorted North -> South)
 <table>
@@ -114,7 +114,7 @@
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
       <td align="center" nowrap><code>···········▁▁</code></td>
       <td align="center" nowrap><sub><code>CN85pj87</code></sub></td>
-      <td><sub>1510 spruce</sub></td>
+      <td><sub></sub></td>
     </tr>
     <tr>
       <td nowrap><sub>🔴 Impassable (Deep)</sub></td>
@@ -185,13 +185,13 @@
     <tr>
       <td nowrap><sub>🟠 High Clearance (Moderate)</sub></td>
       <td nowrap><sub><b>Rob&#x27;s Home, Forest Park, Culver OR</b></sub></td>
-      <td align="right" nowrap><sub>2,628 ft</sub></td>
+      <td align="right" nowrap><sub>2,635 ft</sub></td>
       <td nowrap><sub>~6.0"</sub></td>
       <td nowrap><sub>4 - 8 in (~6.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
       <td align="center" nowrap><code>▁▁▁▁·····▁▃▃▃</code></td>
       <td align="center" nowrap><sub><code>CN94im17</code></sub></td>
-      <td><sub>7433 Drake Dr <a href="https://www.webformix.com/weather/">Link</a> <a href="https://vrm.victronenergy.com/installation/430180/dashboard">Link</a></sub></td>
+      <td><sub><a href="https://www.webformix.com/weather/">Link</a> <a href="https://vrm.victronenergy.com/installation/430180/dashboard">Link</a></sub></td>
     </tr>
     <tr>
       <td nowrap><sub>🟠 High Clearance (Moderate)</sub></td>
