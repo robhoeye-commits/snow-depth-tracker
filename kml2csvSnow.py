@@ -14,25 +14,21 @@ DAYS_TO_FETCH = 14
 DEFAULT_THRESHOLD_IN = 2.0
 
 NOHRSC_DEPTH_SCALE = [
-    ((255, 255, 255), "0.0 in",       0.0,   "🟢 Clear (Bare)"),
-    ((235, 245, 255), "Trace - 2 in", 1.0,   "🔵 Passable (Trace)"),
-    ((210, 235, 255), "Trace - 2 in", 1.0,   "🔵 Passable (Trace)"),
-    ((180, 215, 255), "2 - 4 in",     3.0,   "🟡 Caution (Shallow)"),
-    ((140, 190, 255), "4 - 8 in",     6.0,   "🟠 High Clearance (Moderate)"),
-    ((100, 160, 255), "8 - 12 in",    10.0,  "🔴 Impassable (Deep)"),
-    ((50, 120, 240),  "12 - 20 in",   16.0,  "🔴 Impassable (Deep)"),
-    ((0, 75, 210),    "20 - 30 in",   25.0,  "🔴 Impassable (Deep)"),
-    ((0, 35, 165),    "30 - 40 in",   35.0,  "🔴 Impassable (Deep)"),
-    ((85, 0, 175),    "40 - 60 in",   50.0,  "🔴 Impassable (Deep)"),
-    ((145, 0, 165),   "60 - 80 in",   70.0,  "🔴 Impassable (Deep)"),
-    ((205, 0, 130),   "80 - 100 in",  90.0,  "🔴 Impassable (Deep)"),
-    ((245, 55, 65),   "100 - 150 in", 125.0, "🔴 Impassable (Deep)"),
-    ((255, 145, 0),   "150 - 200 in", 175.0, "🔴 Impassable (Deep)"),
-    ((255, 225, 100), "> 200 in",     200.0, "🔴 Impassable (Deep)"),
+    ((220, 255, 255), "Trace - 1 in", 0.5,   "🔵 Passable (Trace)"),
+    ((127, 255, 255), "1 - 2 in",     1.5,   "🔵 Passable (Trace plus)"),
+    ((121, 210, 253), "2 - 4 in",     3.0,   "🟡 Caution (Shallow)"),
+    ((103, 151, 248), "4 - 8 in",     6.0,   "🟠 High Clearance (Moderate)"),
+    ((76, 76, 240),   "8 - 12 in",    10.0,  "🔴 Impassable (Deep)"),
+    ((102, 40, 229),  "12 - 20 in",   16.0,  "🔴 Impassable (Deeper)"),
+    ((144, 0, 215),   "20 - 30 in",   25.0,  "🔴 Impassable (Deeper still)"),
+    ((198, 6, 198),   "30 - 40 in",   35.0,  "🔴 Impassable (even Deeper still)"),
+    ((178, 22, 126),  "40 - 60 in",   50.0,  "🔴 Impassable (even more Deeper still)"),
+    ((153, 43, 80),   "60 - 80 in",   70.0,  "🔴 Impassable (much Deeper)"),
+    ((127, 63, 63),   "> 80 in",      90.0,  "🔴 Impassable (Deepest)"),
 ]
 
 def rgb_to_depth(rgb, pal_idx, alpha):
-    if alpha == 0 or pal_idx == 0 or rgb in ((255, 255, 255), (0, 0, 0)):
+    if alpha == 0 or rgb in ((255, 255, 255), (0, 0, 0)):
         return "0.0 in", 0.0, "🟢 Clear (Bare)"
     r, g, b = rgb
     best = min(NOHRSC_DEPTH_SCALE, key=lambda item: math.hypot(r - item[0][0], g - item[0][1], b - item[0][2]))
@@ -203,6 +199,218 @@ def collect_depth_tiles(node, path="", out=None):
     else:
         for ch in node: collect_depth_tiles(ch, path, out)
     return out
+
+
+def _point_in_ring(lat, lon, ring):
+    """Ray-casting point-in-polygon test. ring is [(lon, lat), ...]."""
+    inside = False
+    n = len(ring)
+    if n < 3:
+        return False
+    x, y = lon, lat
+    x1, y1 = ring[0]
+    for i in range(1, n + 1):
+        x2, y2 = ring[i % n]
+        if ((y1 > y) != (y2 > y)) and (x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-15) + x1):
+            inside = not inside
+        x1, y1 = x2, y2
+    return inside
+
+def fetch_hpc_ww_forecast_OLD(target_date):
+    """Fetches WPC 5-day snowfall KMZ and returns ({day 1..5: [(inches, ring), ...]}, url)."""
+    kmz_bytes, used_url = None, ""
+    for day_offset in (0, 1):
+        d = target_date - dt.timedelta(days=day_offset)
+        ymd = d.strftime("%Y%m%d")
+        for cycle in ("12", "00"):
+            url = f"https://www.nohrsc.noaa.gov/snow_model/GE/{ymd}/hpc_ww_{ymd}{cycle}.kmz"
+            print(f"tryng {url}", end="")
+            try:
+                kmz_bytes = load_bytes(url)
+#                with urllib.request.urlopen(url, timeout=15) as resp:
+#                    kmz_bytes = resp.read()
+                used_url = url
+                print("")
+                break
+            except Exception:
+                print(" failed")  
+                continue
+        if kmz_bytes:
+            break
+
+    if not kmz_bytes:
+        return {}, ""
+
+    with zipfile.ZipFile(io.BytesIO(kmz_bytes)) as zf:
+        kml_name = next(n for n in zf.namelist() if n.endswith(".kml"))
+        root = ET.fromstring(zf.read(kml_name))
+
+    # Handle whichever KML 2.2 namespace the file declares
+    ns_uri = root.tag.split("}")[0].strip("{") if "}" in root.tag else "http://earth.google.com/kml/2.2"
+    ns = {"kml": ns_uri}
+
+    days_data = {}
+    for day_folder in root.findall(".//kml:Folder", ns):
+        name_el = day_folder.find("kml:name", ns)
+        fname = name_el.text.strip() if (name_el is not None and name_el.text) else ""
+        m = re.search(r"HPC\s*day\s*([1-5])\b", fname, re.IGNORECASE)
+        if not m:
+            continue
+        day_num = int(m.group(1))
+        contours = []
+
+        # Target only the Snowfall sub-folder (exclude 24-hour QPF / Ice / Probabilistic folders)
+        for sub in day_folder.findall("kml:Folder", ns):
+            sub_name_el = sub.find("kml:name", ns)
+            sub_name = sub_name_el.text.strip() if (sub_name_el is not None and sub_name_el.text) else ""
+            if "snow" not in sub_name.lower() or "prob" in sub_name.lower():
+                continue
+
+            for pm in sub.findall(".//kml:Placemark", ns):
+                s_el = pm.find("kml:styleUrl", ns)
+                if s_el is None or not s_el.text:
+                    continue
+                val_m = re.match(r"#val([0-9.]+)$", s_el.text.strip())
+                if not val_m:
+                    continue
+                inches = float(val_m.group(1))
+
+                for ls in pm.findall(".//kml:LineString", ns):
+                    c_el = ls.find("kml:coordinates", ns)
+                    if c_el is None or not c_el.text:
+                        continue
+                    ring = []
+                    for token in c_el.text.strip().split():
+                        parts = token.split(",")
+                        if len(parts) >= 2:
+                            ring.append((float(parts[0]), float(parts[1])))
+                    if len(ring) >= 3:
+                        contours.append((inches, ring))
+
+        if contours:
+            days_data[day_num] = contours
+
+    return days_data, used_url
+
+
+RISK_WEIGHT = {"slight": 1, "moderate": 2, "high": 3}
+THRESH_BASE = {4: 0, 8: 3, 12: 6}  # Combined score 0..8 -> maps to ·..█
+
+def fetch_hpc_ww_risk(target_date):
+    """Fetches WPC Winter Weather KMZ and returns ({day 1..3: [(score, label, ring), ...]}, url)."""
+    kmz_bytes, used_url = None, ""
+    for day_offset in (0, 1):
+        d = target_date - dt.timedelta(days=day_offset)
+        ymd = d.strftime("%Y%m%d")
+        for cycle in ("12", "00"):
+            url = f"https://www.nohrsc.noaa.gov/snow_model/GE/{ymd}/hpc_ww_{ymd}{cycle}.kmz"
+            print(f"trying {url}", end="")
+            try:
+                kmz_bytes = load_bytes(url)
+                used_url = url
+                print("")
+                break
+            except Exception:
+                print(" failed")
+                continue
+        if kmz_bytes:
+            break
+
+    if not kmz_bytes:
+        return {}, ""
+
+    with zipfile.ZipFile(io.BytesIO(kmz_bytes)) as zf:
+        kml_name = next(n for n in zf.namelist() if n.endswith(".kml"))
+        root = ET.fromstring(zf.read(kml_name))
+
+    ns_uri = root.tag.split("}")[0].strip("{") if "}" in root.tag else "http://google.com"
+    ns = {"kml": ns_uri}
+
+    days_data = {}
+    for day_folder in root.findall(".//kml:Folder", ns):
+        name_el = day_folder.find("kml:name", ns)
+        fname = name_el.text.strip() if (name_el is not None and name_el.text) else ""
+        m = re.search(r"HPC\s*day\s*([1-3])\b", fname, re.IGNORECASE)
+        if not m:
+            continue
+        day_num = int(m.group(1))
+        entries = []
+
+        # Descendant search catches Snow > 4"/8"/12" inside the unnamed wrapper <Folder>
+        for sub in day_folder.findall(".//kml:Folder", ns):
+            sub_el = sub.find("kml:name", ns)
+            sub_name = sub_el.text.strip() if (sub_el is not None and sub_el.text) else ""
+            tm = re.search(r"Snow\s*>\s*(4|8|12)", sub_name, re.IGNORECASE)
+            if not tm:
+                continue
+            thresh = int(tm.group(1))
+
+            for pm in sub.findall(".//kml:Placemark", ns):
+                s_el = pm.find("kml:styleUrl", ns)
+                pm_name_el = pm.find("kml:name", ns)
+                raw_style = (s_el.text if s_el is not None and s_el.text else "").lower()
+                raw_pm_name = (pm_name_el.text if pm_name_el is not None and pm_name_el.text else "").lower()
+
+                risk_lvl = next((k for k in RISK_WEIGHT if k in raw_style or k in raw_pm_name), None)
+                if not risk_lvl:
+                    continue
+
+                score = min(8, THRESH_BASE[thresh] + RISK_WEIGHT[risk_lvl])
+                label = f'{risk_lvl.title()} >{thresh}"'
+
+                for coords_el in pm.findall(".//kml:coordinates", ns):
+                    if not coords_el.text:
+                        continue
+                    ring = []
+                    for tok in coords_el.text.strip().split():
+                        parts = tok.split(",")
+                        if len(parts) >= 2:
+                            ring.append((float(parts[0]), float(parts[1])))
+                    if len(ring) >= 3:
+                        entries.append((score, label, ring))
+
+        if entries:
+            days_data[day_num] = entries
+
+    return days_data, used_url
+
+FORECAST_SPARK_CHARS = "·▁▂▃▄▅▆▇█"
+def sample_3day_risk(lat, lon, days_data):
+    """Returns (sparkline_str, max_score) across Days 1–3."""
+    scores = []
+    for d in range(1, 4):
+        best_score = 0
+        for score, _, ring in days_data.get(d, []):
+            if score > best_score and _point_in_ring(lat, lon, ring):
+                best_score = score
+        scores.append(best_score)
+    spark = "".join(FORECAST_SPARK_CHARS[s] for s in scores)
+    return spark, max(scores)
+
+# Maps predicted daily snowfall (inches) to 0..8 characters
+FORECAST_BUCKETS = [0.0, 0.01, 0.25, 0.5, 1.0, 2.0, 4.0, 6.0, 10.0]
+
+def make_forecast_sparkline_REMOVE(vals):
+    chars = []
+    for v in vals:
+        idx = 0
+        if v > 0:
+            for i, thresh in enumerate(FORECAST_BUCKETS):
+                if v >= thresh:
+                    idx = i
+        chars.append(FORECAST_SPARK_CHARS[idx])
+    return "".join(chars)
+
+def sample_5day_forecast_REMOVE(lat, lon, days_data):
+    """Returns (daily_vals_list, sparkline_str, total_inches) by finding max enclosing contour per day."""
+    daily_vals = []
+    for d in range(1, 6):
+        max_val = 0.0
+        for inches, ring in days_data.get(d, []):
+            if inches > max_val and _point_in_ring(lat, lon, ring):
+                max_val = inches
+        daily_vals.append(max_val)
+    return daily_vals, make_forecast_sparkline_REMOVE(daily_vals), round(sum(daily_vals), 2)
 
 CACHE_DIR = "cache_kmz"
 import json
@@ -459,7 +667,7 @@ def format_notes_html(raw_notes):
     text = re.sub(r'(?<!href=")(https?://[^\s<]+)', r'<a href="\1">Link</a>', text)
     return text
 
-def write_markdown(md_path, dates, sites, series, kmz_url=""):
+def write_markdown(md_path, dates, sites, series, kmz_url="", fcst_kmz_url=""):
     is_github = os.getenv("GITHUB_ACTIONS") == "true"
     run_source = "GitHub Actions" if is_github else "Local Standalone Run"
     span_days = len(dates)
@@ -469,11 +677,12 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
     pages_url = get_pages_url()
     pages_link = f" | [Interactive Sortable Table]({pages_url})"
     kmz_link = f" | [NOAA NOHRSC KMZ ({curr_d})]({kmz_url})" if kmz_url else ""
+    fcst_link = f" | [WPC 5d Snow KMZ]({fcst_kmz_url})" if fcst_kmz_url else ""
     kml_link = f" | [Places KML ({LOCATIONS_FILE})]({LOCATIONS_FILE})"
 
     lines = [
         f"# NOHRSC Snow Depth Report ({curr_d})",
-        f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*{pages_link}{kmz_link}{kml_link}",
+        f"*Generated via {run_source} ({dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})*{pages_link}{kmz_link}{fcst_link}{kml_link}",
         "",
         "## Current Site Conditions (Sorted North -> South)",
         "<table>",
@@ -486,6 +695,7 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
         "      <th align=\"left\"><sub>Current Depth</sub></th>",
         "      <th align=\"center\"><sub>Trend</sub></th>",
         f"      <th align=\"center\"><sub>{span_days}-Day Trend</sub></th>",
+        "      <th align=\"center\"><sub>3day rsk</sub></th>",
         "      <th align=\"center\"><sub>Grid</sub></th>",
         "      <th align=\"left\"><sub>Notes</sub></th>",
         "    </tr>",
@@ -522,6 +732,12 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
                 p_str = "N/A"
                 t_str = "⚪ —"
 
+#        f_vals, f_spark, f_tot = s.get("fcst", ([0.0] * 5, "·····", 0.0))
+#        f_tip = ", ".join(f"Day {i+1}: {v:.2f}&quot;" for i, v in enumerate(f_vals))
+#        f_cell = f'<code>{f_spark}</code> ({f_tot:.1f}")'
+#            f"      <td align=\"center\" title=\"{f_tip}\" nowrap><sub>{f_cell}</sub></td>",
+        f_spark, _ = s.get("fcst", ("...", 0))
+        f_html = f"<code>{f_spark}</code>"
         notes_html = format_notes_html(s.get("notes", ""))
         lines.extend([
             "    <tr>",
@@ -532,6 +748,7 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
             f"      <td nowrap><sub>{c_str}</sub></td>",
             f"      <td align=\"center\" nowrap><sub>{t_str}</sub></td>",
             f"      <td align=\"center\" nowrap>{spark}</td>",
+            f"      <td align=\"center\" nowrap>{f_html}</td>",
             f"      <td align=\"center\" nowrap><sub>{grid_str}</sub></td>",
             f"      <td><sub>{notes_html}</sub></td>",
             "    </tr>",
@@ -545,6 +762,8 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
         "",
         f'**{span_days}-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
         "",
+       '**3d Risk Scale (WPC Heavy Snow):** `.` No risk | `▁` Slight >4" | `▂` Mod >4" | `▃` High >4" | `▄` Slight >8" | `▅` Mod >8" | `▆` High >8" | `▇` Slight/Mod >12" | `█` High >12"',
+        "",
         "> **Data Resolution & Grid Disclosure:** Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or **0.39 sq mi / ~247 acres**; at ~45.5° N latitude, each pixel spans roughly **2,135 ft × 3,038 ft**, or **0.23 sq mi / ~149 acres / ~6.5 million sq ft**—just under one **PLSS quarter-section** [160 acres]). Values represent modeled area averages and may differ from localized drifts, wind-scoured ridges, or plowed roads. **Grid** values use 8-character Maidenhead locators (**30\" lon × 15\" lat**, or ~2,135 ft × ~1,519 ft / ~74.5 acres at 45.5° N); because Maidenhead cells are half the height of a 30\" × 30\" NOHRSC pixel and aligned to degree boundaries rather than raster edges (up to a **~15\" / ~1,500 ft offset**), two adjacent Maidenhead cells (especially consecutive even/odd final digits) often fall within the same NOHRSC snow pixel.",
         "",
         "---",
@@ -554,7 +773,7 @@ def write_markdown(md_path, dates, sites, series, kmz_url=""):
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
-def write_sortable_html(html_path, dates, sites, series, kmz_url=""):
+def write_sortable_html(html_path, dates, sites, series, kmz_url="", fcst_kmz_url=""):
     is_github = os.getenv("GITHUB_ACTIONS") == "true"
     run_source = "GitHub Actions" if is_github else "Local Standalone Run"
     updated_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -678,8 +897,12 @@ def main():
         dates.append(d_label)
         series[d_label] = res
         latest_kmz_url = kmz_url
-    write_markdown(README_FILE, dates, sites, series, latest_kmz_url)
-    write_sortable_html("index.html", dates, sites, series, latest_kmz_url)
+    fcst_data, fcst_kmz_url = fetch_hpc_ww_risk(today)
+    for s in sites:
+        s["fcst"] = sample_3day_risk(s["lat"], s["lon"], fcst_data)
+
+    write_markdown(README_FILE, dates, sites, series, latest_kmz_url, fcst_kmz_url)
+    write_sortable_html("index.html", dates, sites, series, latest_kmz_url, fcst_kmz_url)
     if len(dates) >= 2:
         send_threshold_alerts(sites, dates[-2], dates[-1], series[dates[-2]], series[dates[-1]])
 
