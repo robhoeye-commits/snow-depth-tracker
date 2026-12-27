@@ -1,5 +1,5 @@
 # NOHRSC Snow Depth Report (2026-12-27)
-*Generated via GitHub Actions (2026-12-27 17:43 UTC)* | [Interactive Sortable Table](https://robhoeye-commits.github.io/snow-depth-tracker/) | [NOAA NOHRSC KMZ (2026-12-27)](https://www.nohrsc.noaa.gov/snow_model/GE/20261227/nohrsc_nsm_2026122705.kmz) | [WPC 5d Snow KMZ](https://www.nohrsc.noaa.gov/snow_model/GE/20261227/hpc_ww_2026122712.kmz) | [Places KML (My_Places.kml)](My_Places.kml)
+*Generated via GitHub Actions (2026-12-27 17:51 UTC)* | [Interactive Sortable Table](https://robhoeye-commits.github.io/snow-depth-tracker/) | [NOAA NOHRSC KMZ (2026-12-27)](https://www.nohrsc.noaa.gov/snow_model/GE/20261227/nohrsc_nsm_2026122705.kmz) | [WPC 5d Snow KMZ](https://www.nohrsc.noaa.gov/snow_model/GE/20261227/hpc_ww_2026122712.kmz) | [Places KML (My_Places.kml)](My_Places.kml)
 
 ## Current Site Conditions (Sorted North -> South)
 <table>
