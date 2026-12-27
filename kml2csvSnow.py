@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 LOCATIONS_FILE = "My_Places.kml"
 README_FILE = "README.md"
 DAYS_TO_FETCH = 14
-DEFAULT_THRESHOLD_IN = 2.0
+DEFAULT_THRESHOLD_IN = 0.25
 
 NOHRSC_DEPTH_SCALE = [
     ((220, 255, 255), "Trace - 1 in", 0.5,   "🔵 Passable (Trace)"),
@@ -867,7 +867,9 @@ function sortCol(c, num) {{
   }});
   rows.forEach(r => tb.appendChild(r));
 }}
-</script></body></html>"""
+</script>
+<script data-goatcounter="https://robhoeye.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>"""
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(page)
 
