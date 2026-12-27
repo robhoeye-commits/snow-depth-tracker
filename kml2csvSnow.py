@@ -854,6 +854,7 @@ def write_sortable_html(html_path, dates, sites, series, kmz_url="", fcst_kmz_ur
 <blockquote>
   <strong>Data Resolution &amp; Grid Disclosure:</strong> Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or <strong>0.39 sq mi / ~247 acres</strong>; at ~45.5° N latitude, each pixel spans roughly <strong>2,135 ft × 3,038 ft</strong>, or <strong>0.23 sq mi / ~149 acres / ~6.5 million sq ft</strong>—just under one <strong>PLSS quarter-section</strong> [160 acres]). Values represent modeled area averages and may differ from localized drifts, wind-scoured ridges, or plowed roads. <strong>Grid</strong> values use 8-character Maidenhead locators (<strong>30" lon × 15" lat</strong>, or ~2,135 ft × ~1,519 ft / ~74.5 acres at 45.5° N); because Maidenhead cells are half the height of a 30" × 30" NOHRSC pixel and aligned to degree boundaries rather than raster edges (up to a <strong>~15" / ~1,500 ft offset</strong>), two adjacent Maidenhead cells (especially consecutive even/odd final digits) often fall within the same NOHRSC snow pixel.
 </blockquote>
+<p><a href="https://robhoeye.goatcounter.com/">counter</a></p> 
 <script>
 let asc = {{}};
 function sortCol(c, num) {{
