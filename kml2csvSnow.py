@@ -558,29 +558,28 @@ def fetch_snapshot_for_date(target_date, sites):
     return target_date.strftime("%Y-%m-%d"), {}, "", "gak"
 
 def make_sparkline(vals):
-    if not vals:
-        return "N/A"
-    # Uses all 8 Unicode block heights (▁..█) plus · for 0.0",
-    # clipping at 40-60 in (50.0") so every NOHRSC bucket gets its own bar height
-    thresholds = [
-        (0.0,  "·"),  # 0.0 in (No snow)
-        (1.5,  "▁"),  # Trace - 2 in (1.0")
-        (4.0,  "▂"),  # 2 - 4 in (3.0")
-        (8.0,  "▃"),  # 4 - 8 in (6.0")
-        (12.0, "▄"),  # 8 - 12 in (10.0")
-        (20.0, "▅"),  # 12 - 20 in (16.0")
-        (30.0, "▆"),  # 20 - 30 in (25.0")
-        (40.0, "▇"),  # 30 - 40 in (35.0")
-    ]
-    out = []
+    chars = []
     for v in vals:
-        char = "█"    # 40 - 60 in+ (50.0"+ clipped ceiling)
-        for limit, glyph in thresholds:
-            if v <= limit:
-                char = glyph
-                break
-        out.append(char)
-    return "".join(out)
+        if v <= 0.0:
+            chars.append("·")
+        elif v < 2.0:
+            chars.append("▁")
+        elif v < 4.0:
+            chars.append("▂")
+        elif v < 8.0:
+            chars.append("▃")
+        elif v < 12.0:
+            chars.append("▄")
+        elif v < 20.0:
+            chars.append("▅")
+        elif v < 30.0:
+            chars.append("▆")
+        elif v < 40.0:
+            chars.append("▇")
+        else:
+            chars.append("█")
+    return "".join(chars)
+
 
 DEFAULT_REPO_URL = "https://github.com"
 
@@ -758,7 +757,7 @@ def write_markdown(md_path, dates, sites, series, kmz_url="", fcst_kmz_url=""):
         "  </tbody>",
         "</table>",
         "",
-        '**Status Scale:** 🟢 Clear (Bare, 0") | 🔵 Passable (Trace, <2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Snowbound (Deep, >8")',
+        '**Status Scale:** 🟢 Clear (Bare, 0") | 🔵 Passable (Trace / Trace plus, <2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Impassable (Deep–Deepest, >8")',
         "",
         f'**{span_days}-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"',
         "",
@@ -850,7 +849,7 @@ def write_sortable_html(html_path, dates, sites, series, kmz_url="", fcst_kmz_ur
   <th onclick="sortCol(6,0)">{span_days}-Day Trend ⇅</th><th onclick="sortCol(7,0)">Grid ⇅</th>
   <th onclick="sortCol(8,0)">Notes ⇅</th>
 </tr></thead><tbody>{"".join(rows_html)}</tbody></table>
-<p class="legend"><strong>Status Scale:</strong> 🟢 Clear (Bare, 0") | 🔵 Passable (Trace, &lt;2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Snowbound (Deep, &gt;8")</p>
+<p class="legend"><strong>Status Scale:</strong> 🟢 Clear (Bare, 0") | 🔵 Passable (Trace / Trace plus, &lt;2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Impassable (Deep–Deepest, &gt;8")</p>
 <p class="legend"><strong>{span_days}-Day Trend Scale:</strong> <code>·</code> 0" | <code>▁</code> &lt;2" | <code>▂</code> 2–4" | <code>▃</code> 4–8" | <code>▄</code> 8–12" | <code>▅</code> 12–20" | <code>▆</code> 20–30" | <code>▇</code> 30–40" | <code>█</code> ≥40"</p>
 <blockquote>
   <strong>Data Resolution &amp; Grid Disclosure:</strong> Snow depth values are sampled from NOAA NOHRSC Snow Model (SNODAS) 30-arc-second gridded rasters (nominally 1 km × 1 km, or <strong>0.39 sq mi / ~247 acres</strong>; at ~45.5° N latitude, each pixel spans roughly <strong>2,135 ft × 3,038 ft</strong>, or <strong>0.23 sq mi / ~149 acres / ~6.5 million sq ft</strong>—just under one <strong>PLSS quarter-section</strong> [160 acres]). Values represent modeled area averages and may differ from localized drifts, wind-scoured ridges, or plowed roads. <strong>Grid</strong> values use 8-character Maidenhead locators (<strong>30" lon × 15" lat</strong>, or ~2,135 ft × ~1,519 ft / ~74.5 acres at 45.5° N); because Maidenhead cells are half the height of a 30" × 30" NOHRSC pixel and aligned to degree boundaries rather than raster edges (up to a <strong>~15" / ~1,500 ft offset</strong>), two adjacent Maidenhead cells (especially consecutive even/odd final digits) often fall within the same NOHRSC snow pixel.

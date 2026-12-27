@@ -1,5 +1,5 @@
 # NOHRSC Snow Depth Report (2026-12-26)
-*Generated via GitHub Actions (2026-12-26 22:23 UTC)* | [Interactive Sortable Table](https://robhoeye-commits.github.io/snow-depth-tracker/) | [NOAA NOHRSC KMZ (2026-12-26)](https://www.nohrsc.noaa.gov/snow_model/GE/20261226/nohrsc_nsm_2026122605.kmz) | [WPC 5d Snow KMZ](https://www.nohrsc.noaa.gov/snow_model/GE/20261226/hpc_ww_2026122612.kmz) | [Places KML (My_Places.kml)](My_Places.kml)
+*Generated via Local Standalone Run (2026-12-26 23:41 UTC)* | [Interactive Sortable Table](https://github.io) | [NOAA NOHRSC KMZ (2026-12-26)](https://www.nohrsc.noaa.gov/snow_model/GE/20261226/nohrsc_nsm_2026122605.kmz) | [WPC 5d Snow KMZ](https://www.nohrsc.noaa.gov/snow_model/GE/20261226/hpc_ww_2026122612.kmz) | [Places KML (My_Places.kml)](My_Places.kml)
 
 ## Current Site Conditions (Sorted North -> South)
 <table>
@@ -105,7 +105,7 @@
     <tr>
       <td nowrap><sub>🟢 Clear (Bare)</sub></td>
       <td nowrap><sub><b>Don&#x27;s Home, NE Portland OR</b></sub></td>
-      <td align="right" nowrap><sub>161 ft</sub></td>
+      <td align="right" nowrap><sub>146 ft</sub></td>
       <td nowrap><sub>~0.0"</sub></td>
       <td nowrap><sub>0.0 in (~0.0")</sub></td>
       <td align="center" nowrap><sub>⬜ — 0.0"</sub></td>
@@ -117,7 +117,7 @@
     <tr>
       <td nowrap><sub>🟢 Clear (Bare)</sub></td>
       <td nowrap><sub><b>Ellen&#x27;s Home, Lake Oswego OR</b></sub></td>
-      <td align="right" nowrap><sub>289 ft</sub></td>
+      <td align="right" nowrap><sub>302 ft</sub></td>
       <td nowrap><sub>~0.0"</sub></td>
       <td nowrap><sub>0.0 in (~0.0")</sub></td>
       <td align="center" nowrap><sub>⬜ — 0.0"</sub></td>
@@ -213,7 +213,7 @@
     <tr>
       <td nowrap><sub>🟢 Clear (Bare)</sub></td>
       <td nowrap><sub><b>Carrol&#x27;s Home, CRR, Terribone OR</b></sub></td>
-      <td align="right" nowrap><sub>2,808 ft</sub></td>
+      <td align="right" nowrap><sub>2,807 ft</sub></td>
       <td nowrap><sub>~0.0"</sub></td>
       <td nowrap><sub>0.0 in (~0.0")</sub></td>
       <td align="center" nowrap><sub>⬜ — 0.0"</sub></td>
@@ -489,7 +489,7 @@
   </tbody>
 </table>
 
-**Status Scale:** 🟢 Clear (Bare, 0") | 🔵 Passable (Trace, <2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Snowbound (Deep, >8")
+**Status Scale:** 🟢 Clear (Bare, 0") | 🔵 Passable (Trace / Trace plus, <2") | 🟡 Caution (Shallow, 2–4") | 🟠 High Clearance (Moderate, 4–8") | 🔴 Impassable (Deep–Deepest, >8")
 
 **14-Day Trend Scale:** `·` 0" | `▁` <2" | `▂` 2–4" | `▃` 4–8" | `▄` 8–12" | `▅` 12–20" | `▆` 20–30" | `▇` 30–40" | `█` ≥40"
 
