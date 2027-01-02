@@ -1,5 +1,5 @@
-# NOHRSC Snow Depth Report (2027-01-01)
-*Generated via GitHub Actions (2027-01-01 14:56 UTC)* | [Interactive Sortable Table](https://robhoeye-commits.github.io/snow-depth-tracker/) | [NOAA NOHRSC KMZ (2027-01-01)](https://www.nohrsc.noaa.gov/snow_model/GE/20270101/nohrsc_nsm_2027010105.kmz) | [WPC 5d Snow KMZ](https://www.nohrsc.noaa.gov/snow_model/GE/20270101/hpc_ww_2027010112.kmz) | [Places KML (My_Places.kml)](My_Places.kml)
+# NOHRSC Snow Depth Report (2027-01-02)
+*Generated via GitHub Actions (2027-01-02 14:44 UTC)* | [Interactive Sortable Table](https://robhoeye-commits.github.io/snow-depth-tracker/) | [NOAA NOHRSC KMZ (2027-01-02)](https://www.nohrsc.noaa.gov/snow_model/GE/20270102/nohrsc_nsm_2027010205.kmz) | [WPC 5d Snow KMZ](https://www.nohrsc.noaa.gov/snow_model/GE/20270102/hpc_ww_2027010212.kmz) | [Places KML (My_Places.kml)](My_Places.kml)
 
 ## Current Site Conditions (Sorted North -> South)
 <table>
@@ -25,7 +25,7 @@
       <td nowrap><sub>~3.0"</sub></td>
       <td nowrap><sub>2 - 4 in (~3.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▁▁▁▁▁▂▂▂▂▂▂▂▂▂</code></td>
+      <td align="center" nowrap><code>▁▁▁▁▂▂▂▂▂▂▂▂▂▂</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>EN47df45</code></sub></td>
       <td><sub></sub></td>
@@ -37,8 +37,8 @@
       <td nowrap><sub>~16.0"</sub></td>
       <td nowrap><sub>12 - 20 in (~16.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▄▄▅▅▅▅▅▅▅▅▅▅▅▅</code></td>
-      <td align="center" nowrap><code>···</code></td>
+      <td align="center" nowrap><code>▄▅▅▅▅▅▅▅▅▅▅▅▅▅</code></td>
+      <td align="center" nowrap><code>·▁▁</code></td>
       <td align="center" nowrap><sub><code>CN96bq14</code></sub></td>
       <td><sub><a href="https://vrm.victronenergy.com/installation/516641/dashboard">Link</a></sub></td>
     </tr>
@@ -49,8 +49,8 @@
       <td nowrap><sub>~16.0"</sub></td>
       <td nowrap><sub>12 - 20 in (~16.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▄▄▅▅▄▄▅▅▅▅▅▅▅▅</code></td>
-      <td align="center" nowrap><code>···</code></td>
+      <td align="center" nowrap><code>▄▅▅▄▄▅▅▅▅▅▅▅▅▅</code></td>
+      <td align="center" nowrap><code>·▁▁</code></td>
       <td align="center" nowrap><sub><code>CN96bp39</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -58,11 +58,11 @@
       <td nowrap><sub>🔴 Impassable (Deeper)</sub></td>
       <td nowrap><sub><b>White Pass, US12 WA</b></sub></td>
       <td align="right" nowrap><sub>4,491 ft</sub></td>
-      <td nowrap><sub>~25.0"</sub></td>
+      <td nowrap><sub>~16.0"</sub></td>
       <td nowrap><sub>12 - 20 in (~16.0")</sub></td>
-      <td align="center" nowrap><sub>🟩 ▼ -9.0"</sub></td>
-      <td align="center" nowrap><code>▅▅▆▆▅▅▅▅▆▆▅▅▆▅</code></td>
-      <td align="center" nowrap><code>··▁</code></td>
+      <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
+      <td align="center" nowrap><code>▅▆▆▅▅▅▅▆▆▅▅▆▅▅</code></td>
+      <td align="center" nowrap><code>·▁▅</code></td>
       <td align="center" nowrap><sub><code>CN96hp33</code></sub></td>
       <td><sub><a href="https://www.nwhiker.com/washCAMwhite.html">Link</a> <a href="https://skiwhitepass.com/mountain-cams">Link</a></sub></td>
     </tr>
@@ -73,8 +73,8 @@
       <td nowrap><sub>~1.5"</sub></td>
       <td nowrap><sub>1 - 2 in (~1.5")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▁▁▁▂▁▁▁▁▁▁▁▁▁▁</code></td>
-      <td align="center" nowrap><code>··▁</code></td>
+      <td align="center" nowrap><code>▁▁▂▁▁▁▁▁▁▁▁▁▁▁</code></td>
+      <td align="center" nowrap><code>·▁▄</code></td>
       <td align="center" nowrap><sub><code>CN96do95</code></sub></td>
       <td><sub><a href="https://www.nwhiker.com/washCAMpackwood.html">Link</a> <a href="https://whitepasscountrymuseum.org/cameras/">Link</a></sub></td>
     </tr>
@@ -85,8 +85,8 @@
       <td nowrap><sub>~0.0"</sub></td>
       <td nowrap><sub>0.0 in (~0.0")</sub></td>
       <td align="center" nowrap><sub>⬜ — 0.0"</sub></td>
-      <td align="center" nowrap><code>·▁▁▂▂▂▁▁▁▁▁···</code></td>
-      <td align="center" nowrap><code>···</code></td>
+      <td align="center" nowrap><code>▁▁▂▂▂▁▁▁▁▁····</code></td>
+      <td align="center" nowrap><code>·▁▁</code></td>
       <td align="center" nowrap><sub><code>CN96am78</code></sub></td>
       <td><sub><a href="https://whitepassbyway.com/weather-webcams/">Link</a></sub></td>
     </tr>
@@ -97,8 +97,8 @@
       <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>··▃▃▃▃▄▃▄▄▄▄▄▄</code></td>
-      <td align="center" nowrap><code>··▁</code></td>
+      <td align="center" nowrap><code>·▃▃▃▃▄▃▄▄▄▄▄▄▄</code></td>
+      <td align="center" nowrap><code>▁▂▇</code></td>
       <td align="center" nowrap><sub><code>CN95fx59</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -109,7 +109,7 @@
       <td nowrap><sub>~0.0"</sub></td>
       <td nowrap><sub>0.0 in (~0.0")</sub></td>
       <td align="center" nowrap><sub>⬜ — 0.0"</sub></td>
-      <td align="center" nowrap><code>···▁▁·········</code></td>
+      <td align="center" nowrap><code>··▁▁··········</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>CN85qm19</code></sub></td>
       <td><sub></sub></td>
@@ -121,7 +121,7 @@
       <td nowrap><sub>~0.0"</sub></td>
       <td nowrap><sub>0.0 in (~0.0")</sub></td>
       <td align="center" nowrap><sub>⬜ — 0.0"</sub></td>
-      <td align="center" nowrap><code>···▁▁·········</code></td>
+      <td align="center" nowrap><code>··▁▁··········</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>CN85pj87</code></sub></td>
       <td><sub></sub></td>
@@ -133,8 +133,8 @@
       <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▃▄▄▄▄▄▄▄▄▄▄▄▄▄</code></td>
-      <td align="center" nowrap><code>···</code></td>
+      <td align="center" nowrap><code>▄▄▄▄▄▄▄▄▄▄▄▄▄▄</code></td>
+      <td align="center" nowrap><code>·▁·</code></td>
       <td align="center" nowrap><sub><code>CN95de69</code></sub></td>
       <td><sub><a href="https://www.nwhiker.com/oregonCAMbluebox.html">Link</a></sub></td>
     </tr>
@@ -145,8 +145,8 @@
       <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▂▃▃▄▄▄▄▄▄▄▄▄▄▄</code></td>
-      <td align="center" nowrap><code>··▂</code></td>
+      <td align="center" nowrap><code>▃▃▄▄▄▄▄▄▄▄▄▄▄▄</code></td>
+      <td align="center" nowrap><code>·▄·</code></td>
       <td align="center" nowrap><sub><code>CN84wt96</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -157,8 +157,8 @@
       <td nowrap><sub>~6.0"</sub></td>
       <td nowrap><sub>4 - 8 in (~6.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▂▃▃▄▄▃▃▃▄▄▃▃▃▃</code></td>
-      <td align="center" nowrap><code>··▂</code></td>
+      <td align="center" nowrap><code>▃▃▄▄▃▃▃▄▄▃▃▃▃▃</code></td>
+      <td align="center" nowrap><code>·▄·</code></td>
       <td align="center" nowrap><sub><code>CN84xt03</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -169,8 +169,8 @@
       <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▂▃▃▄▄▃▃▃▄▄▄▃▄▄</code></td>
-      <td align="center" nowrap><code>··▂</code></td>
+      <td align="center" nowrap><code>▃▃▄▄▃▃▃▄▄▄▃▄▄▄</code></td>
+      <td align="center" nowrap><code>·▄·</code></td>
       <td align="center" nowrap><sub><code>CN84wt93</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -181,8 +181,8 @@
       <td nowrap><sub>~3.0"</sub></td>
       <td nowrap><sub>2 - 4 in (~3.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▁▁▁▃▃▃▂▂▂▂▂▂▂▂</code></td>
-      <td align="center" nowrap><code>··▂</code></td>
+      <td align="center" nowrap><code>▁▁▃▃▃▂▂▂▂▂▂▂▂▂</code></td>
+      <td align="center" nowrap><code>·▄·</code></td>
       <td align="center" nowrap><sub><code>CN94as35</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -205,7 +205,7 @@
       <td nowrap><sub>~0.0"</sub></td>
       <td nowrap><sub>0.0 in (~0.0")</sub></td>
       <td align="center" nowrap><sub>⬜ — 0.0"</sub></td>
-      <td align="center" nowrap><code>·▁▁▁▁▁▁·▁·····</code></td>
+      <td align="center" nowrap><code>▁▁▁▁▁▁·▁······</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>CN94im17</code></sub></td>
       <td><sub><a href="https://www.webformix.com/weather/">Link</a> <a href="https://vrm.victronenergy.com/installation/430180/dashboard">Link</a></sub></td>
@@ -217,7 +217,7 @@
       <td nowrap><sub>~0.0"</sub></td>
       <td nowrap><sub>0.0 in (~0.0")</sub></td>
       <td align="center" nowrap><sub>⬜ — 0.0"</sub></td>
-      <td align="center" nowrap><code>·▁▁▁▁▁··▁·····</code></td>
+      <td align="center" nowrap><code>▁▁▁▁▁··▁······</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>CN94ik47</code></sub></td>
       <td><sub></sub></td>
@@ -229,7 +229,7 @@
       <td nowrap><sub>~0.5"</sub></td>
       <td nowrap><sub>Trace - 1 in (~0.5")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▁▁▁▂▂▂·▁▁▁▁▁▁▁</code></td>
+      <td align="center" nowrap><code>▁▁▂▂▂·▁▁▁▁▁▁▁▁</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>FN34wk93</code></sub></td>
       <td><sub></sub></td>
@@ -241,8 +241,8 @@
       <td nowrap><sub>~16.0"</sub></td>
       <td nowrap><sub>12 - 20 in (~16.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▃▄▄▅▅▄▅▅▅▅▅▅▅▅</code></td>
-      <td align="center" nowrap><code>··▄</code></td>
+      <td align="center" nowrap><code>▄▄▅▅▄▅▅▅▅▅▅▅▅▅</code></td>
+      <td align="center" nowrap><code>▁▄▁</code></td>
       <td align="center" nowrap><sub><code>CN94bk81</code></sub></td>
       <td><sub><a href="https://www.santiampassskipatrol.org/wx/weather4.htm">Link</a></sub></td>
     </tr>
@@ -253,8 +253,8 @@
       <td nowrap><sub>~6.0"</sub></td>
       <td nowrap><sub>4 - 8 in (~6.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▂▂▂▄▃▃▃▃▃▃▃▃▃▃</code></td>
-      <td align="center" nowrap><code>··▄</code></td>
+      <td align="center" nowrap><code>▂▂▄▃▃▃▃▃▃▃▃▃▃▃</code></td>
+      <td align="center" nowrap><code>▁▄▁</code></td>
       <td align="center" nowrap><sub><code>CN84xj96</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -265,8 +265,8 @@
       <td nowrap><sub>~16.0"</sub></td>
       <td nowrap><sub>12 - 20 in (~16.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▃▃▄▅▄▄▅▄▅▅▅▅▅▅</code></td>
-      <td align="center" nowrap><code>··▄</code></td>
+      <td align="center" nowrap><code>▃▄▅▄▄▅▄▅▅▅▅▅▅▅</code></td>
+      <td align="center" nowrap><code>▁▄▁</code></td>
       <td align="center" nowrap><sub><code>CN94aj94</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -277,8 +277,8 @@
       <td nowrap><sub>~16.0"</sub></td>
       <td nowrap><sub>12 - 20 in (~16.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▃▃▃▄▄▄▄▄▅▄▅▅▅▅</code></td>
-      <td align="center" nowrap><code>··▄</code></td>
+      <td align="center" nowrap><code>▃▃▄▄▄▄▄▅▄▅▅▅▅▅</code></td>
+      <td align="center" nowrap><code>▁▄▁</code></td>
       <td align="center" nowrap><sub><code>CN94aj82</code></sub></td>
       <td><sub><a href="https://vrm.victronenergy.com/installation/184399/dashboard">Link</a></sub></td>
     </tr>
@@ -289,8 +289,8 @@
       <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▂▂▂▄▄▄▄▄▄▄▄▄▄▄</code></td>
-      <td align="center" nowrap><code>··▂</code></td>
+      <td align="center" nowrap><code>▂▂▄▄▄▄▄▄▄▄▄▄▄▄</code></td>
+      <td align="center" nowrap><code>·▄·</code></td>
       <td align="center" nowrap><sub><code>CN84wg27</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -301,8 +301,8 @@
       <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▂▂▂▄▄▄▄▄▄▄▄▄▄▄</code></td>
-      <td align="center" nowrap><code>··▂</code></td>
+      <td align="center" nowrap><code>▂▂▄▄▄▄▄▄▄▄▄▄▄▄</code></td>
+      <td align="center" nowrap><code>·▄·</code></td>
       <td align="center" nowrap><sub><code>CN84wg36</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -313,8 +313,8 @@
       <td nowrap><sub>~0.5"</sub></td>
       <td nowrap><sub>Trace - 1 in (~0.5")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>··▁▃▂▂▁▁▁▁▁·▁▁</code></td>
-      <td align="center" nowrap><code>··▂</code></td>
+      <td align="center" nowrap><code>·▁▃▂▂▁▁▁▁▁·▁▁▁</code></td>
+      <td align="center" nowrap><code>·▂·</code></td>
       <td align="center" nowrap><sub><code>CN84xd47</code></sub></td>
       <td><sub><a href="https://www.nwhiker.com/oregonCAMandrews.html">Link</a></sub></td>
     </tr>
@@ -325,8 +325,8 @@
       <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▂▂▂▄▄▃▄▃▄▄▃▃▄▄</code></td>
-      <td align="center" nowrap><code>··▁</code></td>
+      <td align="center" nowrap><code>▂▂▄▄▃▄▃▄▄▃▃▄▄▄</code></td>
+      <td align="center" nowrap><code>·▁·</code></td>
       <td align="center" nowrap><sub><code>CN83uu14</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -337,8 +337,8 @@
       <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▂▂▂▄▄▃▄▃▄▄▃▃▄▄</code></td>
-      <td align="center" nowrap><code>··▁</code></td>
+      <td align="center" nowrap><code>▂▂▄▄▃▄▃▄▄▃▃▄▄▄</code></td>
+      <td align="center" nowrap><code>·▁·</code></td>
       <td align="center" nowrap><sub><code>CN83uu13</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -349,7 +349,7 @@
       <td nowrap><sub>~0.0"</sub></td>
       <td nowrap><sub>0.0 in (~0.0")</sub></td>
       <td align="center" nowrap><sub>⬜ — 0.0"</sub></td>
-      <td align="center" nowrap><code>····▁▁········</code></td>
+      <td align="center" nowrap><code>···▁▁·········</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>CN83rs63</code></sub></td>
       <td><sub></sub></td>
@@ -361,7 +361,7 @@
       <td nowrap><sub>~0.0"</sub></td>
       <td nowrap><sub>0.0 in (~0.0")</sub></td>
       <td align="center" nowrap><sub>⬜ — 0.0"</sub></td>
-      <td align="center" nowrap><code>····▁▁▁·······</code></td>
+      <td align="center" nowrap><code>···▁▁▁········</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>CN83sr49</code></sub></td>
       <td><sub></sub></td>
@@ -373,7 +373,7 @@
       <td nowrap><sub>~1.5"</sub></td>
       <td nowrap><sub>1 - 2 in (~1.5")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>··▁▁▁▁▁▁▁▁▁▁▁▁</code></td>
+      <td align="center" nowrap><code>·▁▁▁▁▁▁▁▁▁▁▁▁▁</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>CN93no86</code></sub></td>
       <td><sub></sub></td>
@@ -385,7 +385,7 @@
       <td nowrap><sub>~1.5"</sub></td>
       <td nowrap><sub>1 - 2 in (~1.5")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>··▁▁▁▁▁▁▁▁·▁▁▁</code></td>
+      <td align="center" nowrap><code>·▁▁▁▁▁▁▁▁·▁▁▁▁</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>CN93no75</code></sub></td>
       <td><sub></sub></td>
@@ -397,8 +397,8 @@
       <td nowrap><sub>~6.0"</sub></td>
       <td nowrap><sub>4 - 8 in (~6.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>▁·▁▂▂▂▃▃▂▂▂▂▃▃</code></td>
-      <td align="center" nowrap><code>·▁▄</code></td>
+      <td align="center" nowrap><code>·▁▂▂▂▃▃▂▂▂▂▃▃▃</code></td>
+      <td align="center" nowrap><code>▁▂·</code></td>
       <td align="center" nowrap><sub><code>CN82sv67</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -406,10 +406,10 @@
       <td nowrap><sub>🟠 High Clearance (Moderate)</sub></td>
       <td nowrap><sub><b>Wildhorse LO</b></sub></td>
       <td align="right" nowrap><sub>3,747 ft</sub></td>
-      <td nowrap><sub>~3.0"</sub></td>
+      <td nowrap><sub>~6.0"</sub></td>
       <td nowrap><sub>4 - 8 in (~6.0")</sub></td>
-      <td align="center" nowrap><sub>🟥 ▲ +3.0"</sub></td>
-      <td align="center" nowrap><code>··▁▂▂▁▁▁····▂▃</code></td>
+      <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
+      <td align="center" nowrap><code>·▁▂▂▁▁▁····▂▃▃</code></td>
       <td align="center" nowrap><code>···</code></td>
       <td align="center" nowrap><sub><code>CN72wl03</code></sub></td>
       <td><sub></sub></td>
@@ -418,23 +418,23 @@
       <td nowrap><sub>🔴 Impassable (Deeper)</sub></td>
       <td nowrap><sub><b>Pearsol Peak LO</b></sub></td>
       <td align="right" nowrap><sub>5,000 ft</sub></td>
-      <td nowrap><sub>~10.0"</sub></td>
+      <td nowrap><sub>~16.0"</sub></td>
       <td nowrap><sub>12 - 20 in (~16.0")</sub></td>
-      <td align="center" nowrap><sub>🟥 ▲ +6.0"</sub></td>
-      <td align="center" nowrap><code>··▂▃▃▃▃▃▃▃▃▃▄▅</code></td>
-      <td align="center" nowrap><code>···</code></td>
+      <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
+      <td align="center" nowrap><code>·▂▃▃▃▃▃▃▃▃▃▄▅▅</code></td>
+      <td align="center" nowrap><code>·▁·</code></td>
       <td align="center" nowrap><sub><code>CN82bh81</code></sub></td>
       <td><sub></sub></td>
     </tr>
     <tr>
-      <td nowrap><sub>🔴 Impassable (Deeper)</sub></td>
+      <td nowrap><sub>🔴 Impassable (Deep)</sub></td>
       <td nowrap><sub><b>PPLO Parking</b></sub></td>
       <td align="right" nowrap><sub>4,354 ft</sub></td>
-      <td nowrap><sub>~10.0"</sub></td>
-      <td nowrap><sub>12 - 20 in (~16.0")</sub></td>
-      <td align="center" nowrap><sub>🟥 ▲ +6.0"</sub></td>
-      <td align="center" nowrap><code>··▂▃▃▃▂▃▂▃▂▃▄▅</code></td>
-      <td align="center" nowrap><code>···</code></td>
+      <td nowrap><sub>~16.0"</sub></td>
+      <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
+      <td align="center" nowrap><sub>🟩 ▼ -6.0"</sub></td>
+      <td align="center" nowrap><code>·▂▃▃▃▂▃▂▃▂▃▄▅▄</code></td>
+      <td align="center" nowrap><code>·▁·</code></td>
       <td align="center" nowrap><sub><code>CN82bh91</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -442,11 +442,11 @@
       <td nowrap><sub>🔴 Impassable (Deep)</sub></td>
       <td nowrap><sub><b>PPLO Gate</b></sub></td>
       <td align="right" nowrap><sub>3,609 ft</sub></td>
-      <td nowrap><sub>~6.0"</sub></td>
+      <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
-      <td align="center" nowrap><sub>🟥 ▲ +4.0"</sub></td>
-      <td align="center" nowrap><code>··▁▃▃▃▂▂▂▂▂▂▃▄</code></td>
-      <td align="center" nowrap><code>···</code></td>
+      <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
+      <td align="center" nowrap><code>·▁▃▃▃▂▂▂▂▂▂▃▄▄</code></td>
+      <td align="center" nowrap><code>·▁·</code></td>
       <td align="center" nowrap><sub><code>CN82cg07</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -454,11 +454,11 @@
       <td nowrap><sub>🔵 Passable (Trace)</sub></td>
       <td nowrap><sub><b>Star RD historic buildings</b></sub></td>
       <td align="right" nowrap><sub>1,624 ft</sub></td>
-      <td nowrap><sub>~0.0"</sub></td>
+      <td nowrap><sub>~0.5"</sub></td>
       <td nowrap><sub>Trace - 1 in (~0.5")</sub></td>
-      <td align="center" nowrap><sub>🟥 ▲ +0.5"</sub></td>
-      <td align="center" nowrap><code>·············▁</code></td>
-      <td align="center" nowrap><code>·▁▁</code></td>
+      <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
+      <td align="center" nowrap><code>············▁▁</code></td>
+      <td align="center" nowrap><code>▁▁·</code></td>
       <td align="center" nowrap><sub><code>CN82ld25</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -469,8 +469,8 @@
       <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>··▁▂▂▂▃▃▂▂▂▃▄▄</code></td>
-      <td align="center" nowrap><code>·▁▂</code></td>
+      <td align="center" nowrap><code>·▁▂▂▂▃▃▂▂▂▃▄▄▄</code></td>
+      <td align="center" nowrap><code>▂▄·</code></td>
       <td align="center" nowrap><sub><code>CN82lb86</code></sub></td>
       <td><sub></sub></td>
     </tr>
@@ -481,8 +481,8 @@
       <td nowrap><sub>~10.0"</sub></td>
       <td nowrap><sub>8 - 12 in (~10.0")</sub></td>
       <td align="center" nowrap><sub>🟨 ▶ 0.0"</sub></td>
-      <td align="center" nowrap><code>··▁▂▂▂▃▂▂▂▂▃▄▄</code></td>
-      <td align="center" nowrap><code>·▁▂</code></td>
+      <td align="center" nowrap><code>·▁▂▂▂▃▂▂▂▂▃▄▄▄</code></td>
+      <td align="center" nowrap><code>▂▄·</code></td>
       <td align="center" nowrap><sub><code>CN82lb76</code></sub></td>
       <td><sub></sub></td>
     </tr>
